@@ -447,6 +447,29 @@
   body.ui-1 #cubHud,body.ui-1 #gpsUnit,body.ui-1 #cubPanel,body.ui-1 #cubControls,body.ui-1 #cubStart{display:none !important;}
   body.menu-open #gpsUnit,body.menu-open #cubControls{display:none !important;}
   body.ui-2 #gpsUnit{display:none !important;}
+  /* v30: enlarged Garmin — the left Cub-control column becomes a slim
+     edge rail (still every button, still tappable) and the GPS yields
+     exactly the rail's width in portrait, so nothing covers the unit,
+     its screen or its bezel keys (CARB HEAT used to sit on PWR).
+     Radar, panel and Cub HUD shift clear of the rail too. Shrinking
+     the GPS (tap GARMIN) restores the normal layout. */
+  #cubControls{transition:left .25s ease,top .25s ease;}
+  #cubControls button{transition:min-width .25s ease,min-height .25s ease,font-size .25s ease,padding .25s ease;}
+  #gpsUnit{transition:width .25s ease;}
+  body.gps-big #cubControls{left:calc(4px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);gap:4px;z-index:8;}
+  body.gps-big #cubControls button{min-width:52px;width:52px;min-height:42px;font-size:9px;line-height:1.1;padding:4px 2px;border-radius:11px;overflow:hidden;}
+  body.gps-big #cubControls button small{font-size:7px;letter-spacing:.05em;}
+  @media (max-width:560px){
+    body.gps-big #gpsUnit{width:calc(100vw - 66px);right:calc(6px + env(safe-area-inset-right));}
+    body.gps-big #navPlate{left:auto;right:calc(8px + env(safe-area-inset-right));top:calc(392px + env(safe-area-inset-top));bottom:auto;transform:none;}
+    body.gps-big #cubPanel{left:calc(50% + 28px);width:calc(94vw - 56px);}
+    body.gps-big #cubHud{left:calc(50% + 28px);max-width:calc(96vw - 56px);}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    body.gps-big #cubControls button{min-height:36px;}
+    body.gps-big #gpsUnit{width:min(400px,calc(100vw - 70px));}
+    body.gps-big #navPlate{left:calc(64px + env(safe-area-inset-left));}
+  }
 </style>
 </head>
 <body>
@@ -615,7 +638,7 @@
   <div id="settingsPanel" role="dialog" aria-label="Settings">
     <div class="set-card">
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v29</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v30</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -677,7 +700,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -890,11 +913,24 @@ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 if('outputColorSpace' in renderer&&THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace; else if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
 container.appendChild(renderer.domElement);
 
-var hemi=new THREE.HemisphereLight(0xd6ecff,0x55703f,0.92); scene.add(hemi);
-var sun=new THREE.DirectionalLight(0xffe2ae,1.85); /* v27: warmer late-morning sun */ sun.position.set(40,60,25); sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-85; sun.shadow.camera.right=85; sun.shadow.camera.top=85; sun.shadow.camera.bottom=-85; sun.shadow.camera.far=260; sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03;
+var hemi=new THREE.HemisphereLight(0xd6ecff,0x4a6338,0.76); /* v30: less fill wash so gear/belly shading reads */ scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xffe2ae,2.05); /* v27: warmer late-morning sun */ sun.position.set(40,60,25); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-30; sun.shadow.camera.right=30; sun.shadow.camera.top=30; sun.shadow.camera.bottom=-30; sun.shadow.camera.far=260; sun.shadow.bias=-0.0002; sun.shadow.normalBias=0.015; /* v30: tight shadow camera near ground = crisp wheel/gear shadows (was ±85 m, 8 cm texels, washed out) */
 scene.add(sun); scene.add(sun.target);
 var fill=new THREE.DirectionalLight(0xbcd8ff,0.28); fill.position.set(-30,20,-40); scene.add(fill);
+/* v30: procedural sky/ground environment so glass and doped fabric pick up
+   believable reflections (no downloads). Six tiny gradient faces. */
+var envTex=(function(){
+  function face(top,bot){ var c=document.createElement('canvas'); c.width=64; c.height=64;
+    var x=c.getContext('2d'); var g=x.createLinearGradient(0,0,0,64);
+    g.addColorStop(0,top); g.addColorStop(0.55,'#cfe4ef'); g.addColorStop(0.62,'#7d9a5e'); g.addColorStop(1,bot);
+    x.fillStyle=g; x.fillRect(0,0,64,64);
+    x.fillStyle='rgba(255,244,200,0.9)'; x.beginPath(); x.arc(44,14,7,0,7); x.fill();
+    return c; }
+  var side=face('#7fb2dd','#55703f');
+  var tex=new THREE.CubeTexture([side,side,face('#9cc4e6','#9cc4e6'),face('#55703f','#3d552c'),side,side]);
+  tex.needsUpdate=true; return tex;
+})();
 
 /* landmarks (shared by scenery, rings and collision) */
 var BARN={x:42,z:-42};   /* fly-through barn, doors on north & south ends */
@@ -1372,7 +1408,7 @@ for(var pi=0;pi<150;pi++){ var patch=new THREE.Mesh(new THREE.CircleGeometry(9+M
   var tufts=new THREE.InstancedMesh(bladeGeo,bladeMat,2600);
   var td=new THREE.Object3D(); var placed=0, guard=0;
   while(placed<2600&&guard++<12000){ var tx=(Math.random()-0.5)*1500, tz=(Math.random()-0.5)*1500; if(Math.hypot(tx,tz)>880) continue; if(Math.hypot(tx,tz)<5) continue; if(inStrip(tx,tz,4)) continue; var inPond=false; for(var pp=0;pp<ALL_PONDS.length;pp++){ var pd=ALL_PONDS[pp]; if(((tx-pd.x)*(tx-pd.x))/((pd.rx+2)*(pd.rx+2))+((tz-pd.z)*(tz-pd.z))/((pd.rz+2)*(pd.rz+2))<1){ inPond=true; break; } } if(inPond) continue;
-    td.position.set(tx,0,tz); td.rotation.set((Math.random()-0.5)*0.35,Math.random()*Math.PI,(Math.random()-0.5)*0.35); var ss=0.7+Math.random()*1.1; td.scale.set(ss,ss*(0.8+Math.random()*0.7),ss); td.updateMatrix(); tufts.setMatrixAt(placed,td.matrix); placed++; }
+    td.position.set(tx,0,tz); td.rotation.set((Math.random()-0.5)*0.35,Math.random()*Math.PI,(Math.random()-0.5)*0.35); var ss=0.7+Math.random()*1.1; td.scale.set(ss,ss*(0.45+Math.random()*0.4),ss); /* v30: shorter tufts — tall ones swallowed the tyres off-strip */ td.updateMatrix(); tufts.setMatrixAt(placed,td.matrix); placed++; }
   tufts.count=placed; scene.add(tufts);
 })();
 /* dirt track from the pad out to the barn */
@@ -1421,9 +1457,9 @@ var windsock=null; /* {group, cone} — updated in the main loop from windX/wind
     var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:color,roughness:1,transparent:op!==undefined,opacity:op===undefined?1:op}));
     m.rotation.x=-Math.PI/2; m.position.set(x||0,y,z||0); m.receiveShadow=true; g.add(m); return m;
   }
-  flat(STRIP.len+80,STRIP.wid+34,0x69984c,0.018,0,0);              /* mowed surround */
-  flat(STRIP.len,STRIP.wid,0x5d8a3e,0.028,0,0);                    /* the strip: deep mowed green, reads against pasture */
-  for(var ms=0;ms<6;ms++) flat(STRIP.len,STRIP.wid/6,(ms%2)?0x649544:0x578237,0.031,0,-STRIP.wid/2+STRIP.wid/12+ms*STRIP.wid/6); /* mow stripes */
+  flat(STRIP.len+80,STRIP.wid+34,0x5f8f45,0.018,0,0);              /* mowed surround */
+  flat(STRIP.len,STRIP.wid,0x4c7a32,0.028,0,0);                    /* the strip: deep mowed green, reads against pasture */
+  for(var ms=0;ms<6;ms++) flat(STRIP.len,STRIP.wid/6,(ms%2)?0x548639:0x436e2b,0.031,0,-STRIP.wid/2+STRIP.wid/12+ms*STRIP.wid/6); /* mow stripes */
   flat(STRIP.len,2.6,0xa8c686,0.034,0,0);                          /* worn centreline */
   [-1.05,1.05].forEach(function(tx){ flat(STRIP.len*0.94,0.55,0x4c7038,0.037,0,tx,0.5); }); /* twin tyre tracks where Cubs roll */
   [-1,1].forEach(function(end){ /* worn, dusty touchdown zones inside each threshold */
@@ -2551,9 +2587,10 @@ document.getElementById('gpsBtn').addEventListener('click',function(){
   initAudio(); gpsOn=!gpsOn;
   var u=document.getElementById('gpsUnit');
   if(u) u.style.display=(gpsOn&&aircraft==='cub')?'block':'none';
+  if(!gpsOn&&gpsBig){ gpsBig=false; if(u) u.classList.remove('big'); document.body.classList.remove('gps-big'); }
   toast(gpsOn?(aircraft==='cub'?'🛰️ Garmin 295 on the dash — tap it to enlarge':'🛰️ Garmin ready — it appears in Cub mode'):'🛰️ Garmin stowed');
 });
-document.getElementById('gpsUnit').addEventListener('click',function(e){ if(gpsBig&&!e.target.closest('.gps-brand'))return; gpsBig=!gpsBig; this.classList.toggle('big',gpsBig); gpsT=0; });
+document.getElementById('gpsUnit').addEventListener('click',function(e){ if(gpsBig&&!e.target.closest('.gps-brand'))return; gpsBig=!gpsBig; this.classList.toggle('big',gpsBig); document.body.classList.toggle('gps-big',gpsBig); gpsT=0; });
 
 /* Cub cockpit controls: heel-brake button (hold), trim crank buttons, carb heat */
 function paintCubControls(){
@@ -2987,14 +3024,14 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
     if('colorSpace' in tx&&THREE.SRGBColorSpace) tx.colorSpace=THREE.SRGBColorSpace; return tx;
   }
   var fabBody=fabricTex(false,3,2), fabWing=fabricTex(true,10,1);
-  var yellow=new THREE.MeshStandardMaterial({color:0xf6b500,map:fabBody,bumpMap:fabBody,bumpScale:0.25,roughness:0.52,metalness:0.02});
-  var yellowTop=new THREE.MeshStandardMaterial({color:0xffc61a,map:fabWing,bumpMap:fabWing,bumpScale:0.35,roughness:0.46,metalness:0.02});
-  var yellowDark=new THREE.MeshStandardMaterial({color:0xd18f00,map:fabBody,roughness:0.6,metalness:0.02});
+  var yellow=new THREE.MeshStandardMaterial({color:0xf6b500,map:fabBody,bumpMap:fabBody,bumpScale:0.25,roughness:0.42,metalness:0.02,envMap:envTex,envMapIntensity:0.35}); /* v30: dope sheen */
+  var yellowTop=new THREE.MeshStandardMaterial({color:0xffc61a,map:fabWing,bumpMap:fabWing,bumpScale:0.35,roughness:0.38,metalness:0.02,envMap:envTex,envMapIntensity:0.45});
+  var yellowDark=new THREE.MeshStandardMaterial({color:0xa86e00,map:fabBody,roughness:0.65,metalness:0.02}); /* v30: deeper belly/underside shade separates her from the field */
   var black=new THREE.MeshStandardMaterial({color:0x141414,roughness:0.5});
-  var glass=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.05,metalness:0.1,transparent:true,opacity:0.42,emissive:0x1a2c38,emissiveIntensity:0.35});
+  var glass=new THREE.MeshStandardMaterial({color:0xbcd9e8,roughness:0.04,metalness:0.15,transparent:true,opacity:0.38,emissive:0x1a2c38,emissiveIntensity:0.25,envMap:envTex,envMapIntensity:1.1}); /* v30: sky reflection in the greenhouse */
   /* tyre tread + sidewall lettering ring, procedural */
   var tyreCv=document.createElement('canvas'); tyreCv.width=256; tyreCv.height=64;
-  var tcx=tyreCv.getContext('2d'); tcx.fillStyle='#1b1b1b'; tcx.fillRect(0,0,256,64);
+  var tcx=tyreCv.getContext('2d'); tcx.fillStyle='#101010'; tcx.fillRect(0,0,256,64);
   tcx.fillStyle='#2c2c2c'; for(var tr=0;tr<16;tr++){ tcx.save(); tcx.translate(tr*16+8,32); tcx.rotate(0.5); tcx.fillRect(-3,-26,6,52); tcx.restore(); }
   tcx.fillStyle='rgba(200,200,200,0.5)'; tcx.font='700 11px Arial'; tcx.fillText('8.00-4  •  CUB  •  ',8,12); tcx.fillText('8.00-4  •  CUB  •  ',136,12);
   var tyreTex=new THREE.CanvasTexture(tyreCv); tyreTex.wrapS=tyreTex.wrapT=THREE.RepeatWrapping; tyreTex.repeat.set(3,1);
@@ -3081,12 +3118,29 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   part(new THREE.BoxGeometry(1.05,0.15,1.66),yellowTop,0,0.99,-0.62);
   [-1,1].forEach(function(side){
     var half=new THREE.Group(); half.position.set(side*0.5,0.99,-0.62); half.rotation.z=side*0.038; inner.add(half);
-    var w=new THREE.Mesh(new THREE.BoxGeometry(4.95,0.14,1.62),yellowTop); w.position.x=side*2.47; w.castShadow=true; half.add(w);
-    var under=new THREE.Mesh(new THREE.BoxGeometry(4.95,0.05,1.56),yellowDark); under.position.set(side*2.47,-0.08,0); half.add(under);
-    var le=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.085,4.95,10),yellowTop);
-    le.rotation.z=Math.PI/2; le.position.set(side*2.47,0,-0.81); le.castShadow=true; half.add(le);
-    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.81,12,9),yellowTop);
-    tip.scale.set(0.28,0.1,1); tip.position.x=side*4.95; tip.castShadow=true; half.add(tip);
+    /* v30: real airfoil section (USA-35B-ish: blunt LE, cambered top,
+       flat-ish bottom, thin TE) lofted root->tip with taper + washout */
+    var prof=[[-0.81,0.0],[-0.78,0.055],[-0.62,0.095],[-0.35,0.12],[0.0,0.115],[0.35,0.085],[0.62,0.045],[0.81,0.004],[0.62,-0.02],[0.3,-0.038],[-0.1,-0.045],[-0.5,-0.035],[-0.74,-0.015]];
+    function airfoilGeo(){
+      var stations=[[0,1,0],[3.4,0.97,0.012],[4.55,0.88,0.03],[4.95,0.62,0.05]];
+      var posA=[],idxA=[];
+      stations.forEach(function(st){
+        prof.forEach(function(pt){
+          posA.push(side*st[0], pt[1]*st[1]+st[2]*(pt[0]+0.81), pt[0]*st[1]);
+        });
+      });
+      var np=prof.length;
+      for(var si=0;si<stations.length-1;si++) for(var pi=0;pi<np;pi++){
+        var a=si*np+pi,b=si*np+(pi+1)%np,c=(si+1)*np+pi,d=(si+1)*np+(pi+1)%np;
+        if(side>0) idxA.push(a,c,b,b,c,d); else idxA.push(a,b,c,b,d,c);
+      }
+      var g=new THREE.BufferGeometry();
+      g.setAttribute('position',new THREE.Float32BufferAttribute(posA,3));
+      g.setIndex(idxA); g.computeVertexNormals(); return g;
+    }
+    var w=new THREE.Mesh(airfoilGeo(),yellowTop); w.castShadow=true; half.add(w);
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.55,12,9),yellowTop);
+    tip.scale.set(0.35,0.13,0.95); tip.position.set(side*4.95,0.05,0); tip.castShadow=true; half.add(tip);
     var ailPivot=new THREE.Group(); ailPivot.position.set(side*3.45,-0.02,0.76); half.add(ailPivot); /* hinge line */
     var ail=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.07,0.44),yellow);
     ail.position.set(0,0,0.22); ail.castShadow=true; ailPivot.add(ail);
@@ -3101,8 +3155,20 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
     var jury=part(new THREE.CylinderGeometry(0.022,0.022,0.85,6),yellowDark,side*1.5,0.35,-0.55); jury.rotation.z=side*0.5;
   });
   /* tail: fin with rounded top, rudder, stabilizer, elevator, black trim */
-  var fin=part(new THREE.BoxGeometry(0.09,1.1,1.2),yellowTop,0,0.68,2.95); fin.rotation.x=0.16;
-  var finTop=part(new THREE.SphereGeometry(0.55,10,8),yellowTop,0,1.18,3.05); finTop.scale.set(0.1,0.55,1.05);
+  /* v30: fin profile — swept leading edge curving into a rounded top,
+     like the real J-3 tail, extruded thin */
+  (function(){
+    var pts=[[2.35,0.18],[2.55,0.62],[2.82,1.05],[3.08,1.32],[3.32,1.38],[3.38,1.1],[3.38,0.25],[3.0,0.14]];
+    var posA=[],idxA=[],th=0.045;
+    [-th,th].forEach(function(xx){ pts.forEach(function(pt){ posA.push(xx,pt[1],pt[0]); }); });
+    var np=pts.length;
+    for(var pi=0;pi<np;pi++){ var a=pi,b=(pi+1)%np,c=np+pi,d=np+(pi+1)%np; idxA.push(a,b,c,b,d,c); }
+    for(var pi2=1;pi2<np-1;pi2++){ idxA.push(0,pi2+1,pi2); idxA.push(np,np+pi2,np+pi2+1); }
+    var g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(posA,3));
+    g.setIndex(idxA); g.computeVertexNormals();
+    var fin=new THREE.Mesh(g,yellowTop); fin.castShadow=true; inner.add(fin);
+  })();
   cubRudderMesh=new THREE.Group(); cubRudderMesh.position.set(0,0.58,3.33); inner.add(cubRudderMesh); /* hinge line */
   part(new THREE.BoxGeometry(0.08,1.05,0.66),yellow,0,0,0.33,cubRudderMesh);
   /* registration N76SVF — period black lettering, both sides of the fin */
@@ -3133,7 +3199,7 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   cubElevMesh=new THREE.Group(); cubElevMesh.position.set(0,0.26,3.54); inner.add(cubElevMesh); /* hinge line */
   part(new THREE.BoxGeometry(3.35,0.07,0.56),yellow,0,0,0.28,cubElevMesh);
   /* taildragger gear: splayed bungee legs, axle fairing, big tyres, tailwheel */
-  cubGearMat=yellowTop.clone();
+  cubGearMat=yellowDark.clone(); /* v30: gear legs a shade deeper than the wing so they read against grass */
   [-1,1].forEach(function(side){
     var leg=part(new THREE.CylinderGeometry(0.06,0.07,1.55,8),cubGearMat,side*0.64,-0.74,-1.55); leg.rotation.z=side*0.44;
     var leg2=part(new THREE.CylinderGeometry(0.055,0.065,1.5,8),cubGearMat,side*0.62,-0.72,-0.92); leg2.rotation.z=side*0.42; leg2.rotation.x=-0.36;
@@ -3145,21 +3211,91 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
     for(var hb=0;hb<6;hb++){ var ba=hb/6*Math.PI*2;
       part(new THREE.SphereGeometry(0.028,7,6),steel,side*1.15,-1.32+Math.sin(ba)*0.12,-1.5+Math.cos(ba)*0.12); }
   });
-  var axle=part(new THREE.BoxGeometry(1.95,0.1,0.22),yellowDark,0,-1.32,-1.5);
+  var axle=part(new THREE.BoxGeometry(1.95,0.1,0.22),black,0,-1.32,-1.5);
   var tw=part(new THREE.CylinderGeometry(0.16,0.16,0.1,12),tyre,0,-0.58,3.6); tw.rotation.z=Math.PI/2;
   var spring=part(new THREE.BoxGeometry(0.07,0.5,0.16),steel,0,-0.32,3.52); spring.rotation.x=0.3;
+  /* ===== v30 exterior detail pack: the bits a pilot's eye checks ===== */
+  /* exposed A-65 cylinders: finned jugs, valve covers, pushrod tubes,
+     intake pipes — they poke out of the boot cowl on a real J-3 */
+  [-1,1].forEach(function(side){
+    [-3.18,-2.82].forEach(function(cz){
+      for(var finI=0;finI<5;finI++)
+        part(new THREE.BoxGeometry(0.3,0.035,0.3),black,side*0.52,-0.16+finI*0.085,cz);
+      var vc=part(new THREE.BoxGeometry(0.1,0.3,0.34),steel,side*0.68,0.02,cz); /* valve cover */
+      var pr=part(new THREE.CylinderGeometry(0.022,0.022,0.5,6),steel,side*0.6,-0.3,cz+0.1);
+      pr.rotation.z=side*0.5;
+      var ip=part(new THREE.CylinderGeometry(0.035,0.035,0.55,7),steel,side*0.45,-0.38,cz);
+      ip.rotation.z=side*0.9;
+    });
+    /* exhaust stack curving down/back from the muffler */
+    var ex1=part(new THREE.CylinderGeometry(0.05,0.055,0.6,8),steel,side*0.34,-0.55,-2.75);
+    ex1.rotation.x=0.9; ex1.rotation.z=side*0.2;
+  });
+  /* fuel cap + cork wire on the nose tank, ahead of the windshield */
+  part(new THREE.CylinderGeometry(0.075,0.085,0.06,10),black,0,0.58,-2.35);
+  var corkWire=part(new THREE.CylinderGeometry(0.006,0.006,0.34,5),steel,0,0.76,-2.35);
+  part(new THREE.SphereGeometry(0.028,8,6),new THREE.MeshStandardMaterial({color:0xc9a86a,roughness:0.9}),0,0.94,-2.35);
+  /* pitot mast under the left wing + static port */
+  var pitot=part(new THREE.CylinderGeometry(0.016,0.016,0.42,6),steel,-2.6,0.72,-1.25);
+  var pitotTip=part(new THREE.CylinderGeometry(0.02,0.014,0.22,6),steel,-2.6,0.52,-1.36);
+  pitotTip.rotation.x=Math.PI/2;
+  /* door outline, hinges and latch (right side, over the split door) */
+  [-1.12,0.02].forEach(function(dz){
+    part(new THREE.BoxGeometry(0.02,0.95,0.035),black,0.485,0.48,dz);
+  });
+  part(new THREE.BoxGeometry(0.02,0.035,1.18),black,0.485,0.94,-0.55);
+  part(new THREE.BoxGeometry(0.02,0.035,1.18),black,0.485,0.03,-0.55);
+  [0.78,0.2].forEach(function(hy){ part(new THREE.BoxGeometry(0.05,0.09,0.07),steel,0.49,hy,-1.12); });
+  part(new THREE.BoxGeometry(0.04,0.035,0.16),steel,0.5,0.42,0.06); /* latch handle */
+  /* fuselage step + grab handle behind the cabin */
+  part(new THREE.BoxGeometry(0.3,0.04,0.16),black,0.55,-0.62,0.35);
+  var grab=part(new THREE.TorusGeometry(0.09,0.018,6,12),steel,0.42,0.55,0.75);
+  grab.rotation.y=Math.PI/2;
+  /* tailwheel leaf spring (stacked leaves) + steering springs */
+  [0,1,2].forEach(function(li){
+    var leaf=part(new THREE.BoxGeometry(0.07,0.025,0.62-li*0.1),steel,0,-0.34-li*0.045,3.42+li*0.03);
+    leaf.rotation.x=0.42;
+  });
+  [-1,1].forEach(function(side){
+    var ss2=part(new THREE.CylinderGeometry(0.012,0.012,0.5,5),steel,side*0.14,-0.42,3.45);
+    ss2.rotation.z=side*0.55; ss2.rotation.x=0.4;
+  });
+  /* trim tab outline on the elevator + rudder horn */
+  part(new THREE.BoxGeometry(0.9,0.02,0.3),yellowDark,-0.8,0.045,0.34,cubElevMesh);
+  part(new THREE.BoxGeometry(0.16,0.05,0.1),steel,0,0.1,-0.05,cubRudderMesh);
+  /* AO creases: soft dark gradients at wing roots + gear attach points */
+  [-1,1].forEach(function(side){
+    var ao=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.7),
+      new THREE.MeshBasicMaterial({color:0x1a1408,transparent:true,opacity:0.20,depthWrite:false}));
+    ao.position.set(side*0.62,0.9,-0.62); ao.rotation.x=-Math.PI/2; ao.rotation.z=side*0.2;
+    inner.add(ao);
+    var ao2=new THREE.Mesh(new THREE.PlaneGeometry(0.9,1.3),
+      new THREE.MeshBasicMaterial({color:0x1a1408,transparent:true,opacity:0.22,depthWrite:false}));
+    ao2.position.set(side*0.5,-0.52,-1.25); ao2.rotation.y=side*Math.PI/2;
+    inner.add(ao2);
+  });
   /* contact shadow — scene-level, stays flat on the ground under the wheels
      and fuselage, aligned with heading (v27: was a child of the airframe and
      pitched/rolled with her, sliding off the wheels). Radial-gradient alpha. */
   var shCv=document.createElement('canvas'); shCv.width=128; shCv.height=128;
   var shCx=shCv.getContext('2d');
-  var shGr=shCx.createRadialGradient(64,64,6,64,64,63);
-  shGr.addColorStop(0,'rgba(10,22,8,0.62)'); shGr.addColorStop(0.55,'rgba(10,22,8,0.34)'); shGr.addColorStop(1,'rgba(10,22,8,0)');
+  var shGr=shCx.createRadialGradient(64,64,4,64,64,63);
+  shGr.addColorStop(0,'rgba(8,18,6,0.80)'); shGr.addColorStop(0.45,'rgba(8,18,6,0.55)'); shGr.addColorStop(0.78,'rgba(8,18,6,0.22)'); shGr.addColorStop(1,'rgba(8,18,6,0)');
   shCx.fillStyle=shGr; shCx.fillRect(0,0,128,128);
   var shTex=new THREE.CanvasTexture(shCv);
   var shGeo=new THREE.CircleGeometry(1,30); shGeo.rotateX(-Math.PI/2);
-  cubShadow=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({map:shTex,transparent:true,opacity:0.85,depthWrite:false}));
-  cubShadow.scale.set(2.35,1,4.05); cubShadow.position.set(0,0.045,560); cubShadow.renderOrder=2;
+  /* v30: tighter, darker core + a distinct dark patch under each wheel —
+     the old huge soft ellipse read as a stain she was melded into */
+  cubShadow=new THREE.Group();
+  var shMain=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({map:shTex,transparent:true,opacity:0.95,depthWrite:false}));
+  shMain.scale.set(1.95,1,3.45); shMain.renderOrder=2; cubShadow.add(shMain);
+  cubShadow.userData.mats=[shMain.material];
+  [[-0.98,-1.32,0.42,0.62],[0.98,-1.32,0.42,0.62],[0,3.42,0.2,0.34]].forEach(function(wp){
+    var patch=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({map:shTex,transparent:true,opacity:0.95,depthWrite:false}));
+    patch.scale.set(wp[2],1,wp[3]); patch.position.set(wp[0],0.012,wp[1]); patch.renderOrder=3;
+    cubShadow.add(patch); cubShadow.userData.mats.push(patch.material);
+  });
+  cubShadow.position.set(0,0.045,560);
   scene.add(cubShadow);
   /* prop: laminated wood, brass leading-edge sheathing + tips */
   cubProp=new THREE.Group(); cubProp.position.set(0,0.03,-3.56); inner.add(cubProp);
@@ -3613,8 +3749,9 @@ function cubStep(dt,inp){
     var aglS=Math.max(0,pos.y-gyPose-CUB.gear);
     cubShadow.position.set(pos.x,gyPose+0.045,pos.z);
     cubShadow.rotation.y=yaw;
-    cubShadow.material.opacity=clamp(0.88-aglS*0.055,0,0.88);
-    var shGrow=1+Math.min(aglS,14)*0.05; cubShadow.scale.set(2.35*shGrow,1,4.05*shGrow);
+    var shOp=clamp(0.96-aglS*0.06,0,0.96);
+    cubShadow.userData.mats.forEach(function(m){ m.opacity=shOp; });
+    var shGrow=1+Math.min(aglS,14)*0.05; cubShadow.scale.set(shGrow,1,shGrow);
     cubShadow.visible=aglS<16&&aircraft==='cub';
   }
   if(cubYarnSegs){ /* yaw string: stream, deflect, flutter, droop */
@@ -4929,6 +5066,15 @@ function animate(){
     if(windmillRotor) windmillRotor.rotation.z+=dt*1.4;
     if(pondWater){ pondWater.position.y=0.07+Math.sin(ringPulse*1.4)*0.015; pondWater.material.opacity=0.9+Math.sin(ringPulse*2.2)*0.05; }
     sun.position.set(pos.x+40,pos.y+60,pos.z+25); sun.target.position.copy(pos);
+    /* v30: shadow camera tightens near the ground so the Cub's wheels and
+       gear cast a crisp, dark shadow that anchors her to the strip;
+       it widens with altitude for scenery shadows from cruise. */
+    var shRad=clamp(26+Math.max(0,pos.y-curGroundY)*0.55,26,85);
+    if(Math.abs(sun.shadow.camera.right-shRad)/shRad>0.12){
+      sun.shadow.camera.left=-shRad; sun.shadow.camera.right=shRad;
+      sun.shadow.camera.top=shRad; sun.shadow.camera.bottom=-shRad;
+      sun.shadow.camera.updateProjectionMatrix();
+    }
     if(window.__skyDome) window.__skyDome.position.copy(camera.position);
     /* fog + depth range stretch with altitude: pasture detail down low,
        quadrant-to-quadrant views from the Cub's cruise and the ceiling */
@@ -4948,8 +5094,8 @@ function animate(){
         camera.up.set(0,1,0);
         var outDist=(camera.aspect<0.7)?12.5:8.6; /* cover-screen portrait needs more room */
         camera.position.copy(pos).addScaledVector(fwd2,outDist).addScaledVector(right2,3.4);
-        camera.position.y=pos.y+2.1;
-        var lookOut=new THREE.Vector3().copy(pos).addScaledVector(fwd2,0.6); lookOut.y=pos.y+0.85;
+        camera.position.y=pos.y+1.55; /* v30: lower, side-on — gear, tyres and shadow gap read clearly */
+        var lookOut=new THREE.Vector3().copy(pos).addScaledVector(fwd2,0.6); lookOut.y=pos.y+0.7;
         camera.lookAt(lookOut);
         if(dmgShake>0.01) dmgShake=0;
         renderer.render(scene,camera);
