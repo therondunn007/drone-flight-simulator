@@ -546,6 +546,7 @@
     <button id="cubCarbBtn" type="button" aria-pressed="false">🌡️ CARB HEAT<small id="cubCarbState">OFF</small></button>
     <button id="cubMagBtn" type="button">🧲 MAGS<small id="cubMagState">OFF</small></button>
     <button id="cubDoorBtn" type="button" aria-pressed="false">🚪 DOOR<small id="cubDoorState">CLOSED</small></button>
+    <button id="cubAltBtn" type="button">🎚️ KOLLSMAN<small id="cubAltState">29.92</small></button>
   </div>
 
   <div id="cubStart" aria-label="Hand-prop engine start">
@@ -578,7 +579,8 @@
       <div class="gps-f gps-wide"><b id="gpsHome">—</b><span>BRG · DIST TO HOME STRIP</span></div>
       <div class="gps-f"><b id="gpsNear">—</b><span>NEAREST</span></div>
       <div class="gps-f"><b id="gpsFuel">12.0 gal</b><span>FUEL</span></div>
-      <div class="gps-f"><b>09/27</b><span>HOME RWY</span></div>
+      <div class="gps-f"><b>09/27 · 600 FT</b><span>HOME RWY · ELEV</span></div>
+      <div class="gps-f gps-wide"><b id="gpsWx">—</b><span>OAT · DENSITY ALT</span></div>
     </div>
   </div>
 
@@ -604,7 +606,7 @@
   <div id="settingsPanel" role="dialog" aria-label="Settings">
     <div class="set-card">
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v26</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v27</div>
       <p>Choose which stick does what. These are the four standard RC stick layouts — pick the one that feels right and the labels under the sticks (and the keyboard controls) update to match, right away, even mid-flight.</p>
       <div class="set-list" id="stickModeList">
         <button class="set-opt" type="button" data-stickmode="3">
@@ -655,7 +657,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture is now the centre of a <b>100 nautical mile world</b> — snow-capped mountains NW, deep forest NE, desert SW, river country SE, one river running through it all, a grass strip with field markers and a windsock south of home, and a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to any quadrant, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture is now the centre of a <b>100 nautical mile world</b> — snow-capped mountains NW, deep forest NE, desert SW, river country SE, one river running through it all, a grass strip with field markers and a windsock south of home, and a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to any quadrant, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -666,7 +668,7 @@
         <div class="cg"><b>☰ Menu — buttons tucked away</b><span>The moment you tap Start flying, every button across the top — Challenges, Settings, Take off, RTH, camera, gimbal, sound, full screen, Reset and the C·N·S switch — tucks into one orange ☰ Menu button at the top, so nothing covers the view while you fly. Telemetry, radar and battery stay put. Tap ☰ Menu any time you need a button, then ✕ Close to tuck them away again. Keyboard: <kbd>M</kbd>.</span></div>
         <div class="cg"><b>👁️ Clear-screen button</b><span>The small button on the right edge cycles the screen: everything visible → sticks only (menus &amp; HUD hidden) → clean screen. Clean mode hides the menus, buttons and the sticks themselves — but the telemetry, battery and radar stay up, and the sticks stay LIVE: their touch zones hold their usual spots, invisible, so you can keep flying by feel while still seeing speed, altitude and where home is. Tap it again to bring everything back exactly as it was. Keyboard: <kbd>H</kbd>.</span></div>
         <div class="cg"><b>⚙️ Stick settings</b><span>Want slide on the left stick and turn on the right? Tap ⚙️ Settings (top right) and pick Mode 3 — or Modes 1 &amp; 4, which move climb to the right stick. The labels under the sticks change to match.</span></div>
-        <div class="cg"><b>🧭 Radar &amp; wind</b><span>The plate on the left edge is a north-up radar: you in the center (white wedge = your heading), H is home, the red square is the barn, and the teal rim pointer always aims home. Under it, the wind dial shows the real gusting wind — the arrow points the way it's blowing, with its speed in mph.</span></div>
+        <div class="cg"><b>🧭 Radar &amp; wind</b><span>The plate on the left edge is a north-up radar: you in the center (white wedge = your heading), H is home, the red square is the barn, and the teal rim pointer always aims home. Under it, the wind dial shows the real gusting wind — the label gives the direction it's blowing FROM (aviation style), the arrow points where the air is going, speed in mph. Wind matters in the Cub: crab into it or drift, headwinds shorten the roll, tailwinds stretch it, and she weathervanes on the ground — aileron into the wind while you taxi.</span></div>
         <div class="cg"><b>🎯 Challenges (optional)</b><span>Eleven fun levels now — the original six (Ring Rush is now all 16 rings at once, any order) plus Farm Tour, Pond Hopper, Livestock Loop, Hoop Run and Power Line Patrol across the far fields. Play one, quit anytime, or ignore them and stay in Free Fly.</span></div>
         <div class="cg"><b>🐴 Horses &amp; obstacles</b><span>24 horses graze the paddocks near and far (tails swish, heads bob) alongside cows, sheep and chickens — they're solid, so don't clip them. Thread the striped pylons, hoops and arch gates, hop the hurdles, and mind the windmill blades and power poles.</span></div>
         <div class="cg"><b>💥 Crash damage is real</b><span>Hit a tree, the barn, a fence, a pole, a building, an animal or the ground hard and the HULL meter drops — the screen flashes, the camera shakes and smoke trails. A hurt drone flies weak and sputtery; wreck it completely and a fresh drone appears on the pad at full hull and full battery. Land on the pad to repair.</span></div>
@@ -675,9 +677,9 @@
 
         <div class="cg"><b>🗺️ Places — four quadrants</b><span>☰ Menu → 🗺️ Places jumps you to the NW mountains, NE forest, SW desert or SE river country (the drone arrives hovering, the Cub in cruise). Home brings you back to the pasture and strip. The ceiling is 12,500 ft everywhere.</span></div>
         <div class="cg"><b>🛩️ Piper J-3 Cub — controls</b><span>☰ Menu → aircraft button swaps the drone for a 65 hp J-3 on the grass strip (runway 09/27). <b>Right stick is the Cub's stick:</b> ↑↓ elevator (PULL back/down = nose up), ←→ ailerons. <b>Left stick:</b> ↑↓ throttle — it <b>holds where you set it</b>, like a real quadrant, not spring-centered — and ←→ rudder pedals, springing back to neutral. <b>🛑 BRAKE</b> button (hold it) = heel brakes for taxi and run-up; <kbd>B</kbd> works too. <b>↟/↡ TRIM</b> buttons = the J-3 trim crank, usable in flight (<kbd>[</kbd>/<kbd>]</kbd>). <b>🌡️ CARB HEAT</b> toggles carb heat (<kbd>C</kbd> in Cub mode): long low-power descents without it can ice the carb — rough running and fading power — pull heat to clear it; heat costs a little power while it's on. Keyboard: <kbd>W</kbd>/<kbd>S</kbd> throttle, <kbd>A</kbd>/<kbd>D</kbd> rudder, arrows = stick. Tail rises ~25 mph, rotate ~45, stall 38, Vy 55, cruise 75, Vne 122, no flaps — slip her to get down steep. Coordinate with rudder or she'll tell you: adverse yaw, P-factor and torque are all in there.</span></div>
-        <div class="cg"><b>🌀 Stalls &amp; spins — the real thing</b><span>She stalls at 38 mph power-off (faster in a turn — Vs × √load factor), with buffet, horn, nose drop and a wing drop if you're uncoordinated. Stall her with rudder in and she'll spin: incipient first, then developed autorotation, nose steep down, airspeed staying low. Recover the real way — <b>PARE</b>: <b>P</b>ower idle, <b>A</b>ilerons neutral, <b>R</b>udder full opposite the rotation, <b>E</b>levator briskly forward to break the stall — then ease out of the dive. Wrong inputs (aileron into the spin, pulling back, power left in) delay or prevent recovery. A spiral dive is different: airspeed and G build — throttle idle, wings level, then pull.</span></div>
+        <div class="cg"><b>🌀 Stalls &amp; spins — the real thing</b><span>She stalls at 38 mph power-off (faster in a turn — Vs × √load factor), with airframe buffet, mushy controls and fading wind noise — she never had a stall horn, or electrics to run one — then the nose drop and a wing drop if you're uncoordinated. Stall her with rudder in and she'll spin: incipient first, then developed autorotation, nose steep down, airspeed staying low. Recover the real way — <b>PARE</b>: <b>P</b>ower idle, <b>A</b>ilerons neutral, <b>R</b>udder full opposite the rotation, <b>E</b>levator briskly forward to break the stall — then ease out of the dive. Wrong inputs (aileron into the spin, pulling back, power left in) delay or prevent recovery. A spiral dive is different: airspeed and G build — throttle idle, wings level, then pull.</span></div>
         <div class="cg"><b>🌀 Hand-prop, mags, door &amp; rear seat</b><span>She has <b>no starter and no electrics</b>: tap the fuel valve on, pump the primer 2–3 times cold (none warm — over-prime and she floods; clear her with throttle full, mags OFF, a couple of dead swings), crack the throttle with the left stick, mags BOTH (“contact!”), set fuel/prime/mags/throttle from beside the cockpit, step out to the nose (outside view, brakes and chocks holding her), hold the heel brakes and swipe down across the prop blade — she coughs, catches and settles to a ~600 rpm idle, then tap 🧗 Climb in for the rear-seat solo cockpit view (vintage panel, cork gauge, Garmin on the dash, door state visible) with the engine running. The 📷 button in the Cub controls toggles one-tap between cockpit and external chase (whole Cub, wood/brass prop, control surfaces moving) in flight; 🎥 reset-and-lock still governs chase panning. Swing with mags OFF and she just turns over dead; swing with lots of throttle and no brakes and she'll surge forward and teach you why. A skip-to-running option is there for repeat starts (full-throttle static ~2,150, redline 2,300; rpm rises in a dive and falls in a climb like a fixed-pitch prop should). After the first time you can tick “skip the sequence” for a one-tap start. The <b>🧲 MAGS</b> button cycles OFF/L/R/BOTH — do a run-up mag check on the brakes and watch each mag drop ~85 rpm; flying on one mag costs a little power and smoothness. <b>No mixture control</b> — the A-65 J-3 runs fixed mixture; power simply falls off with altitude. The <b>🚪 DOOR</b> button opens the split door (top half up, bottom half down) for open-air flying — more wind in your ears, a touch more drag. FPV cam in the Cub is the <b>rear seat</b>, solo over the nose, exactly as a J-3 is flown alone. Firm arrivals bounce on the <b>bungee-cord gear</b> — springy, not damped — so hold her off or go around.</span></div>
-        <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash maps the whole 100 nm with bearing and distance home. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
+        <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash maps the whole 100 nm with bearing and distance home. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over the desert; expect sink over the river and forest. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
         <div class="cg"><b>🎥 Reset + lock view</b><span>Tap 🎥 Reset view once: the camera snaps behind you AND locks, so stray pans can't move it mid-flight (button shows 🔒 View locked). Tap it again to unlock and pan freely. Keyboard: <kbd>V</kbd>.</span></div>
         <div class="cg"><b>🎵 Ambient music</b><span>A slow, calm synthesized pad drifts along while you free-fly (it fades out during challenges). Turn it on or off any time in ⚙️ Settings — the 🔊 Sound button mutes everything, music included.</span></div>
       </div>
@@ -819,42 +821,55 @@ function setMusic(on){
 var container=document.getElementById('scene');
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9fc3e2);
-scene.fog=new THREE.Fog(0xa9c6de, 500, 8000); /* dynamic: stretches with altitude, see animate() */
+scene.fog=new THREE.Fog(0xc3d5e2, 500, 8000); /* v27: horizon haze colour matched to sky dome */ /* dynamic: stretches with altitude, see animate() */
 var camera=new THREE.PerspectiveCamera(62, innerWidth/innerHeight, 0.1, 220000);
 /* gradient sky dome — soft horizon haze to zenith blue, like a real clear morning */
 (function skyDome(){
-  var cv=document.createElement('canvas'); cv.width=4; cv.height=256; var cx=cv.getContext('2d');
-  var gr=cx.createLinearGradient(0,0,0,256);
-  gr.addColorStop(0,'#5f97c8'); gr.addColorStop(0.45,'#8fb8dd'); gr.addColorStop(0.72,'#c3d9ec'); gr.addColorStop(0.88,'#e6e9dd'); gr.addColorStop(1,'#eef0e2');
-  cx.fillStyle=gr; cx.fillRect(0,0,4,256);
+  var cv=document.createElement('canvas'); cv.width=1024; cv.height=512; var cx=cv.getContext('2d');
+  var gr=cx.createLinearGradient(0,0,0,512);
+  gr.addColorStop(0,'#3e74ad'); gr.addColorStop(0.34,'#6ea3cf'); gr.addColorStop(0.58,'#a8c8e2'); gr.addColorStop(0.76,'#d3e2ea'); gr.addColorStop(0.88,'#e9ead8'); gr.addColorStop(1,'#f2ecd8');
+  cx.fillStyle=gr; cx.fillRect(0,0,1024,512);
+  /* warm sun glow baked toward the sun azimuth + a soft horizon band */
+  var sg=cx.createRadialGradient(300,150,10,300,150,340);
+  sg.addColorStop(0,'rgba(255,244,205,0.95)'); sg.addColorStop(0.12,'rgba(255,232,175,0.55)'); sg.addColorStop(0.45,'rgba(255,225,170,0.16)'); sg.addColorStop(1,'rgba(255,225,170,0)');
+  cx.fillStyle=sg; cx.fillRect(0,0,1024,512);
+  var hg=cx.createLinearGradient(0,380,0,512);
+  hg.addColorStop(0,'rgba(238,240,224,0)'); hg.addColorStop(1,'rgba(238,240,224,0.55)');
+  cx.fillStyle=hg; cx.fillRect(0,380,1024,132);
   var tex=new THREE.CanvasTexture(cv); if('colorSpace' in tex&&THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
   var dome=new THREE.Mesh(new THREE.SphereGeometry(170000,24,14), new THREE.MeshBasicMaterial({map:tex,side:THREE.BackSide,fog:false,depthWrite:false}));
   dome.renderOrder=-1; scene.add(dome); window.__skyDome=dome;
 })();
 /* procedural grass texture — speckled, uneven pasture tones instead of one flat green */
 function makeGrassTexture(){
-  var cv=document.createElement('canvas'); cv.width=256; cv.height=256; var cx=cv.getContext('2d');
-  cx.fillStyle='#6d9c50'; cx.fillRect(0,0,256,256);
-  var tones=['#639549','#77a759','#5c8a43','#7fae60','#6a9750','#86b166','#597f3e'];
-  for(var i=0;i<5200;i++){ cx.fillStyle=tones[(Math.random()*tones.length)|0]; cx.globalAlpha=0.25+Math.random()*0.5; var s=1+Math.random()*3; cx.fillRect(Math.random()*256,Math.random()*256,s,s*0.6); }
-  for(var b=0;b<26;b++){ cx.fillStyle=Math.random()<0.5?'#8a9a58':'#5d8a46'; cx.globalAlpha=0.10+Math.random()*0.12; cx.beginPath(); cx.ellipse(Math.random()*256,Math.random()*256,14+Math.random()*30,8+Math.random()*18,Math.random()*3,0,7); cx.fill(); }
+  var cv=document.createElement('canvas'); cv.width=512; cv.height=512; var cx=cv.getContext('2d');
+  cx.fillStyle='#67964b'; cx.fillRect(0,0,512,512);
+  var tones=['#5d8c43','#719f53','#54803c','#7cab5d','#648f4a','#82b268','#4f7838','#8fae62'];
+  for(var b=0;b<70;b++){ cx.fillStyle=Math.random()<0.42?'#93a05c':'#598647'; cx.globalAlpha=0.08+Math.random()*0.13; cx.beginPath(); cx.ellipse(Math.random()*512,Math.random()*512,22+Math.random()*64,13+Math.random()*36,Math.random()*3,0,7); cx.fill(); }
+  /* thousands of individual blade strokes — reads as grass, not green paint */
+  cx.lineWidth=1;
+  for(var i=0;i<15000;i++){ cx.strokeStyle=tones[(Math.random()*tones.length)|0]; cx.globalAlpha=0.3+Math.random()*0.55;
+    var bx=Math.random()*512, by=Math.random()*512, bh=2.5+Math.random()*4.5, lean=(Math.random()-0.5)*2.4;
+    cx.beginPath(); cx.moveTo(bx,by); cx.lineTo(bx+lean,by-bh); cx.stroke(); }
+  /* dry / worn flecks */
+  for(var d=0;d<900;d++){ cx.fillStyle=Math.random()<0.5?'#a9a165':'#8a7a4a'; cx.globalAlpha=0.12+Math.random()*0.25; cx.fillRect(Math.random()*512,Math.random()*512,1.6,1.1); }
   cx.globalAlpha=1;
-  var tex=new THREE.CanvasTexture(cv); tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.repeat.set(90,90); if('colorSpace' in tex&&THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
+  var tex=new THREE.CanvasTexture(cv); tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.repeat.set(170,170); tex.anisotropy=8; if('colorSpace' in tex&&THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
   return tex;
 }
 camera.position.set(0,4,14);
 var renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap;
-if('outputColorSpace' in renderer&&THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace; else if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; /* v27: soft-edged shadows */
+if('outputColorSpace' in renderer&&THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace; else if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
 container.appendChild(renderer.domElement);
 
-var hemi=new THREE.HemisphereLight(0xcfeaff,0x4a6b3a,1.0); scene.add(hemi);
-var sun=new THREE.DirectionalLight(0xfff2d8,1.6); sun.position.set(40,60,25); sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-60; sun.shadow.camera.right=60; sun.shadow.camera.top=60; sun.shadow.camera.bottom=-60; sun.shadow.camera.far=180;
+var hemi=new THREE.HemisphereLight(0xd6ecff,0x55703f,0.92); scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xffe2ae,1.85); /* v27: warmer late-morning sun */ sun.position.set(40,60,25); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-85; sun.shadow.camera.right=85; sun.shadow.camera.top=85; sun.shadow.camera.bottom=-85; sun.shadow.camera.far=260; sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03;
 scene.add(sun); scene.add(sun.target);
-var fill=new THREE.DirectionalLight(0xbcd8ff,0.35); fill.position.set(-30,20,-40); scene.add(fill);
+var fill=new THREE.DirectionalLight(0xbcd8ff,0.28); fill.position.set(-30,20,-40); scene.add(fill);
 
 /* landmarks (shared by scenery, rings and collision) */
 var BARN={x:42,z:-42};   /* fly-through barn, doors on north & south ends */
@@ -1065,7 +1080,7 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
 })();
 
 /* ground — daytime pasture */
-var groundMat=new THREE.MeshStandardMaterial({color:0xffffff,map:makeGrassTexture(),roughness:1,metalness:0});
+var grassTex=makeGrassTexture(); var groundMat=new THREE.MeshStandardMaterial({color:0xf2f5ec,map:grassTex,bumpMap:grassTex,bumpScale:0.6,roughness:1,metalness:0});
 var ground=new THREE.Mesh(new THREE.CircleGeometry(960,72),groundMat); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 /* varied grass patches, worn pasture tones — muted, uneven, spread over the doubled board */
 var patchCols=[0x74975a,0x648f4b,0x7d9c5f,0x6b914e,0x87a065,0x5f8445,0x93a06b];
@@ -1092,7 +1107,7 @@ var track2=new THREE.Mesh(new THREE.PlaneGeometry(4,44), new THREE.MeshStandardM
 (function buildPond(){
   var shore=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0xc2b088,roughness:1}));
   shore.rotation.x=-Math.PI/2; shore.scale.set(POND.rx+3.5,POND.rz+3,1); shore.position.set(POND.x,0.03,POND.z); shore.receiveShadow=true; scene.add(shore);
-  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x47748f,roughness:0.08,metalness:0.12,transparent:true,opacity:0.95}));
+  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.03,metalness:0.42,transparent:true,opacity:0.94}));
   water.rotation.x=-Math.PI/2; water.scale.set(POND.rx,POND.rz,1); water.position.set(POND.x,0.07,POND.z); water.receiveShadow=true; scene.add(water); pondWater=water;
   var deep=new THREE.Mesh(new THREE.CircleGeometry(1,28), new THREE.MeshStandardMaterial({color:0x2b6ea3,roughness:0.2,transparent:true,opacity:0.85}));
   deep.rotation.x=-Math.PI/2; deep.scale.set(POND.rx*0.55,POND.rz*0.55,1); deep.position.set(POND.x-2,0.085,POND.z+1); scene.add(deep);
@@ -1130,6 +1145,13 @@ var windsock=null; /* {group, cone} — updated in the main loop from windX/wind
   flat(STRIP.len,STRIP.wid,0x5d8a3e,0.028,0,0);                    /* the strip: deep mowed green, reads against pasture */
   for(var ms=0;ms<6;ms++) flat(STRIP.len,STRIP.wid/6,(ms%2)?0x649544:0x578237,0.031,0,-STRIP.wid/2+STRIP.wid/12+ms*STRIP.wid/6); /* mow stripes */
   flat(STRIP.len,2.6,0xa8c686,0.034,0,0);                          /* worn centreline */
+  [-1.05,1.05].forEach(function(tx){ flat(STRIP.len*0.94,0.55,0x4c7038,0.037,0,tx,0.5); }); /* twin tyre tracks where Cubs roll */
+  [-1,1].forEach(function(end){ /* worn, dusty touchdown zones inside each threshold */
+    var td=flat(120,15,0x9a8a58,0.038,end*(STRIP.len/2-95),0,0.34); td.material.depthWrite=false;
+    var td2=flat(64,9,0x8a7a4c,0.04,end*(STRIP.len/2-78),0,0.3); td2.material.depthWrite=false;
+  });
+  for(var dp=0;dp<26;dp++){ var dpx=(Math.random()-0.5)*STRIP.len*0.96, dpz=(Math.random()-0.5)*(STRIP.wid+22);
+    var dirt=flat(4+Math.random()*11,2.5+Math.random()*5,Math.random()<0.5?0x8a7a4c:0x77683f,0.033,dpx,dpz,0.16+Math.random()*0.18); dirt.material.depthWrite=false; }
   [-1,1].forEach(function(sd){ flat(STRIP.len,0.9,0xf4f7ee,0.036,0,sd*(STRIP.wid/2-0.8)); }); /* white edge lines */
   /* threshold markers: white bars across each end, like a real grass field */
   [-1,1].forEach(function(end){
@@ -1245,6 +1267,16 @@ treePos.forEach(function(t,i){ dummy.position.set(t.x,0.85*t.s,t.z); dummy.scale
 pineIdx.forEach(function(t,i){ dummy.position.set(t.x,(1.7+2.0)*t.s,t.z); dummy.scale.setScalar(t.s); dummy.rotation.set(0,Math.random()*3,0); dummy.updateMatrix(); pines.setMatrixAt(i,dummy.matrix); });
 oakIdx.forEach(function(t,i){ dummy.position.set(t.x,(1.7+1.6)*t.s,t.z); dummy.scale.set(t.s,t.s*0.82,t.s); dummy.rotation.set(0,Math.random()*3,0); dummy.updateMatrix(); oaks.setMatrixAt(i,dummy.matrix); });
 scene.add(trunks); scene.add(pines); scene.add(oaks);
+/* v27: second canopy layer — pines get a narrower upper cone, oaks an offset
+   crown puff, so trees stop reading as lollipops. Two extra instanced draws. */
+var pineTopGeo=new THREE.ConeGeometry(1.15,3.0,7);
+var pineTops=new THREE.InstancedMesh(pineTopGeo,pineMat,Math.max(1,pineIdx.length));
+pineIdx.forEach(function(t,i){ dummy.position.set(t.x,(1.7+3.6)*t.s,t.z); dummy.scale.setScalar(t.s); dummy.rotation.set(0,Math.random()*3,0); dummy.updateMatrix(); pineTops.setMatrixAt(i,dummy.matrix); });
+pineTops.castShadow=true; scene.add(pineTops);
+var oakPuffGeo=new THREE.SphereGeometry(1.55,8,6);
+var oakPuffs=new THREE.InstancedMesh(oakPuffGeo,oakMat,Math.max(1,oakIdx.length));
+oakIdx.forEach(function(t,i){ dummy.position.set(t.x+0.9*t.s,(1.7+2.5)*t.s,t.z+0.4*t.s); dummy.scale.set(t.s,t.s*0.8,t.s); dummy.rotation.set(0,Math.random()*3,0); dummy.updateMatrix(); oakPuffs.setMatrixAt(i,dummy.matrix); });
+oakPuffs.castShadow=true; scene.add(oakPuffs);
 /* natural per-tree color variation — no two trees quite the same green */
 (function tintTrees(){
   var c=new THREE.Color();
@@ -1297,14 +1329,14 @@ var fenceSegs=[]; /* {x1,z1,x2,z2} — fences are solid: flying into one hurts (
 /* ---- SECOND POND in the expanded field ---- */
 (function buildPond2(){
   var shore=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0xc2b088,roughness:1})); shore.rotation.x=-Math.PI/2; shore.scale.set(POND2.rx+3.5,POND2.rz+3,1); shore.position.set(POND2.x,0.03,POND2.z); shore.receiveShadow=true; scene.add(shore);
-  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x47748f,roughness:0.08,metalness:0.12,transparent:true,opacity:0.95})); water.rotation.x=-Math.PI/2; water.scale.set(POND2.rx,POND2.rz,1); water.position.set(POND2.x,0.07,POND2.z); scene.add(water);
+  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.03,metalness:0.42,transparent:true,opacity:0.94})); water.rotation.x=-Math.PI/2; water.scale.set(POND2.rx,POND2.rz,1); water.position.set(POND2.x,0.07,POND2.z); scene.add(water);
   for(var rk=0;rk<16;rk++){ var ra=rk/16*Math.PI*2; var rock=new THREE.Mesh(new THREE.DodecahedronGeometry(0.4+Math.random()*0.4), new THREE.MeshStandardMaterial({color:0x8d9291,roughness:1,flatShading:true})); rock.position.set(POND2.x+Math.cos(ra)*(POND2.rx+1.5),0.22,POND2.z+Math.sin(ra)*(POND2.rz+1.3)); rock.castShadow=true; scene.add(rock); }
 })();
 
 /* ---- THIRD & FOURTH PONDS in the far fields of the doubled-again board ---- */
 [POND3,POND4].forEach(function(PD){
   var shore=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0xb3a37f,roughness:1})); shore.rotation.x=-Math.PI/2; shore.scale.set(PD.rx+4,PD.rz+3.4,1); shore.position.set(PD.x,0.03,PD.z); shore.receiveShadow=true; scene.add(shore);
-  var water=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0x47748f,roughness:0.08,metalness:0.12,transparent:true,opacity:0.95})); water.rotation.x=-Math.PI/2; water.scale.set(PD.rx,PD.rz,1); water.position.set(PD.x,0.07,PD.z); water.receiveShadow=true; scene.add(water);
+  var water=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.03,metalness:0.42,transparent:true,opacity:0.94})); water.rotation.x=-Math.PI/2; water.scale.set(PD.rx,PD.rz,1); water.position.set(PD.x,0.07,PD.z); water.receiveShadow=true; scene.add(water);
   var deep=new THREE.Mesh(new THREE.CircleGeometry(1,30), new THREE.MeshStandardMaterial({color:0x2e5468,roughness:0.18,transparent:true,opacity:0.85})); deep.rotation.x=-Math.PI/2; deep.scale.set(PD.rx*0.55,PD.rz*0.55,1); deep.position.set(PD.x-3,0.085,PD.z+2); scene.add(deep);
   var rockMat2=new THREE.MeshStandardMaterial({color:0x878d8a,roughness:1,flatShading:true});
   var reedMat2=new THREE.MeshStandardMaterial({color:0x55793d,roughness:1});
@@ -1345,14 +1377,14 @@ function makeHorse(color,maneColor,grazing){
 }
 (function horses(){
   var herd=[[ -118,-78,0x8a5a33,0x3a2415,false],[ -126,-64,0xd8d3c8,0x555049,true],[ -108,-62,0x3f2d20,0x1e140c,false],[118,96,0xb07a45,0x4a2e18,true],[132,82,0x6e4525,0x2b1a0e,false],[92,-138,0x222222,0x111111,false],[-92,142,0x9c6b3f,0x3a2415,true],[158,-38,0xc9a06a,0x6b4423,false],[34,152,0x7a4a28,0x2e1a0e,true],[-168,96,0x8a5a33,0x3a2415,false],[205,128,0xd8d3c8,0x555049,false],[-205,-142,0x5a3a22,0x241408,true]];
-  herd.forEach(function(h,i){ var horse=makeHorse(h[2],h[3],h[4]); horse.position.set(h[0],0,h[1]); horse.rotation.y=Math.random()*Math.PI*2; horse.scale.setScalar(1.05); scene.add(horse); solidColliders.push({x:h[0],z:h[1],r:1.7,h:2.4}); });
+  herd.forEach(function(h,i){ var horse=makeHorse(h[2],h[3],h[4]); horse.position.set(h[0],0,h[1]); horse.rotation.y=Math.random()*Math.PI*2; horse.scale.setScalar(1.05); scene.add(horse); solidColliders.push({x:h[0],z:h[1],r:1.7,h:2.4}); var hp=horseParts[horseParts.length-1]; if(hp){hp.x=h[0];hp.z=h[1];} });
   /* water trough + hay feeder near the main herd */
   var trough=boxAt(scene,3.2,0.7,1.1,new THREE.MeshStandardMaterial({color:0x4a6b7a,roughness:.6,metalness:.3}),-116,0.35,-70); boxAt(scene,3,0.12,0.9,new THREE.MeshStandardMaterial({color:0x3f8fc2,roughness:.2}),-116,0.68,-70);
 })();
 /* far-field herds for the doubled-again board — more horses out in the new pastures */
 (function farHerds(){
   var herd2=[[330,300,0x8a5a33,0x3a2415,false],[346,286,0xd8d3c8,0x555049,true],[318,318,0x3f2d20,0x1e140c,false],[-350,-300,0xb07a45,0x4a2e18,true],[-366,-284,0x222222,0x111111,false],[470,-320,0x9c6b3f,0x3a2415,true],[-480,330,0x7a4a28,0x2e1a0e,false],[560,120,0xc9a06a,0x6b4423,false],[-560,-420,0x8a5a33,0x3a2415,true],[140,600,0x6e4525,0x2b1a0e,false],[-240,560,0xd8d3c8,0x555049,true],[620,-140,0x5a3a22,0x241408,false]];
-  herd2.forEach(function(h){ var horse=makeHorse(h[2],h[3],h[4]); horse.position.set(h[0],0,h[1]); horse.rotation.y=Math.random()*Math.PI*2; horse.scale.setScalar(1.05); scene.add(horse); solidColliders.push({x:h[0],z:h[1],r:1.7,h:2.4}); });
+  herd2.forEach(function(h){ var horse=makeHorse(h[2],h[3],h[4]); horse.position.set(h[0],0,h[1]); horse.rotation.y=Math.random()*Math.PI*2; horse.scale.setScalar(1.05); scene.add(horse); solidColliders.push({x:h[0],z:h[1],r:1.7,h:2.4}); var hp=horseParts[horseParts.length-1]; if(hp){hp.x=h[0];hp.z=h[1];} });
 })();
 function makeCow(color,patched){
   var g=new THREE.Group(); var coat=new THREE.MeshStandardMaterial({color:color,roughness:.9}); var white=new THREE.MeshStandardMaterial({color:0xf2efe8,roughness:.9}); var dark=new THREE.MeshStandardMaterial({color:0x2b2119,roughness:1});
@@ -1455,10 +1487,20 @@ var FAR_GATES=[[330,-300,0.5],[520,330,-0.4],[-480,-260,0.8],[-180,560,0.2],[600
 /* ---- THE BARN — big red barn, doors open at both ends, fly right through ---- */
 (function buildBarn(){
   var g=new THREE.Group(); g.position.set(BARN.x,0,BARN.z); scene.add(g);
-  var red=new THREE.MeshStandardMaterial({color:0x8f3a2b,roughness:0.92});
-  var redDark=new THREE.MeshStandardMaterial({color:0x7a3125,roughness:0.95});
+  /* weathered vertical barn planks, procedural */
+  function plankTex(base,dark,light){ var cv=document.createElement('canvas'); cv.width=256; cv.height=256; var cx=cv.getContext('2d');
+    cx.fillStyle=base; cx.fillRect(0,0,256,256);
+    for(var px=0;px<256;px+=32){ cx.fillStyle=(px/32)%2?dark:light; cx.globalAlpha=0.35; cx.fillRect(px,0,32,256);
+      cx.globalAlpha=0.85; cx.fillStyle='rgba(30,16,10,0.8)'; cx.fillRect(px,0,2,256);
+      for(var gr=0;gr<26;gr++){ cx.strokeStyle=Math.random()<0.5?'rgba(40,20,12,0.35)':'rgba(255,220,190,0.16)'; cx.globalAlpha=0.5;
+        var gx=px+3+Math.random()*27; cx.beginPath(); cx.moveTo(gx,0); cx.lineTo(gx+(Math.random()-0.5)*5,256); cx.stroke(); } }
+    for(var ws=0;ws<40;ws++){ cx.fillStyle='rgba(210,200,180,0.10)'; cx.globalAlpha=0.5; cx.fillRect(Math.random()*256,Math.random()*256,3+Math.random()*14,20+Math.random()*70); }
+    cx.globalAlpha=1; var tx=new THREE.CanvasTexture(cv); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(3,1.4); tx.anisotropy=8;
+    if('colorSpace' in tx&&THREE.SRGBColorSpace) tx.colorSpace=THREE.SRGBColorSpace; return tx; }
+  var red=new THREE.MeshStandardMaterial({map:plankTex('#8f3a2b','#7c3123','#9c4633'),roughness:0.92});
+  var redDark=new THREE.MeshStandardMaterial({map:plankTex('#7a3125','#692a1f','#873a2b'),roughness:0.95});
   var trim=new THREE.MeshStandardMaterial({color:0xe9e2d2,roughness:0.8});
-  var roofMat=new THREE.MeshStandardMaterial({color:0x6d7276,roughness:0.72,metalness:0.25});
+  var roofMat=new THREE.MeshStandardMaterial({color:0x767c80,roughness:0.48,metalness:0.55}); /* galvanised roof sheen */
   var wood=new THREE.MeshStandardMaterial({color:0x7a5c3e,roughness:0.95});
   function box(w,h,d,mat,x,y,z,parent){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; (parent||g).add(m); return m; }
   /* dirt floor */
@@ -1509,7 +1551,7 @@ var FAR_GATES=[[330,-300,0.5],[520,330,-0.4],[-480,-260,0.8],[-180,560,0.2],[600
 
 /* clouds */
 var clouds=[];
-var cloudMat=new THREE.MeshStandardMaterial({color:0xf4f6f4,roughness:1,transparent:true,opacity:.82});
+var cloudMat=new THREE.MeshStandardMaterial({color:0xf7f8f5,roughness:1,transparent:true,opacity:.78,emissive:0x9db4c4,emissiveIntensity:0.18});
 for(var c=0;c<26;c++){ var cl=new THREE.Group(); for(var p=0;p<5;p++){ var puff=new THREE.Mesh(new THREE.SphereGeometry(2.2+Math.random()*2.6,10,8),cloudMat); puff.position.set(p*2.6-5,Math.random()*0.8,Math.random()*1.6-0.8); puff.scale.y=0.5; cl.add(puff);} cl.position.set((Math.random()-0.5)*1500,36+Math.random()*30,(Math.random()-0.5)*1500); scene.add(cl); clouds.push(cl); }
 /* high cloud layer for the big world — big puffs at Cub altitudes, spread over the quadrants */
 for(var hc=0;hc<70;hc++){ var hcl=new THREE.Group(); for(var hp=0;hp<5;hp++){ var hpuff=new THREE.Mesh(new THREE.SphereGeometry(180+Math.random()*260,10,8),cloudMat); hpuff.position.set(hp*260-520,Math.random()*60,Math.random()*180-90); hpuff.scale.y=0.42; hcl.add(hpuff);} hcl.position.set((Math.random()-0.5)*150000,950+Math.random()*850,(Math.random()-0.5)*150000); scene.add(hcl); clouds.push(hcl); }
@@ -1648,7 +1690,7 @@ var gLens=new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.062,0.05,16),glassMa
 var gDot=new THREE.Mesh(new THREE.CircleGeometry(0.022,10),new THREE.MeshBasicMaterial({color:0x7fd4ff})); gDot.position.set(0,-0.01,-0.182); gimbal.add(gDot);
 /* downward vision sensors + landing feet (Mini has tiny feet, no tall gear) */
 [-0.14,0.14].forEach(function(ex){ var s=dMesh(new THREE.CylinderGeometry(0.05,0.05,0.02,10),darkMat,ex,-0.245,0.28); });
-[[-0.3,-0.42],[0.3,-0.42],[-0.3,0.5],[0.3,0.5]].forEach(function(fp){ dMesh(new THREE.BoxGeometry(0.09,0.14,0.2),shellDark,fp[0],-0.27,fp[1]); });
+[[-0.3,-0.42],[0.3,-0.42],[-0.3,0.5],[0.3,0.5]].forEach(function(fp){ dMesh(new THREE.BoxGeometry(0.09,0.19,0.2),shellDark,fp[0],-0.295,fp[1]); }); /* v27: foot bottoms at -0.39 -> exactly on the pad top (pos.y 0.42, pad 0.03) */
 /* rear status LED strip */
 dMesh(new THREE.BoxGeometry(0.16,0.035,0.02),new THREE.MeshBasicMaterial({color:0x37ff8b}),0,-0.02,1.0);
 /* damage smoke — a soft dark puff trailing the drone, invisible until the hull is hurt */
@@ -2235,6 +2277,7 @@ function paintCubControls(){
   var cb=document.getElementById('cubCarbBtn');
   if(cb){ cb.classList.toggle('on',!!cub.carbHeat); cb.setAttribute('aria-pressed',cub.carbHeat?'true':'false');
     var st=document.getElementById('cubCarbState'); if(st) st.textContent=cub.carbHeat?'ON — CLEARING ICE':'OFF'; }
+  var as=document.getElementById('cubAltState'); if(as) as.textContent=(cub.kollsman||29.92).toFixed(2)+(Math.abs((cub.kollsman||29.92)-QNH_INHG)<0.005?' · SET':' · QNH '+QNH_INHG.toFixed(2));
   var camB=document.getElementById('cubCamBtn');
   if(camB) camB.innerHTML=(typeof camMode!=='undefined'&&camMode===1?'📷 COCKPIT':'📷 CHASE')+'<small>TAP · COCKPIT ⇄ CHASE</small>';
   var mb=document.getElementById('cubMagBtn');
@@ -2257,7 +2300,7 @@ function adjustTrim(d){
 function toggleCarbHeat(){
   if(typeof cub==='undefined'||!cub) return;
   initAudio(); cub.carbHeat=!cub.carbHeat; paintCubControls();
-  toast(cub.carbHeat?'🌡️ Carb heat ON — rpm drops a touch, ice melts':'🌡️ Carb heat OFF — full power, watch for ice in long descents',2400);
+  toast(cub.carbHeat?'🌡️ Carb heat ON — watch for the ~50 rpm drop, ice melts':'🌡️ Carb heat OFF — full power, watch for ice in long descents',2400);
   beep(cub.carbHeat?880:620,0.1,0.08);
 }
 (function wireCubControls(){
@@ -2291,6 +2334,12 @@ function toggleCarbHeat(){
   if(mb) mb.addEventListener('click',function(){ cycleMags(); });
   var db=document.getElementById('cubDoorBtn');
   if(db) db.addEventListener('click',function(){ toggleDoor(); });
+  var ab=document.getElementById('cubAltBtn');
+  if(ab) ab.addEventListener('click',function(){ initAudio();
+    if(cub.onGround){ cub.kollsman=QNH_INHG;
+      toast('🎚️ Kollsman set '+QNH_INHG.toFixed(2)+' — altimeter reads field elevation 600 ft',3000); }
+    else toast('🎚️ Kollsman '+(cub.kollsman||29.92).toFixed(2)+' · QNH '+QNH_INHG.toFixed(2)+' — set it on the ground to 600 ft',3000);
+    paintCubControls(); beep(760,0.08,0.07); });
   var fb=document.getElementById('cubFuelBtn');
   if(fb) fb.addEventListener('click',function(){ initAudio(); cub.fuelOn=!cub.fuelOn; paintCubStart();
     toast(cub.fuelOn?'⛽ Fuel valve ON — gravity feed from the nose tank':'⛽ Fuel valve OFF'); beep(660,0.08,0.07); });
@@ -2298,7 +2347,7 @@ function toggleCarbHeat(){
   if(pb) pb.addEventListener('click',function(){ initAudio();
     cub.primerPumps++; cub.primed=cub.primerPumps>0;
     var limit=cub.warm>0?1:3;
-    if(cub.primerPumps>limit){ cub.flooded=true;
+    if(cub.primerPumps>limit){ cub.flooded=true; if(window.spawnPrimerDrip) spawnPrimerDrip();
       toast('💧 Flooded her! Too much prime. Clear it: throttle FULL, mags OFF, swipe the prop twice — then retry',4200); beep(330,0.22,0.1); }
     else toast('💧 Primer pump '+cub.primerPumps+(cub.warm>0?' — she\'s warm, that\'s plenty':' of 2–3 cold'),1600);
     paintCubStart(); beep(720,0.07,0.07); });
@@ -2408,7 +2457,7 @@ function swingProp(){
   if(cub.mags==='OFF'){ cub.rpm=Math.max(cub.rpm,260);
     toast('🌀 Turns over dead — mags are OFF. Mags BOTH, “contact!”, then swing',3200); beep(196,0.18,0.09); return; }
   cub.fuelOn=true; cub.mags='BOTH';
-  cub.engineOn=true; cub.startT=1.6; cub.rpm=Math.max(cub.rpm,170);
+  cub.engineOn=true; cub.startT=1.6; cub.rpm=Math.max(cub.rpm,170); if(window.spawnExhaustPuff) spawnExhaustPuff();
   cub.warm=600;
   try{ localStorage.setItem('cubStartedOnce','1'); }catch(e){}
   paintCubControls(); paintCubStart();
@@ -2567,7 +2616,7 @@ function updateNav(){
   var wDeg=((Math.atan2(windX,-windZ)*180/Math.PI)%360+360)%360;
   navEls.arrow.style.transform='translate(-50%,-50%) rotate('+(wDeg-90).toFixed(1)+'deg)';
   navEls.spd.textContent=Math.round(wMph)+' mph';
-  navEls.dir.textContent=wMag<0.4?'WIND · CALM':'WIND → '+COMPASS8[Math.round(wDeg/45)%8];
+  navEls.dir.textContent=wMag<0.4?'WIND · CALM':'WIND FROM '+COMPASS8[Math.round(((wDeg+180)%360)/45)%8]; /* aviation: direction it blows FROM; arrow shows where it goes */
 }
 
 
@@ -2591,22 +2640,67 @@ function updateNav(){
    Keyboard: W/S throttle · A/D rudder · ↑↓ elevator · ←→ ailerons · B brakes.
    Brakes on touch: throttle idle + left stick pulled fully down. */
 var aircraft='drone';
-var CUB={m:553,S:16.6,P:48500,gear:1.1};
-var cub={thr:0,V:0,gamma:0,theta:0.19,phi:0,beta:0,onGround:true,stall:false,ias:0,vs:0,yawRate:0,brake:false,stallWarnT:0,vneWarnT:0,fuel:12,fuelWarned:false,refuelT:0,rpm:600,power:0,trim:0,carbHeat:false,carbIce:0,iceWarnT:0,brakeBtn:false,spin:0,spinDir:1,spinTurns:0,spinWarnT:0,load:1,alphaDeg:0,spiral:false,engineOn:false,mags:'OFF',fuelOn:false,primed:false,primerPumps:0,flooded:false,clearSwings:0,warm:0,outside:true,thetaRate:0,startStep:0,startT:0,doorOpen:false,gearFlex:0,gearVel:0}; /* fuel: gallons, 12-gal J-3 tank; rpm: A-65, idle ~600, static ~2,150, redline 2,300 */
+var CUB={m:553,S:16.6,P:48500,gear:1.078}; /* gear = origin height above ground at rest theta 0.19: wheel bottoms exactly on grass (v27 stance) */
+var cub={thr:0,V:0,gamma:0,theta:0.19,phi:0,beta:0,onGround:true,stall:false,ias:0,vs:0,yawRate:0,brake:false,stallWarnT:0,vneWarnT:0,fuel:12,fuelWarned:false,refuelT:0,rpm:600,power:0,trim:0,carbHeat:false,carbIce:0,iceWarnT:0,brakeBtn:false,spin:0,spinDir:1,spinTurns:0,spinWarnT:0,load:1,alphaDeg:0,spiral:false,engineOn:false,mags:'OFF',fuelOn:false,primed:false,primerPumps:0,flooded:false,clearSwings:0,warm:0,outside:true,thetaRate:0,startStep:0,startT:0,doorOpen:false,gearFlex:0,gearVel:0,kollsman:29.92,hours:0,gearStain:0}; /* fuel: gallons, 12-gal J-3 tank; rpm: A-65, idle ~600, static ~2,150, redline 2,300 */
 var FUEL_DRUM={x:34,z:STRIP.z-30}; /* refuel point at the home strip */
+/* home strip sits in Tennessee farm country (Ashland City area): 600 ft MSL.
+   Altimeter, density altitude and the Garmin all reckon from there; AGL
+   readouts stay height above the ground under her. */
+var FIELD_ELEV_FT=600;
+var OAT_C=(function(){ var d=new Date(); return Math.round((19+7*Math.sin((d.getHours()+d.getMinutes()/60-9)/24*Math.PI*2))*10)/10; })(); /* outside air temp, follows time of day */
+var QNH_INHG=(function(){ var d=new Date(); var day=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  return Math.round((29.92+0.32*Math.sin(day*2.399))*100)/100; })(); /* today's pressure — set the Kollsman or the altimeter lies */
+function densityAltFt(mslFt,oatC){ return mslFt+120*(oatC-(15-1.98*mslFt/1000)); }
+function densitySigma(mslFt,oatC){ /* density vs standard day AT THE FIELD, so a standard day at home flies the book numbers */
+  return Math.exp(-(densityAltFt(mslFt,oatC)-FIELD_ELEV_FT)*0.3048/8500); }
+function altIndicatedFt(mslFt,kollsmanInHg,qnhInHg){ return mslFt+(kollsmanInHg-qnhInHg)*1000; }
+function compassDeviation(hdgDeg){ /* the little card screwed to the panel */
+  var card=[2,1,0,-1,-2,-1,0,1], f=((hdgDeg%360)+360)%360/45, i=Math.floor(f)%8;
+  return card[i]+(card[(i+1)%8]-card[i])*(f-Math.floor(f)); }
+function thermalLift(x,z,aglM){ /* desert thermals up, river/forest sink; fades with height */
+  var fade=clamp(1-aglM/1400,0,1); if(fade<=0) return 0;
+  var cell=Math.sin(x*0.0011+1.7)*Math.sin(z*0.0009-0.6)+0.6*Math.sin(x*0.0023)*Math.sin(z*0.0019+2.1);
+  if(x<-2500&&z>2500) return Math.max(0,cell)*1.5*fade;          /* SW desert: rising */
+  if(x>2500&&z>2500) return -0.55*fade*(0.6+0.4*cell);           /* SE river country: sink */
+  if(x>2500&&z<-2500) return -0.4*fade*(0.6+0.4*cell);           /* NE forest: gentle sink */
+  return cell*0.25*fade;                                          /* home country: a whisper */
+}
+try{ cub.hours=parseFloat(localStorage.getItem('cubHours')||'0')||0; }catch(e){}
 var cubGroup=new THREE.Group(); cubGroup.visible=false; scene.add(cubGroup);
-var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBottom=null, cubRudderMesh=null, cubElevMesh=null, cubAilL=null, cubAilR=null, cubShadow=null;
+var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBottom=null, cubRudderMesh=null, cubElevMesh=null, cubAilL=null, cubAilR=null, cubShadow=null, cubYarnSegs=null, cubGearMat=null;
 (function buildCub(){
   /* v25 rebuild: she must read instantly as a J-3 — deep Piper yellow with
      panel variation, real fuselage volume, glass cabin, dihedral wing,
      bungee gear under her and a contact shadow so she sits ON the strip
      instead of blending into it. Nose at -Z. */
-  var yellow=new THREE.MeshStandardMaterial({color:0xf6b500,roughness:0.48,metalness:0.04});
-  var yellowTop=new THREE.MeshStandardMaterial({color:0xffc61a,roughness:0.42,metalness:0.04});
-  var yellowDark=new THREE.MeshStandardMaterial({color:0xd18f00,roughness:0.58,metalness:0.04});
-  var black=new THREE.MeshStandardMaterial({color:0x141414,roughness:0.55});
-  var glass=new THREE.MeshStandardMaterial({color:0x39586e,roughness:0.1,metalness:0.55,emissive:0x0d1c26});
-  var tyre=new THREE.MeshStandardMaterial({color:0x191919,roughness:1});
+  /* v27 photorealism: doped-fabric weave + rib tapes, procedural canvas.
+     Near-white map so the Piper yellow shows through with a fabric grain. */
+  function fabricTex(ribs,repX,repY){
+    var cv=document.createElement('canvas'); cv.width=256; cv.height=256; var cx=cv.getContext('2d');
+    cx.fillStyle='#f7f2e2'; cx.fillRect(0,0,256,256);
+    for(var wy=0;wy<256;wy+=2){ cx.fillStyle=(wy/2)%2?'rgba(120,95,40,0.07)':'rgba(255,255,255,0.09)'; cx.fillRect(0,wy,256,1); }
+    for(var wx=0;wx<256;wx+=2){ cx.fillStyle=(wx/2)%2?'rgba(120,95,40,0.05)':'rgba(255,255,255,0.07)'; cx.fillRect(wx,0,1,256); }
+    if(ribs){ for(var rx=0;rx<256;rx+=32){ cx.fillStyle='rgba(105,80,25,0.20)'; cx.fillRect(rx,0,3,256);
+      cx.fillStyle='rgba(255,255,255,0.28)'; cx.fillRect(rx+3,0,2,256);
+      cx.fillStyle='rgba(80,60,20,0.4)'; for(var st=4;st<256;st+=12) cx.fillRect(rx+1,st,1.6,5); } }
+    for(var sm=0;sm<26;sm++){ cx.fillStyle='rgba(130,100,45,0.05)'; cx.beginPath(); cx.ellipse(Math.random()*256,Math.random()*256,12+Math.random()*30,6+Math.random()*14,Math.random()*3,0,7); cx.fill(); }
+    var tx=new THREE.CanvasTexture(cv); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(repX,repY); tx.anisotropy=8;
+    if('colorSpace' in tx&&THREE.SRGBColorSpace) tx.colorSpace=THREE.SRGBColorSpace; return tx;
+  }
+  var fabBody=fabricTex(false,3,2), fabWing=fabricTex(true,10,1);
+  var yellow=new THREE.MeshStandardMaterial({color:0xf6b500,map:fabBody,bumpMap:fabBody,bumpScale:0.25,roughness:0.52,metalness:0.02});
+  var yellowTop=new THREE.MeshStandardMaterial({color:0xffc61a,map:fabWing,bumpMap:fabWing,bumpScale:0.35,roughness:0.46,metalness:0.02});
+  var yellowDark=new THREE.MeshStandardMaterial({color:0xd18f00,map:fabBody,roughness:0.6,metalness:0.02});
+  var black=new THREE.MeshStandardMaterial({color:0x141414,roughness:0.5});
+  var glass=new THREE.MeshStandardMaterial({color:0x9fc4d8,roughness:0.05,metalness:0.1,transparent:true,opacity:0.42,emissive:0x1a2c38,emissiveIntensity:0.35});
+  /* tyre tread + sidewall lettering ring, procedural */
+  var tyreCv=document.createElement('canvas'); tyreCv.width=256; tyreCv.height=64;
+  var tcx=tyreCv.getContext('2d'); tcx.fillStyle='#1b1b1b'; tcx.fillRect(0,0,256,64);
+  tcx.fillStyle='#2c2c2c'; for(var tr=0;tr<16;tr++){ tcx.save(); tcx.translate(tr*16+8,32); tcx.rotate(0.5); tcx.fillRect(-3,-26,6,52); tcx.restore(); }
+  tcx.fillStyle='rgba(200,200,200,0.5)'; tcx.font='700 11px Arial'; tcx.fillText('8.00-4  •  CUB  •  ',8,12); tcx.fillText('8.00-4  •  CUB  •  ',136,12);
+  var tyreTex=new THREE.CanvasTexture(tyreCv); tyreTex.wrapS=tyreTex.wrapT=THREE.RepeatWrapping; tyreTex.repeat.set(3,1);
+  if('colorSpace' in tyreTex&&THREE.SRGBColorSpace) tyreTex.colorSpace=THREE.SRGBColorSpace;
+  var tyre=new THREE.MeshStandardMaterial({map:tyreTex,bumpMap:tyreTex,bumpScale:0.8,color:0xffffff,roughness:0.95});
   var steel=new THREE.MeshStandardMaterial({color:0x6a7076,roughness:0.4,metalness:0.7});
   var inner=new THREE.Group(); inner.position.y=0.34; cubGroup.add(inner); /* stance: wheels/tailwheel ON the ground */
   function part(geo,mat,x,y,z,parent){ var m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.castShadow=true; (parent||inner).add(m); return m; }
@@ -2628,6 +2722,12 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   var exh=part(new THREE.CylinderGeometry(0.055,0.055,0.85,8),steel,0.3,-0.52,-2.8); exh.rotation.x=1.15; exh.rotation.z=0.25;
   part(new THREE.BoxGeometry(0.7,0.07,0.85),black,0,0.5,-2.95);                               /* anti-glare + fuel cap panel */
   var cap=part(new THREE.CylinderGeometry(0.09,0.09,0.07,10),steel,0,0.56,-2.8);
+  /* cowling panel seams + fasteners + exhaust/oil staining (v27) */
+  [-3.32,-2.55].forEach(function(sz){ var seam=part(new THREE.TorusGeometry(0.455,0.012,6,22),black,0,0.03,sz); seam.scale.set(0.88,1.1,1); });
+  [-1,1].forEach(function(side){ var hseam=part(new THREE.BoxGeometry(0.015,0.02,1.05),black,side*0.425,0.22,-2.85); });
+  var stain=new THREE.Mesh(new THREE.PlaneGeometry(0.5,1.5),new THREE.MeshBasicMaterial({color:0x2a2018,transparent:true,opacity:0.34,depthWrite:false}));
+  stain.position.set(0.43,-0.34,-2.15); stain.rotation.y=Math.PI/2; stain.rotation.z=0.22; inner.add(stain);
+  var stain2=stain.clone(); stain2.position.set(-0.43,-0.36,-2.2); stain2.rotation.y=-Math.PI/2; inner.add(stain2);
   /* cabin: yellow frame, deep glass band, pillars, windshield, skylight */
   part(new THREE.BoxGeometry(0.88,0.8,1.95),yellow,0,0.44,-0.55);
   part(new THREE.BoxGeometry(0.92,0.48,1.7),glass,0,0.64,-0.55);
@@ -2636,6 +2736,35 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   var shield=part(new THREE.BoxGeometry(0.82,0.66,0.05),glass,0,0.7,-1.56); shield.rotation.x=-0.34;
   part(new THREE.BoxGeometry(0.86,0.06,0.1),yellowTop,0,0.98,-1.42);
   part(new THREE.BoxGeometry(0.7,0.05,1.1),glass,0,0.87,-0.5);                                /* skylight */
+  /* interior seen through the glass: floor, tandem seats, sticks (v27) */
+  var seatMat=new THREE.MeshStandardMaterial({color:0x6e4a2f,roughness:0.9});
+  var floorM=new THREE.MeshStandardMaterial({color:0x4a4238,roughness:1});
+  part(new THREE.BoxGeometry(0.78,0.05,1.9),floorM,0,0.08,-0.5);
+  [-1.05,0.02].forEach(function(sz){
+    part(new THREE.BoxGeometry(0.56,0.12,0.52),seatMat,0,0.28,sz);
+    var back=part(new THREE.BoxGeometry(0.56,0.72,0.11),seatMat,0,0.62,sz+0.3); back.rotation.x=0.16;
+    var stick=part(new THREE.CylinderGeometry(0.025,0.032,0.52,7),black,0,0.36,sz-0.42); stick.rotation.x=-0.18;
+    part(new THREE.SphereGeometry(0.045,8,7),black,0,0.62,sz-0.47);
+  });
+  part(new THREE.BoxGeometry(0.8,0.5,0.06),black,0,0.62,-1.48); /* instrument panel back, seen through windshield */
+  /* yaw string — a bit of red yarn taped to the windshield centreline,
+     the glider pilot's sideslip gauge. It streams with the relative wind:
+     centred when coordinated, blown toward the HIGH wing in a slip and
+     toward the low wing in a skid — always opposite the ball, because the
+     yarn shows where the air comes FROM and the ball shows where gravity
+     pulls. Model beta>0 (left slip / right skid) streams it right. */
+  var tape=part(new THREE.BoxGeometry(0.07,0.1,0.02),new THREE.MeshStandardMaterial({color:0xe8e2d2,roughness:0.9}),0,1.0,-1.52);
+  tape.rotation.x=-0.34;
+  cubYarnSegs=[];
+  var yarnMat=new THREE.MeshBasicMaterial({color:0xd8232a});
+  var yarnParent=new THREE.Group(); yarnParent.position.set(0,1.02,-1.5); inner.add(yarnParent);
+  for(var ys=0;ys<6;ys++){
+    var ySeg=new THREE.Group();
+    if(ys>0) ySeg.position.z=0.085;
+    var yMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.009-ys*0.0008,0.008-ys*0.0008,0.09,5),yarnMat);
+    yMesh.rotation.x=Math.PI/2; yMesh.position.z=0.045;
+    ySeg.add(yMesh); yarnParent.add(ySeg); yarnParent=ySeg; cubYarnSegs.push(ySeg);
+  }
   /* split door, right side */
   cubDoorTop=new THREE.Group(); cubDoorTop.position.set(0.47,0.9,-0.55); inner.add(cubDoorTop);
   var dtMesh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.46,1.15),glass); dtMesh.position.y=-0.23; dtMesh.castShadow=true; cubDoorTop.add(dtMesh);
@@ -2679,12 +2808,12 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   part(new THREE.BoxGeometry(0.08,1.05,0.66),yellow,0,0,0.33,cubRudderMesh);
   /* registration N76SVF — period black lettering, both sides of the fin */
   (function(){
-    var cv=document.createElement('canvas'); cv.width=512; cv.height=128;
-    var cx=cv.getContext('2d'); cx.clearRect(0,0,512,128);
-    cx.fillStyle='#141414'; cx.font='900 92px Georgia,"Times New Roman",serif';
-    cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText('N76SVF',256,68);
+    var cv=document.createElement('canvas'); cv.width=1024; cv.height=256;
+    var cx=cv.getContext('2d'); cx.clearRect(0,0,1024,256);
+    cx.fillStyle='#141414'; cx.font='900 184px Georgia,"Times New Roman",serif';
+    cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText('N76SVF',512,136);
     var tex=new THREE.CanvasTexture(cv); if('colorSpace' in tex&&THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
-    tex.anisotropy=4;
+    tex.anisotropy=8;
     [-1,1].forEach(function(side){
       var m=new THREE.Mesh(new THREE.PlaneGeometry(1.05,0.26),
         new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
@@ -2705,22 +2834,34 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   cubElevMesh=new THREE.Group(); cubElevMesh.position.set(0,0.26,3.54); inner.add(cubElevMesh); /* hinge line */
   part(new THREE.BoxGeometry(3.35,0.07,0.56),yellow,0,0,0.28,cubElevMesh);
   /* taildragger gear: splayed bungee legs, axle fairing, big tyres, tailwheel */
+  cubGearMat=yellowTop.clone();
   [-1,1].forEach(function(side){
-    var leg=part(new THREE.CylinderGeometry(0.06,0.07,1.55,8),yellowTop,side*0.64,-0.74,-1.55); leg.rotation.z=side*0.44;
-    var leg2=part(new THREE.CylinderGeometry(0.055,0.065,1.5,8),yellowTop,side*0.62,-0.72,-0.92); leg2.rotation.z=side*0.42; leg2.rotation.x=-0.36;
+    var leg=part(new THREE.CylinderGeometry(0.06,0.07,1.55,8),cubGearMat,side*0.64,-0.74,-1.55); leg.rotation.z=side*0.44;
+    var leg2=part(new THREE.CylinderGeometry(0.055,0.065,1.5,8),cubGearMat,side*0.62,-0.72,-0.92); leg2.rotation.z=side*0.42; leg2.rotation.x=-0.36;
     for(var bi=0;bi<3;bi++){ var bun=part(new THREE.TorusGeometry(0.11,0.035,6,12),black,side*(0.82+bi*0.05),-1.08-bi*0.09,-1.5); bun.rotation.y=Math.PI/2; }
     var wheel=part(new THREE.CylinderGeometry(0.4,0.4,0.3,18),tyre,side*0.98,-1.32,-1.5); wheel.rotation.z=Math.PI/2;
     var hub=part(new THREE.CylinderGeometry(0.19,0.19,0.32,12),yellowTop,side*0.98,-1.32,-1.5); hub.rotation.z=Math.PI/2;
     var capH=part(new THREE.CylinderGeometry(0.07,0.07,0.35,8),black,side*0.98,-1.32,-1.5); capH.rotation.z=Math.PI/2;
+    var swRing=part(new THREE.TorusGeometry(0.31,0.018,6,22),black,side*1.14,-1.32,-1.5); swRing.rotation.y=Math.PI/2;
+    for(var hb=0;hb<6;hb++){ var ba=hb/6*Math.PI*2;
+      part(new THREE.SphereGeometry(0.028,7,6),steel,side*1.15,-1.32+Math.sin(ba)*0.12,-1.5+Math.cos(ba)*0.12); }
   });
   var axle=part(new THREE.BoxGeometry(1.95,0.1,0.22),yellowDark,0,-1.32,-1.5);
   var tw=part(new THREE.CylinderGeometry(0.16,0.16,0.1,12),tyre,0,-0.58,3.6); tw.rotation.z=Math.PI/2;
   var spring=part(new THREE.BoxGeometry(0.07,0.5,0.16),steel,0,-0.32,3.52); spring.rotation.x=0.3;
-  /* contact shadow — grounds her visually on the grass */
-  cubShadow=new THREE.Mesh(new THREE.CircleGeometry(1,26),
-    new THREE.MeshBasicMaterial({color:0x10240c,transparent:true,opacity:0.42,depthWrite:false}));
-  cubShadow.rotation.x=-Math.PI/2; cubShadow.scale.set(5.4,2.1,1); cubShadow.position.set(0,-1.42,0.1);
-  inner.add(cubShadow);
+  /* contact shadow — scene-level, stays flat on the ground under the wheels
+     and fuselage, aligned with heading (v27: was a child of the airframe and
+     pitched/rolled with her, sliding off the wheels). Radial-gradient alpha. */
+  var shCv=document.createElement('canvas'); shCv.width=128; shCv.height=128;
+  var shCx=shCv.getContext('2d');
+  var shGr=shCx.createRadialGradient(64,64,6,64,64,63);
+  shGr.addColorStop(0,'rgba(10,22,8,0.62)'); shGr.addColorStop(0.55,'rgba(10,22,8,0.34)'); shGr.addColorStop(1,'rgba(10,22,8,0)');
+  shCx.fillStyle=shGr; shCx.fillRect(0,0,128,128);
+  var shTex=new THREE.CanvasTexture(shCv);
+  var shGeo=new THREE.CircleGeometry(1,30); shGeo.rotateX(-Math.PI/2);
+  cubShadow=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({map:shTex,transparent:true,opacity:0.85,depthWrite:false}));
+  cubShadow.scale.set(2.35,1,4.05); cubShadow.position.set(0,0.045,560); cubShadow.renderOrder=2;
+  scene.add(cubShadow);
   /* prop: laminated wood, brass leading-edge sheathing + tips */
   cubProp=new THREE.Group(); cubProp.position.set(0,0.03,-3.56); inner.add(cubProp);
   var woodCv=document.createElement('canvas'); woodCv.width=64; woodCv.height=256;
@@ -2729,7 +2870,7 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   lam.forEach(function(c,i){ wcx.fillStyle=c; wcx.fillRect(i*8,0,8,256); });
   for(var gi=0;gi<260;gi++){ wcx.fillStyle='rgba(60,38,18,'+(Math.random()*0.35)+')'; wcx.fillRect(Math.random()*64,Math.random()*256,1,6+Math.random()*22); }
   var woodTex=new THREE.CanvasTexture(woodCv); if('colorSpace' in woodTex&&THREE.SRGBColorSpace) woodTex.colorSpace=THREE.SRGBColorSpace;
-  var wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:0.42,metalness:0.05});
+  var wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:0.32,metalness:0.05}); /* varnished laminations */
   var brass=new THREE.MeshStandardMaterial({color:0xc9a227,roughness:0.28,metalness:0.9});
   [0,Math.PI].forEach(function(a){
     var holder=new THREE.Group(); holder.rotation.z=a; cubProp.add(holder);
@@ -2750,6 +2891,23 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   cubPropRim=new THREE.Mesh(new THREE.RingGeometry(1.04,1.16,28),new THREE.MeshBasicMaterial({color:0xc9a227,transparent:true,opacity:0.20,side:THREE.DoubleSide,depthWrite:false}));
   cubProp.add(cubPropRim);
 })();
+/* v27 stance: origin height above ground so the lowest wheel bottom sits
+   EXACTLY on the surface at any ground attitude. Model (inner coords):
+   mains centre y=-1.32 z=-1.5 r=0.40, tailwheel y=-0.58 z=3.6 r=0.16,
+   inner offset +0.34. theta>0 = nose up (three-point). At rest theta=0.19
+   both bottoms touch (offset 1.078); tail up theta~0.015 pivots on the
+   mains (offset ~1.36) with the tailwheel clear, as a real Cub does. */
+/* yaw-string deflection (radians, + = tip blown to her right) from
+   sideslip beta: beta>0 in this model is a left slip or right skid, and
+   in both the relative wind comes from her left, so the yarn streams
+   right — toward the high wing in the slip, opposite the ball always. */
+function yawStringAngle(beta){ return clamp(beta*2.4,-0.78,0.78); }
+function cubGroundOffset(theta){
+  var c=Math.cos(theta), sn=Math.sin(theta);
+  var mainNeed=0.40-(-0.98*c+1.5*sn);
+  var tailNeed=0.16-(-0.24*c-3.6*sn);
+  return Math.max(mainNeed,tailNeed);
+}
 function cubResetToStrip(){
   pos.set(STRIP.x-STRIP.len/2+60, CUB.gear, STRIP.z);
   vel.set(0,0,0); yaw=-Math.PI/2; /* facing east, runway 09 */
@@ -2768,6 +2926,7 @@ function setAircraft(kind){
   aircraft=kind;
   drone.visible=(kind==='drone');
   cubGroup.visible=(kind==='cub');
+  if(typeof cubShadow!=='undefined'&&cubShadow) cubShadow.visible=(kind==='cub');
   var b=document.getElementById('aircraftBtn');
   if(b) b.textContent=(kind==='cub')?'🛩️ Piper Cub':'🚁 Drone';
   var hud=document.getElementById('cubHud'); if(hud) hud.style.display=(kind==='cub')?'flex':'none';
@@ -2797,12 +2956,27 @@ function cubStep(dt,inp){
   cub.thr=clamp(cub.thr+inp.thrRate*dt*0.55,0,1);
   if(cub.engineOn) cub.warm=600; else if(cub.warm>0) cub.warm=Math.max(0,cub.warm-dt);
   var altM=Math.max(0,pos.y);
-  var sigma=Math.exp(-altM/8500), rho=1.225*sigma;
+  var mslFt=FIELD_ELEV_FT+altM*3.28084;
+  var oat=(typeof OAT_C!=='undefined')?OAT_C:13.8;
+  var sigma=densitySigma(mslFt,oat), rho=1.225*sigma; /* hot day / high country: thinner air, longer roll, lazier climb */
+  cub.densityAltFt=densityAltFt(mslFt,oat);
   var V=Math.max(0,cub.V);
   var ias=V*Math.sqrt(sigma), iasMph=ias*2.23694;
   var alpha=cub.theta-cub.gamma, alphaDeg=alpha*57.2958;
   cub.alphaDeg=alphaDeg;
   var gy0=groundYAt(pos.x,pos.z), agl=Math.max(0,pos.y-gy0-CUB.gear);
+  /* --- v27 wind, like the real thing. windX/windZ is the air mass moving
+     (same vector the windsock and readout show). Components in body axes:
+     windAlong>0 = tailwind, windCross>0 = wind blowing toward her right
+     (i.e. FROM her left). Airborne she drifts with the whole vector;
+     on the ground cub.V is AIRSPEED and groundspeed = V + windAlong, so
+     headwinds shorten the roll and tailwinds stretch it. --- */
+  var fwdX0=-Math.sin(yaw), fwdZ0=-Math.cos(yaw);
+  var rightX0=Math.cos(yaw), rightZ0=-Math.sin(yaw);
+  var windAlong=windX*fwdX0+windZ*fwdZ0;
+  var windCross=windX*rightX0+windZ*rightZ0;
+  var windMagC=Math.hypot(windX,windZ);
+  cub.windAlong=windAlong; cub.windCross=windCross;
   var ge=clamp(1-agl/10.7,0,1); /* ground effect within about a wingspan */
   /* --- carb ice: long low-power descents without heat ice the carb.
      Forgiving by design: about a minute at idle to get rough, heat clears
@@ -2822,6 +2996,7 @@ function cubStep(dt,inp){
      the engine spools. Carb heat costs ~75 rpm; ice costs far more and
      makes her run rough. Dry tank: the prop windmills. */
   var running=cub.engineOn&&cub.fuel>0&&cub.mags!=='OFF';
+  if(running) cub.hours=(cub.hours||0)+cub.rpm/2300*dt/3600; /* tach hour meter accumulates */
   var thrCurve=Math.pow(cub.thr,0.82);
   var windmill=330+6.2*iasMph;
   var targetRpm;
@@ -2830,8 +3005,8 @@ function cubStep(dt,inp){
       +iasMph*(1.25+2.3*thrCurve)                     /* prop unloading with airspeed */
       -Math.max(0,cub.gamma)*520*thrCurve             /* loaded in the climb */
       -Math.min(0,cub.gamma)*340*thrCurve             /* unloaded in the dive */
-      -altM*0.012*thrCurve                            /* thinner air up high */
-      -(cub.carbHeat?(25+75*thrCurve):0);
+      -Math.max(0,cub.densityAltFt-FIELD_ELEV_FT)*0.0037*thrCurve /* thinner air up high / hot day */
+      -(cub.carbHeat?(18+34*thrCurve):0); /* carb heat: ~50 rpm drop at run-up power, the check that it's working */
     if(cub.mags==='L'||cub.mags==='R') targetRpm-=85; /* one mag: run-up drop, slight roughness */
     targetRpm=Math.max(targetRpm,windmill*0.92);
     if(cub.startT>0){ cub.startT-=dt; /* hand-prop catch: sputter up to idle */
@@ -2843,7 +3018,7 @@ function cubStep(dt,inp){
   var tau=(targetRpm>cub.rpm)?0.85:1.15; if(!running) tau=1.6;
   cub.rpm+=(targetRpm-cub.rpm)*(1-Math.exp(-dt/tau));
   var powerTarget=running?clamp(Math.pow(Math.max(0,cub.rpm-520)/1780,1.35),0,1.12)
-      *(0.22+0.78*thrCurve)*(1-0.48*cub.carbIce)*(cub.carbHeat?0.92:1)*((cub.mags==='L'||cub.mags==='R')?0.955:1)*(cub.startT>0?0.35:1):0;
+      *(0.22+0.78*thrCurve)*(1-0.48*cub.carbIce)*(cub.carbHeat?0.96:1)*((cub.mags==='L'||cub.mags==='R')?0.955:1)*(cub.startT>0?0.35:1):0;
   cub.power+=(powerTarget-cub.power)*(1-Math.exp(-dt/0.35));
   var effPower=clamp(cub.power*1.12,0,1.04);
   var effThr=running?cub.thr:0;
@@ -2875,19 +3050,35 @@ function cubStep(dt,inp){
     var brakeF=inp.brake?3.1*m:0; /* heel brakes hold a run-up */
     if(cub.outside) brakeF+=3.4*m; /* chocks + brakes while you stand at the nose; too much throttle surges against them */
     var acc=(T-D-rolling-brakeF)/m;
-    cub.V=Math.max(0,V+acc*dt); V=cub.V;
+    cub.V=Math.max(0,V+acc*dt);
+    /* parked/rolling into a headwind, airspeed never falls below the wind
+       itself — she stops over the ground with the ASI still reading the wind */
+    if(windAlong<0) cub.V=Math.max(cub.V,-windAlong*(inp.brake||cub.outside?1:0.92));
+    V=cub.V;
     cub.gamma=0;
     /* attitude: tail down at rest, tail rises with speed, rotate with elevator */
     var tailUp=sstep(7,13.5,V);
     var groundTheta=0.19*(1-tailUp)+0.015*tailUp;
     if(inp.elev>0.15&&V>13) groundTheta+=inp.elev*0.26*sstep(13,19,V);
     cub.theta+=(groundTheta-cub.theta)*Math.min(1,dt*3.2);
-    cub.phi+=(0-cub.phi)*Math.min(1,dt*4);
+    /* crosswind tries to lift the upwind wing on the ground; aileron INTO
+       the wind holds it down (real taildragger taxi technique) */
+    var ailIntoWind=(Math.abs(windCross)>0.4)?clamp(-Math.sign(windCross)*inp.ail,0,1):0;
+    cub.ailIntoWind=ailIntoWind;
+    var phiGround=clamp(windCross*0.012,-0.09,0.09) /* wind from the left lifts the left wing: bank right */*(1-0.85*ailIntoWind)*clamp(windMagC/4,0,1);
+    cub.phi+=(phiGround-cub.phi)*Math.min(1,dt*4);
     cub.beta+=(0-cub.beta)*Math.min(1,dt*3);
     /* steering: rudder + tailwheel; ground-loop divergence while the tail is down */
     var steerAuth=clamp(V*0.05,0,0.55)*(0.45+0.55*effThr);
     var loopGain=(tailUp<0.7&&V>3.5&&V<19)?0.85*(1-tailUp):0;
-    cub.yawRate+=(-inp.rud*steerAuth*1.6 + pFac*0.11*clamp(V/9,0,1) + cub.yawRate*loopGain - cub.yawRate*1.4)*dt; /* P-factor pulls her left on the roll */
+    /* weathervaning: the fin makes her nose hunt into the wind on the
+       ground, strongest at taxi speed with the tail down; aileron into
+       wind and rudder both fight it */
+    var wvErr=0;
+    if(windMagC>0.4){ var intoYaw=Math.atan2(windX,windZ); /* yaw whose nose points INTO the wind */
+      wvErr=((intoYaw-yaw+Math.PI*3)%(Math.PI*2))-Math.PI; }
+    var wvGain=0.20*clamp(windMagC/5,0,1.4)*(1-tailUp*0.45)*(1-0.55*(cub.ailIntoWind||0));
+    cub.yawRate+=(-inp.rud*steerAuth*1.6 + pFac*0.11*clamp(V/9,0,1) + cub.yawRate*loopGain - cub.yawRate*1.4 + wvErr*wvGain)*dt; /* P-factor pulls her left; wind weathervanes her */
     cub.yawRate=clamp(cub.yawRate,-1.1,1.1);
     yaw+=cub.yawRate*dt;
     if(Math.abs(cub.yawRate)>0.55&&V>6) toast('⚠️ Ground loop! Opposite rudder — dance on the pedals',1400);
@@ -2933,19 +3124,26 @@ function cubStep(dt,inp){
     var gammaDot=(L*Math.cos(cub.phi)-m*g*Math.cos(cub.gamma))/(m*Math.max(V,9));
     gammaDot-=Math.abs(cub.beta)*0.32; /* a slip steepens the descent — no flaps on a Cub */
     cub.gamma=clamp(cub.gamma+gammaDot*dt,-0.85,0.65);
+    /* turbulence: bumps scale with wind strength, worse low down in the
+       mechanical turbulence near the ground */
+    cub.turbT=(cub.turbT||0)+dt;
+    var turbAmp=clamp(windMagC/9,0,1)*(0.55+0.75*ge); cub.turbAmp=turbAmp;
+    var turbRoll=(Math.sin(cub.turbT*2.9)+0.6*Math.sin(cub.turbT*5.3+1.7)+0.35*Math.sin(cub.turbT*9.1+0.6))*0.16*turbAmp;
+    var turbPitch=(Math.sin(cub.turbT*2.3+0.9)+0.6*Math.sin(cub.turbT*4.7+2.4))*0.10*turbAmp;
     /* pitch: elevator + trim-crank stability + stall nose-drop.
        Hands-off she hunts in a gentle phugoid around trim speed. */
     var trimAlpha=0.085+cub.trim*0.055;
     cub.thetaRate=cub.thetaRate||0;
-    var thetaAcc=inp.elev*0.95*clamp(auth,0.45,1.7)
+    var mush=(iasMph<58)?clamp(1-Math.max(0,alphaDeg-12)*0.05,0.65,1):1; /* controls go mushy slow + high alpha, near the stall — feel, not a horn */
+    var thetaAcc=inp.elev*mush*0.95*clamp(auth,0.45,1.7)
       +(cub.gamma+trimAlpha-cub.theta)*(Math.abs(inp.elev)<0.06?0.65:0.25)
       -cub.thetaRate*1.55;
     if(alphaDeg>alphaStall) thetaAcc-=(alphaDeg-alphaStall)*0.14;
-    cub.thetaRate=clamp(cub.thetaRate+thetaAcc*dt,-1.1,1.1);
+    cub.thetaRate=clamp(cub.thetaRate+(thetaAcc+turbPitch)*dt,-1.1,1.1);
     cub.theta=clamp(cub.theta+cub.thetaRate*dt,-0.75,0.75);
     /* roll: ailerons vs spiral stability, torque roll, wing drop in the
        stall if uncoordinated (the dropped wing is the stalled one) */
-    var phiDot=inp.ail*1.05*auth - cub.phi*0.34 - pFac*0.14; /* Cub: little dihedral, weak spiral stability */
+    var phiDot=inp.ail*1.05*auth - cub.phi*0.34 - pFac*0.14 + turbRoll; /* Cub: little dihedral, weak spiral stability */
     if(stalled&&cub.spin<0.3) phiDot+=cub.beta*2.4+(inp.ail*0.35);
     cub.phi=clamp(cub.phi+phiDot*dt,-1.25,1.25);
     /* heading: coordinated turn + rudder + adverse yaw + P-factor/slipstream */
@@ -2980,12 +3178,16 @@ function cubStep(dt,inp){
     if(cub.spiral){ cub.spinWarnT-=dt;
       if(cub.spinWarnT<=0){ cub.spinWarnT=3.4;
         toast('🌀 Spiral dive — speed building! Idle, wings LEVEL first, then ease out',2800); beep(494,0.18,0.1); } }
-    /* stall warning: buffet + horn as alpha builds (power-on stalls bite
-       at a lower speed but drop a wing harder with torque in) */
-    if(alphaDeg>12.3||stalled){
-      dmgShake=Math.max(dmgShake,stalled?0.35:0.16);
+    /* stall warning the 1946 way: NO horn — a J-3 has no electrics to run
+       one (Theron asked; the answer is she never had it). The warning is
+       airframe buffet building with alpha, controls going mushy, and the
+       wind noise fading as speed decays (see audio). Power-on stalls bite
+       at a lower speed but drop a wing harder with torque in. */
+    cub.buffet=clamp((alphaDeg-10.5)/5.5,0,1);
+    if(cub.buffet>0.05||stalled){
+      dmgShake=Math.max(dmgShake,0.10+cub.buffet*0.34);
       cub.stallWarnT-=dt;
-      if(cub.stallWarnT<=0){ cub.stallWarnT=0.55; beep(stalled?520:660,0.16,0.09);
+      if(cub.stallWarnT<=0){ cub.stallWarnT=0.9;
         if(stalled&&cub.spin<0.1) toast('⚠️ STALL — nose down, wings level, power!',1500); }
     }
     if(iasMph>122){
@@ -2995,17 +3197,36 @@ function cubStep(dt,inp){
       if(iasMph>133) registerImpact(2.2*dt*10,'Overspeed — airframe overstressed');
     }
   }
-  /* integrate position: air velocity along heading (+ sideslip drift) + wind */
+  /* integrate position — the wind triangle, honestly:
+     airborne: ground velocity = air velocity (heading + sideslip) + wind,
+     so heading and track differ and she drifts downwind unless crabbed.
+     on the ground: tyres constrain her to the heading; groundspeed along
+     the nose = airspeed + windAlong (headwind shortens, tailwind stretches
+     the roll), plus a lateral drift the tyres mostly scrub off — what
+     remains is the crosswind shove aileron-into-wind helps kill. Touchdown
+     lateral velocity carries over and decays as the tyres bite. */
   var fwdX=-Math.sin(yaw), fwdZ=-Math.cos(yaw);
   var rightX=Math.cos(yaw), rightZ=-Math.sin(yaw);
   var vh=cub.V*Math.cos(cub.gamma);
-  vel.x=fwdX*vh+rightX*cub.beta*cub.V*0.55;
-  vel.z=fwdZ*vh+rightZ*cub.beta*cub.V*0.55;
+  if(cub.onGround){
+    var gsAlong=Math.max(0,cub.V+windAlong);
+    if(inp.brake&&gsAlong<1.2) gsAlong*=Math.max(0,1-dt*6); /* brakes hold her against a tailwind shove */
+    var driftTarget=windCross*clamp(0.34-cub.V*0.016,0.04,0.34)*(1-0.65*(cub.ailIntoWind||0));
+    cub.latVel=(cub.latVel===undefined)?driftTarget:cub.latVel+(driftTarget-cub.latVel)*Math.min(1,dt*1.1);
+    vel.x=fwdX*gsAlong+rightX*cub.latVel;
+    vel.z=fwdZ*gsAlong+rightZ*cub.latVel;
+    pos.x+=vel.x*dt; pos.z+=vel.z*dt;
+  } else {
+    vel.x=fwdX*vh+rightX*cub.beta*cub.V*0.55;
+    vel.z=fwdZ*vh+rightZ*cub.beta*cub.V*0.55;
+    cub.latVel=windCross+cub.beta*cub.V*0.55; /* what the tyres will have to scrub at touchdown */
+    pos.x+=(vel.x+windX)*dt;
+    pos.z+=(vel.z+windZ)*dt;
+  }
   vel.y=cub.onGround?0:cub.V*Math.sin(cub.gamma);
-  cub.vs=vel.y*196.85; /* ft/min */
-  pos.x+=(vel.x+windX*(cub.onGround?0.25:1))*dt;
-  pos.z+=(vel.z+windZ*(cub.onGround?0.25:1))*dt;
-  pos.y+=vel.y*dt;
+  cub.thermal=cub.onGround?0:thermalLift(pos.x,pos.z,agl);
+  cub.vs=(vel.y+cub.thermal)*196.85; /* ft/min, thermals included */
+  pos.y+=(vel.y+cub.thermal)*dt;
   pos.x=clamp(pos.x,-WORLD_BOUND,WORLD_BOUND);
   pos.z=clamp(pos.z,-WORLD_BOUND,WORLD_BOUND);
   if(pos.y>CEIL_Y){ pos.y=CEIL_Y; if(cub.gamma>0) cub.gamma=0; }
@@ -3023,6 +3244,7 @@ function cubStep(dt,inp){
       toast('🛩️ Bounced on the bungees — hold her off, or go around',1800);
     } else {
       cub.onGround=true; onGround=true; cub.gamma=0;
+      if(!inStrip(pos.x,pos.z)) cub.gearStain=Math.min(1,(cub.gearStain||0)+0.45); /* grass stains + mud off the soft pasture */
       var kind=(cub.theta>0.13)?'Three-point landing':'Wheel landing';
       toast('🛬 '+kind+' at '+Math.round(cub.ias)+' mph — rudder-steer her straight',2400); beep(587,0.13,0.09);
     }
@@ -3072,14 +3294,39 @@ function cubStep(dt,inp){
     damage=Math.max(0,damage-dt*7); updateHullHud();
     if(damage<=0) toast('🔧 Cub repaired — good as new');
   }
-  /* model pose + control surfaces + prop */
+  /* model pose + control surfaces + prop.
+     v27 stance fix: theta>0 is nose-UP (physics, cockpit camera and the
+     three-point ground attitude all agree), and with the nose at -Z that is
+     rotateX(+theta). The old rotateX(-theta) pitched her nose-down on the
+     ground: mains sunk ~55 cm into the strip, tailwheel ~1.4 m in the air —
+     Theron's "sitting into the ground". On the ground the origin height now
+     follows cubGroundOffset(theta) so wheel bottoms stay exactly on the
+     surface through taxi, tail-rise, rotation and rollout. */
   cubGroup.position.copy(pos);
-  if(cub.onGround) cubGroup.position.y+=(cub.gearFlex||0)*0.55;
+  var gyPose=(typeof groundYAt==='function')?groundYAt(pos.x,pos.z):0;
+  if(cub.onGround) cubGroup.position.y=gyPose+cubGroundOffset(cub.theta)+(cub.gearFlex||0)*0.55;
   cubGroup.rotation.set(0,yaw,0);
-  cubGroup.rotateX(-cub.theta-(cub.onGround?(cub.gearFlex||0)*0.16:0));
+  cubGroup.rotateX(cub.theta+(cub.onGround?(cub.gearFlex||0)*0.16:0));
   cubGroup.rotateZ(-cub.phi);
-  if(typeof cubShadow!=='undefined'&&cubShadow){ var agl=Math.max(0,pos.y-((typeof groundYAt==='function')?groundYAt(pos.x,pos.z):0)-CUB.gear);
-    cubShadow.material.opacity=Math.max(0,0.42-agl*0.035); cubShadow.visible=agl<14; }
+  if(typeof cubShadow!=='undefined'&&cubShadow){
+    var aglS=Math.max(0,pos.y-gyPose-CUB.gear);
+    cubShadow.position.set(pos.x,gyPose+0.045,pos.z);
+    cubShadow.rotation.y=yaw;
+    cubShadow.material.opacity=clamp(0.88-aglS*0.055,0,0.88);
+    var shGrow=1+Math.min(aglS,14)*0.05; cubShadow.scale.set(2.35*shGrow,1,4.05*shGrow);
+    cubShadow.visible=aglS<16&&aircraft==='cub';
+  }
+  if(cubYarnSegs){ /* yaw string: stream, deflect, flutter, droop */
+    var stream=cub.onGround?clamp(cub.rpm/2300*0.75+windMagC/9,0,1):clamp(cub.V/16,0.15,1);
+    var yAng=yawStringAngle(cub.beta)*stream;
+    var droop=(1-stream)*1.05;
+    var flutter=0.03+(cub.buffet||0)*0.16+clamp(cub.rpm/2300,0,1)*clamp(1-cub.V/22,0,1)*0.07; /* buffet + propwash */
+    cub.yarnT=(cub.yarnT||0)+dt;
+    for(var yi=0;yi<cubYarnSegs.length;yi++){
+      cubYarnSegs[yi].rotation.y=yAng/6+Math.sin(cub.yarnT*29+yi*1.3)*flutter*(0.4+yi*0.22);
+      cubYarnSegs[yi].rotation.x=droop/6+Math.sin(cub.yarnT*23+yi*1.7)*flutter*0.7*(0.4+yi*0.2);
+    }
+  }
   if(cubProp) cubProp.rotation.z+=dt*cub.rpm*0.045; /* wood prop turns with the tach */
   if(cubPropDisc) cubPropDisc.material.opacity=clamp(0.02+cub.rpm/2300*0.15,0.02,0.17);
   if(cubPropRim) cubPropRim.material.opacity=clamp(0.03+cub.rpm/2300*0.20,0.03,0.23);
@@ -3103,16 +3350,16 @@ function cubStep(dt,inp){
     humOsc2.frequency.setTargetAtTime(f*2.02,audioCtx.currentTime,0.07);
     humFilter.frequency.setTargetAtTime(240+cub.rpm*0.30+(cub.doorOpen?260:0),audioCtx.currentTime,0.1);
     humGain.gain.setTargetAtTime(cub.rpm>80?0.010+cub.rpm/2300*0.034:0.004,audioCtx.currentTime,0.09);
-    if(noiseGain) noiseGain.gain.setTargetAtTime(clamp(Math.pow(cub.V/40,2)*0.05+(cub.doorOpen?clamp(cub.V/34,0,1)*0.055:0),0,0.12),audioCtx.currentTime,0.12);
+    if(noiseGain) noiseGain.gain.setTargetAtTime(clamp(Math.pow(cub.V/40,2)*0.05+(cub.doorOpen?clamp(cub.V/34,0,1)*0.055:0)+(cub.buffet||0)*0.045,0,0.14),audioCtx.currentTime,0.12); /* wind rush fades as speed decays; buffet adds a rumble — the Cub's only stall warning */
     if(noiseFilter) noiseFilter.frequency.setTargetAtTime(cub.doorOpen?1050:600,audioCtx.currentTime,0.15);
   }
   /* Cub HUD */
   var thrEl=document.getElementById('cubThr'); if(thrEl) thrEl.textContent=Math.round(cub.thr*100)+'%';
   var ballEl=document.getElementById('cubBall');
-  if(ballEl) ballEl.style.transform='translateX('+clamp(cub.beta*130,-34,34).toFixed(0)+'px)';
+  if(ballEl) ballEl.style.transform='translateX('+clamp(-cub.beta*130,-34,34).toFixed(0)+'px)';
   var fuelEl=document.getElementById('cubFuel'); if(fuelEl) fuelEl.textContent=cub.fuel.toFixed(1)+' gal';
   var corkEl=document.getElementById('cubCork');
-  if(corkEl) corkEl.style.bottom=(4+cub.fuel/12*40).toFixed(1)+'px';
+  if(corkEl) corkEl.style.bottom=(4+cub.fuel/12*40+(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*(1+(cub.buffet||0)*4+Math.abs(cub.phi)*3)).toFixed(1)+'px';
   var warnEl=document.getElementById('cubWarn');
   if(warnEl){
     var w=cub.spin>0.65?'🌀 SPIN — PARE!':(cub.spin>0.05?'🌀 INCIPIENT SPIN':(cub.spiral?'🌀 SPIRAL DIVE':(cub.stall?'⚠️ STALL':(cub.ias>122?'⚠️ VNE':(!cub.onGround&&alphaDeg>12.3?'STALL WARNING':'')))));
@@ -3237,12 +3484,13 @@ function updateGps(dt){
   cx.strokeStyle='rgba(255,60,180,.9)'; cx.lineWidth=1.6; cx.setLineDash([5,4]);
   cx.beginPath(); cx.moveTo(W/2,H/2); cx.lineTo(mx(STRIP.x),mz(STRIP.z)); cx.stroke(); cx.setLineDash([]);
   /* ownship + track vector */
-  var gs=Math.hypot(vel.x+windX,vel.z+windZ);
-  var trk=Math.atan2(vel.x+windX,-(vel.z+windZ));
+  var gsVecX=cub.onGround?vel.x:(vel.x+windX), gsVecZ=cub.onGround?vel.z:(vel.z+windZ); /* vel is ground velocity on the ground, air velocity airborne */
+  var gs=Math.hypot(gsVecX,gsVecZ);
+  var trk=Math.atan2(gsVecX,-gsVecZ);
   cx.strokeStyle='#ffffff'; cx.lineWidth=2;
   cx.beginPath(); cx.moveTo(W/2,H/2);
   cx.lineTo(W/2+Math.sin(trk)*26,H/2-Math.cos(trk)*26); cx.stroke();
-  cx.save(); cx.translate(W/2,H/2); cx.rotate(trk);
+  cx.save(); cx.translate(W/2,H/2); cx.rotate(((-yaw)%(Math.PI*2))); /* ownship = nose heading; white line = ground track — the gap between them IS the drift */
   cx.fillStyle='#111'; cx.strokeStyle='#fff'; cx.lineWidth=1.2;
   cx.beginPath(); cx.moveTo(0,-8); cx.lineTo(2.4,2); cx.lineTo(8,5); cx.lineTo(2.4,4.4); cx.lineTo(1.6,8); cx.lineTo(-1.6,8); cx.lineTo(-2.4,4.4); cx.lineTo(-8,5); cx.lineTo(-2.4,2); cx.closePath();
   cx.fill(); cx.stroke(); cx.restore();
@@ -3263,6 +3511,7 @@ function updateGps(dt){
   set('gpsHome',String(Math.round(brgHome)).padStart(3,'0')+'° · '+fmtDistM(distHome));
   set('gpsNear',nearest?(nearest.emoji+' '+nearest.name.replace(' pasture & strip','')+' '+fmtDistM(nd)):'—');
   set('gpsFuel',cub.fuel.toFixed(1)+' gal');
+  set('gpsWx',Math.round(OAT_C*9/5+32)+'°F · DA '+Math.round(cub.densityAltFt||FIELD_ELEV_FT).toLocaleString('en-US')+' ft');
 }
 
 
@@ -3281,18 +3530,18 @@ function updateEngine(dt){
   var running=cub.engineOn&&cub.fuel>0&&cub.mags!=='OFF';
   eng.rpm=cub.rpm; /* tach reads the A-65 directly: idle 600, static 2,150, redline 2,300 */
   /* oil pressure: builds with rpm, sags a little as the oil thins hot */
-  var pTarget=running?clamp(8+eng.rpm/2350*52-(eng.oilT-180)*0.045,0,65):clamp(eng.rpm/2350*18,0,20);
+  var pTarget=running?clamp(8+eng.rpm/2350*52-(eng.oilT-180)*0.085,0,68):clamp(eng.rpm/2350*18,0,20); /* cold oil: pressure high, settles as she warms */
   eng.oilP+=(pTarget-eng.oilP)*Math.min(1,dt*1.6);
   /* oil temperature: warms toward a power/airspeed equilibrium, cools at idle */
   var heat=running?(118+cub.thr*118-clamp(cub.V-14,0,30)*0.9):70;
-  eng.oilT+=(heat-eng.oilT)*Math.min(1,dt*(running?0.016:0.006));
+  eng.oilT+=(heat-eng.oilT)*Math.min(1,dt*(running?0.0065:0.004)); /* oil warms SLOWLY — minutes, not seconds */
   /* whiskey compass: card lags and swings; dip makes it lie in turns
      (northerly turning error) and under acceleration (ANDS) */
   var hdg=((-yaw)*180/Math.PI%360+360)%360;
   var hdgRad=hdg*Math.PI/180;
   var dipErr=-Math.sin(hdgRad)*Math.sin(cub.phi)*34;         /* turning error */
   var accErr=Math.cos(hdgRad)*clamp((cub.thr-0.45),-0.5,0.55)*-14*(cub.onGround?0.4:1); /* acceleration error */
-  var target=hdg+dipErr+accErr;
+  var target=hdg+compassDeviation(hdg)+dipErr+accErr; /* deviation card error baked in */
   var err=((target-eng.comp+540)%360)-180;
   eng.compVel+=(err*2.1-eng.compVel*1.55)*dt;               /* under-damped card */
   eng.comp=(eng.comp+eng.compVel*dt+360)%360;
@@ -3337,6 +3586,9 @@ function updatePanel(dt){
   }
   needle(cx,tx,cy,R,dialAng(clamp(eng.rpm/2500,0,1)),'#e8e2d2',3.4);
   gaugeLabel(cx,tx,cy+30,'RPM ×100','#cfc7ae',10);
+  cx.fillStyle='#e8e2d2'; cx.fillRect(tx-24,cy+34,48,13);
+  cx.fillStyle='#1a1a1a'; cx.font='700 10px monospace'; cx.textAlign='center';
+  cx.fillText((cub.hours||0).toFixed(1).padStart(6,'0'),tx,cy+44); /* hour meter, accumulates */
   /* --- airspeed (white face, mph; green 38–90, yellow 90–122, red 122) --- */
   var ax=190; drawGauge(cx,ax,cy,R,'#f2ecdc');
   function asiAng(mph){ return dialAng(clamp(mph/140,0,1)); }
@@ -3367,9 +3619,12 @@ function updatePanel(dt){
   cx.fillStyle='#f5c518'; cx.beginPath();
   cx.moveTo(kx-6,cy-R+3); cx.lineTo(kx+6,cy-R+3); cx.lineTo(kx,cy-R+13); cx.closePath(); cx.fill();
   gaugeLabel(cx,kx,cy+34,'COMPASS','#cfc7ae',9);
+  cx.fillStyle='#d8d2bc'; cx.fillRect(kx-44,cy+38,88,15);
+  cx.fillStyle='#333'; cx.font='700 7.5px monospace'; cx.textAlign='center';
+  cx.fillText('DEV N+2 E0 S-2 W0',kx,cy+49); /* deviation card */
   /* --- altimeter (white face, feet; long needle 100s, short 1000s) --- */
   var lx=438; drawGauge(cx,lx,cy,R,'#f2ecdc');
-  var altFt=Math.max(0,(pos.y-CUB.gear))*3.28084;
+  var altFt=altIndicatedFt(FIELD_ELEV_FT+Math.max(0,(pos.y-CUB.gear))*3.28084,cub.kollsman||29.92,QNH_INHG); /* reads 600 on the strip only if you set the knob */
   for(var an=0;an<10;an++){
     var aa=an/10*Math.PI*2;
     cx.fillStyle='#222'; cx.font='700 13px Georgia,serif'; cx.textAlign='center';
@@ -3378,6 +3633,7 @@ function updatePanel(dt){
   needle(cx,lx,cy,R*0.62,((altFt/1000)%10)/10*Math.PI*2,'#1a1a1a',4.4);
   needle(cx,lx,cy,R,(altFt%1000)/1000*Math.PI*2,'#1a1a1a',2.8);
   gaugeLabel(cx,lx,cy+30,'ALT · FT','#444',10);
+  gaugeLabel(cx,lx,cy+42,(cub.kollsman||29.92).toFixed(2),'#666',10); /* Kollsman window */
   gaugeLabel(cx,lx,cy-24,Math.round(altFt).toLocaleString('en-US'),'#222',12);
   /* --- combined oil pressure / temperature (white face, two needles) --- */
   var ox=562; drawGauge(cx,ox,cy,R,'#f2ecdc');
@@ -3399,7 +3655,7 @@ function updatePanel(dt){
   cx.fill(); cx.strokeStyle='#3a362e'; cx.lineWidth=1.5; cx.stroke();
   cx.strokeStyle='#e8e2d2'; cx.lineWidth=2;
   [-9,9].forEach(function(off){ cx.beginPath(); cx.moveTo(bx+off,by-8); cx.lineTo(bx+off,by+8); cx.stroke(); });
-  var ballX=bx+clamp(cub.beta*230,-36,36);
+  var ballX=bx-clamp(cub.beta*230,-36,36); /* ball to the low wing in a slip — opposite the yaw string */
   cx.beginPath(); cx.arc(ballX,by,7.5,0,7); cx.fillStyle='#141414'; cx.fill();
   cx.strokeStyle='#888'; cx.lineWidth=1; cx.stroke();
   cx.beginPath(); cx.arc(ballX-2.4,by-2.4,2.2,0,7); cx.fillStyle='rgba(255,255,255,.75)'; cx.fill();
@@ -3407,12 +3663,125 @@ function updatePanel(dt){
   var fx=W-26;
   cx.strokeStyle='#8a9296'; cx.lineWidth=2;
   cx.beginPath(); cx.moveTo(fx,14); cx.lineTo(fx,H-14); cx.stroke();
-  var corkY=H-16-(cub.fuel/12)*(H-38);
+  var sloshAmp=1.5+(cub.buffet||0)*8+Math.abs(cub.phi)*7+Math.abs(cub.gearVel||0)*4+(cub.turbAmp||0)*5;
+  var corkY=H-16-(cub.fuel/12)*(H-38)+(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*sloshAmp; /* cork bobs: turbulence, turns, ground bumps */
   cx.fillStyle='#c9a86a'; cx.fillRect(fx-6,corkY-5,12,10);
   cx.strokeStyle='#6e5a41'; cx.lineWidth=1; cx.strokeRect(fx-6,corkY-5,12,10);
   cx.fillStyle='#cfc7ae'; cx.font='700 8.5px Georgia,serif'; cx.textAlign='center';
   cx.fillText('FUEL',fx,11);
   cx.fillText(cub.fuel.toFixed(0),fx,H-3);
+}
+
+/* ================= LITTLE DETAILS (v27) =================
+   One cheap particle pool for dust, exhaust, primer drips and prop-blast
+   grass; birds that scatter off the strip; chocks + tie-down rings;
+   flattened grass behind her on run-up; grass stains on the gear. */
+var PMAX=260, pGeo=new THREE.BufferGeometry(), pPos=new Float32Array(PMAX*3), pCol=new Float32Array(PMAX*3);
+var pVel=new Float32Array(PMAX*3), pLife=new Float32Array(PMAX), pHead=0;
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+var pPoints=new THREE.Points(pGeo,new THREE.PointsMaterial({size:0.55,vertexColors:true,transparent:true,opacity:0.55,depthWrite:false}));
+pPoints.frustumCulled=false; scene.add(pPoints);
+for(var pi0=0;pi0<PMAX;pi0++) pPos[pi0*3+1]=-50;
+function spawnP(x,y,z,vx,vy,vz,life,r,g,b){
+  var i=pHead; pHead=(pHead+1)%PMAX;
+  pPos[i*3]=x;pPos[i*3+1]=y;pPos[i*3+2]=z; pVel[i*3]=vx;pVel[i*3+1]=vy;pVel[i*3+2]=vz;
+  pLife[i]=life; pCol[i*3]=r;pCol[i*3+1]=g;pCol[i*3+2]=b;
+}
+function cubFwd(){ return {x:-Math.sin(yaw),z:-Math.cos(yaw)}; }
+window.spawnExhaustPuff=function(){ /* blue-grey puff as she catches */
+  var f=cubFwd();
+  for(var i=0;i<16;i++) spawnP(pos.x+f.x*2.6+(Math.random()-0.5)*0.4,pos.y-0.5,pos.z+f.z*2.6+(Math.random()-0.5)*0.4,
+    -f.x*(2+Math.random()*2)+(Math.random()-0.5),0.4+Math.random()*0.7,-f.z*(2+Math.random()*2)+(Math.random()-0.5),
+    1.1+Math.random()*0.9,0.62,0.66,0.7);
+};
+window.spawnPrimerDrip=function(){ /* fuel dripping from the carb after over-priming */
+  var f=cubFwd();
+  for(var i=0;i<10;i++) spawnP(pos.x+f.x*2.9,pos.y-0.85,pos.z+f.z*2.9,0,-0.4-Math.random()*0.5,0,0.8,0.25,0.2,0.12);
+};
+var blastGeo=new THREE.CircleGeometry(1,24); blastGeo.rotateX(-Math.PI/2);
+var blastMesh=new THREE.Mesh(blastGeo,new THREE.MeshBasicMaterial({color:0x2e5d22,transparent:true,opacity:0,depthWrite:false}));
+blastMesh.renderOrder=1; scene.add(blastMesh);
+var chockGrp=new THREE.Group(); scene.add(chockGrp);
+[-1,1].forEach(function(side){ [-1,1].forEach(function(fb){
+  var ch=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.22,0.3),new THREE.MeshStandardMaterial({color:0x8a6a3c,roughness:0.9}));
+  ch.position.set(side*0.98,0.11,-1.5+fb*0.52); ch.rotation.x=fb*0.5; ch.castShadow=true; chockGrp.add(ch);
+});});
+var ringMat=new THREE.MeshStandardMaterial({color:0x555c60,roughness:0.4,metalness:0.8});
+[[26,STRIP.z-24],[42,STRIP.z-24],[34,STRIP.z-38]].forEach(function(rp){
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.035,6,14),ringMat);
+  ring.rotation.x=Math.PI/2.3; ring.position.set(rp[0],0.1,rp[1]); scene.add(ring);
+  var post=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.24,7),ringMat);
+  post.position.set(rp[0],0.1,rp[1]); scene.add(post);
+});
+var birds=[], birdState={mode:'ground',t:0};
+(function makeBirds(){
+  var bodyMat=new THREE.MeshBasicMaterial({color:0x2c2c30});
+  for(var i=0;i<14;i++){
+    var b=new THREE.Group();
+    var bd=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.42,6),bodyMat); bd.rotation.x=Math.PI/2; b.add(bd);
+    var wl=new THREE.Mesh(new THREE.PlaneGeometry(0.55,0.2),bodyMat); wl.position.x=-0.3; b.add(wl);
+    var wr=new THREE.Mesh(new THREE.PlaneGeometry(0.55,0.2),bodyMat); wr.position.x=0.3; b.add(wr);
+    b.userData={wl:wl,wr:wr,home:{x:-160+Math.random()*320,z:STRIP.z+(Math.random()-0.5)*16},ph:Math.random()*6.28,alt:6+Math.random()*10};
+    b.position.set(b.userData.home.x,0.25,b.userData.home.z);
+    scene.add(b); birds.push(b);
+  }
+})();
+var detailT=0, dustAcc=0, hourSaveT=0;
+function updateDetails(dt){
+  for(var i=0;i<PMAX;i++){ if(pLife[i]<=0) continue; pLife[i]-=dt;
+    if(pLife[i]<=0){ pPos[i*3+1]=-50; continue; }
+    pVel[i*3+1]-=0.35*dt;
+    pPos[i*3]+=pVel[i*3]*dt; pPos[i*3+1]+=pVel[i*3+1]*dt; pPos[i*3+2]+=pVel[i*3+2]*dt;
+  }
+  pGeo.attributes.position.needsUpdate=true; pGeo.attributes.color.needsUpdate=true;
+  var isCub=aircraft==='cub', f=cubFwd();
+  if(isCub&&cub.onGround&&cub.V>7&&cub.thr>0.45){ /* dust off the strip on the roll */
+    dustAcc+=dt*(cub.V*1.6);
+    while(dustAcc>1){ dustAcc-=1;
+      var side=Math.random()<0.5?-0.98:0.98;
+      spawnP(pos.x+Math.cos(yaw)*side-f.x*1.5,groundYAt(pos.x,pos.z)+0.25,pos.z-Math.sin(yaw)*side-f.z*1.5,
+        -f.x*(1.5+Math.random()*2.5)+(Math.random()-0.5)*1.4,0.7+Math.random()*1.3,-f.z*(1.5+Math.random()*2.5)+(Math.random()-0.5)*1.4,
+        0.9+Math.random()*0.8,0.72,0.64,0.48);
+    }
+  }
+  var blast=isCub&&cub.onGround?clamp((cub.rpm-900)/1400,0,1):0; /* prop blast flattens the grass behind her */
+  blastMesh.material.opacity=blast*0.4;
+  if(blast>0){
+    blastMesh.position.set(pos.x-f.x*(4+blast*5),groundYAt(pos.x,pos.z)+0.06,pos.z-f.z*(4+blast*5));
+    blastMesh.rotation.y=-yaw; blastMesh.scale.set(2.2+blast*1.6,1,4+blast*6);
+    if(Math.random()<blast*0.75) spawnP(pos.x-f.x*3+(Math.random()-0.5)*2.4,groundYAt(pos.x,pos.z)+0.3,pos.z-f.z*3+(Math.random()-0.5)*2.4,
+      -f.x*(5+blast*7),0.5+Math.random(),-f.z*(5+blast*7),0.55,0.3,0.48,0.2);
+  }
+  var parked=isCub&&cub.onGround&&!cub.engineOn;
+  chockGrp.visible=parked;
+  if(parked){ chockGrp.position.set(pos.x,groundYAt(pos.x,pos.z),pos.z); chockGrp.rotation.y=-yaw; }
+  if(cubGearMat){ var st=cub.gearStain||0;
+    cubGearMat.color.setRGB(0.96-st*0.45,0.75-st*0.28,0.12+st*0.02); }
+  detailT+=dt;
+  var nearStrip=Math.abs(pos.z-STRIP.z)<90&&Math.abs(pos.x)<420;
+  if(birdState.mode==='ground'&&isCub&&cub.onGround&&cub.V>9&&nearStrip){ birdState.mode='fly'; birdState.t=0; }
+  if(birdState.mode==='fly'){ birdState.t+=dt; if(birdState.t>42) birdState.mode='ground'; }
+  birds.forEach(function(b,i){
+    var u=b.userData;
+    if(birdState.mode==='fly'){
+      var a=detailT*0.35+u.ph, r=26+i*2.2;
+      var tx=u.home.x+Math.cos(a)*r, tz=u.home.z+Math.sin(a)*r*0.6;
+      b.position.x+=(tx-b.position.x)*Math.min(1,dt*1.4);
+      b.position.z+=(tz-b.position.z)*Math.min(1,dt*1.4);
+      b.position.y+=(u.alt+Math.sin(detailT*1.3+u.ph)*1.6-b.position.y)*Math.min(1,dt*1.1);
+      b.rotation.y=-a;
+      var flap=Math.sin(detailT*16+u.ph)*0.85;
+      u.wl.rotation.z=flap; u.wr.rotation.z=-flap;
+    } else {
+      b.position.x+=(u.home.x-b.position.x)*Math.min(1,dt*0.8);
+      b.position.z+=(u.home.z-b.position.z)*Math.min(1,dt*0.8);
+      b.position.y+=(0.25-b.position.y)*Math.min(1,dt*0.8);
+      u.wl.rotation.z=0.9; u.wr.rotation.z=-0.9;
+    }
+  });
+  hourSaveT+=dt;
+  if(hourSaveT>6){ hourSaveT=0; try{ localStorage.setItem('cubHours',String(cub.hours||0)); }catch(e){} }
 }
 
 /* rings check shared by drone + Cub: centre sphere OR plane-crossing through
@@ -3454,10 +3823,10 @@ function checkRings(){
 function cubFrame(dt){
   elapsed+=0; /* elapsed already advanced by caller */
   var altAGL0=Math.max(0,pos.y-CUB.gear-curGroundY);
-  var windAlt=clamp(0.35+altAGL0/26,0.35,1.3);
+  var windAlt=clamp(0.4+altAGL0/160,0.4,1.25); /* v27 wind gradient: ~40% at the surface, full by ~100 m, a touch more at cruise */
   var gustF=1+0.38*Math.sin(elapsed*0.43)+0.24*Math.sin(elapsed*1.13+1.7)+0.13*Math.sin(elapsed*2.87+0.4);
   var windDir=-2.25+0.22*Math.sin(elapsed*0.11)+0.1*Math.sin(elapsed*0.53);
-  var windMag=2.1*Math.max(0.25,gustF)*windAlt;
+  var windMag=3.1*Math.max(0.25,gustF)*windAlt; /* v27: enough wind to matter — surface ~3-6 mph gusting, ~9-15 mph at altitude */
   var windK=1-Math.exp(-dt/1.4);
   windX+=(Math.sin(windDir)*windMag-windX)*windK;
   windZ+=(Math.cos(windDir)*windMag-windZ)*windK;
@@ -3618,10 +3987,10 @@ function animate(){
              so drag, top speed over the ground, sound and power all key off airspeed:
              downwind you go faster over the ground, upwind you work harder for less. --- */
       var altAGL0=Math.max(0,pos.y-0.42-groundYAt(pos.x,pos.z)); curGroundY=groundYAt(pos.x,pos.z);
-      var windAlt=clamp(0.35+altAGL0/26,0.35,1.3);
+      var windAlt=clamp(0.4+altAGL0/160,0.4,1.25); /* v27 wind gradient: ~40% at the surface, full by ~100 m, a touch more at cruise */
       var gustF=1+0.38*Math.sin(elapsed*0.43)+0.24*Math.sin(elapsed*1.13+1.7)+0.13*Math.sin(elapsed*2.87+0.4);
       var windDir=-2.25+0.22*Math.sin(elapsed*0.11)+0.1*Math.sin(elapsed*0.53);
-      var windMag=2.1*Math.max(0.25,gustF)*windAlt;
+      var windMag=3.1*Math.max(0.25,gustF)*windAlt; /* v27: enough wind to matter — surface ~3-6 mph gusting, ~9-15 mph at altitude */
       var windTx=Math.sin(windDir)*windMag, windTz=Math.cos(windDir)*windMag;
       var windK=1-Math.exp(-dt/1.4); /* the smoothed wind itself has inertia */
       windX+=(windTx-windX)*windK; windZ+=(windTz-windZ)*windK;
@@ -3678,6 +4047,7 @@ function animate(){
       }
       var vertAccel=(vel.y-prevVelY)/Math.max(0.001,dt); prevVelY=vel.y;
       pos.addScaledVector(vel,dt);
+      if(!onGround) pos.y+=thermalLift(pos.x,pos.z,Math.max(0,pos.y-curGroundY))*0.35*dt; /* thermals nudge the drone too */
       /* bounds */
       pos.x=Math.max(-WORLD_BOUND,Math.min(WORLD_BOUND,pos.x)); pos.z=Math.max(-WORLD_BOUND,Math.min(WORLD_BOUND,pos.z)); pos.y=Math.min(CEIL_Y,pos.y); /* 12,500 ft ceiling */
       curGroundY=groundYAt(pos.x,pos.z);
@@ -3841,7 +4211,13 @@ function animate(){
     /* clouds drift + pond shimmer */
     clouds.forEach(function(cl,i){ cl.position.x+=dt*(0.6+i*0.07); var lim=(cl.position.y>200)?92000:920; if(cl.position.x>lim) cl.position.x=-lim; });
     /* farm life animation — swishing tails, grazing heads, spinning windmill */
-    horseParts.forEach(function(hp,i){ if(hp.tail) hp.tail.rotation.z=Math.sin(simTime*2.2+hp.phase)*0.28; if(hp.head){ if(hp.grazing){ hp.head.rotation.x=hp.neckBase+Math.sin(simTime*0.7+hp.phase)*0.1; hp.head.rotation.y=0; } else { hp.head.rotation.x=hp.neckBase; hp.head.rotation.y=Math.sin(simTime*0.5+hp.phase)*0.12; } } });
+    horseParts.forEach(function(hp,i){ if(hp.tail) hp.tail.rotation.z=Math.sin(simTime*2.2+hp.phase)*0.28;
+      var lookUp=0; /* horses look up at a low pass */
+      if(hp.x!==undefined&&pos.y<55){ var hd=Math.hypot(pos.x-hp.x,pos.z-hp.z); lookUp=clamp(1-hd/170,0,1)*clamp(1-pos.y/55,0,1); }
+      hp.lookSm=(hp.lookSm||0)+(lookUp-(hp.lookSm||0))*Math.min(1,dt*2.2);
+      if(hp.head){ if(hp.grazing){ hp.head.rotation.x=hp.neckBase+Math.sin(simTime*0.7+hp.phase)*0.1-hp.lookSm*0.85; hp.head.rotation.y=hp.lookSm*Math.sin(simTime*0.9+hp.phase)*0.3; }
+        else { hp.head.rotation.x=hp.neckBase-hp.lookSm*0.4; hp.head.rotation.y=Math.sin(simTime*0.5+hp.phase)*0.12; } } });
+    updateDetails(dt);
     if(windmillRotor) windmillRotor.rotation.z+=dt*1.4;
     if(pondWater){ pondWater.position.y=0.07+Math.sin(ringPulse*1.4)*0.015; pondWater.material.opacity=0.9+Math.sin(ringPulse*2.2)*0.05; }
     sun.position.set(pos.x+40,pos.y+60,pos.z+25); sun.target.position.copy(pos);
