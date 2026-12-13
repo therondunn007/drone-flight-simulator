@@ -381,6 +381,10 @@
   body.is-fullscreen #objective{border-color:rgba(255,255,255,.2);}
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
 
+  .world-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0;}
+  .world-row .world-lbl{font-weight:900;font-size:13px;}
+  .world-row button{min-height:42px;padding:8px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font-weight:900;font-size:13.5px;cursor:pointer;touch-action:manipulation;}
+  .world-row button.active{background:#ffb020;color:#17130a;border-color:#ffb020;}
   /* Places panel — same card language as Challenges */
   #placesPanel{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,8,6,.62);backdrop-filter:blur(4px);}
   #placesPanel.show{display:flex;}
@@ -471,6 +475,7 @@
     <div class="actions">
       <button class="btn challenge-btn" id="challengeBtn" type="button">🎯 Challenges</button>
       <button class="btn" id="placesBtn" type="button">🗺️ Places</button>
+      <button class="btn" id="worldBtn" type="button" title="Switch world: Tennessee ⇄ Fantasy (same home strip)">🌍 Tennessee</button>
       <button class="btn" id="aircraftBtn" type="button">🚁 Drone</button>
       <button class="btn" id="gpsBtn" type="button">🛰️ GPS</button>
       <button class="btn" id="settingsBtn" type="button">⚙️ Settings</button>
@@ -506,7 +511,7 @@
 
   <button id="uiCycleBtn" type="button" aria-label="Cycle screen layout: all controls, sticks only, or clean screen" title="Tap to cycle: All → Sticks only → Clean (keyboard: H)">👁️<small>ALL 1/3</small></button>
 
-  <div id="objective">🎯 Free Fly — 100 nm of country out there. ☰ Menu → 🗺️ Places to jump quadrants, 🛩️ for the Cub</div>
+  <div id="objective">🎯 Free Fly — 100 nm of country out there. ☰ Menu → 🗺️ Places, 🌍 World, 🛩️ for the Cub</div>
   <div id="challengeHud" role="status" aria-live="polite"><span class="ch-name" id="chHudName">Challenge</span><span class="ch-prog" id="chHudProg">0 / 0</span><span class="ch-time" id="chHudTime">0:00</span><button class="ch-quit" id="chQuitBtn" type="button">✕ Quit</button></div>
   <div id="rotateHint">🔄 Tap ⛶ Full screen, then 🔄 to fly in landscape</div>
   <div id="toast" role="status"></div>
@@ -590,7 +595,8 @@
   <div id="placesPanel" role="dialog" aria-label="Choose a place">
     <div class="ch-panel-card">
       <h2>🗺️ <em>Places</em> — 100 nautical miles of country</h2>
-      <p>Real Cheatham County country: Ashland City and the Cumberland bends, Cheatham Lake, the Harpeth, Nashville, Clarksville, Dickson, Springfield — true bearings and distances across 100 nm. Jump straight to any of them — the drone arrives hovering, the Cub arrives in cruise flight.</p>
+      <p id="placesDesc">Real Cheatham County country</p>
+      <div class="world-row" role="group" aria-label="World"><button type="button" data-world="tn">🌳 Tennessee</button><button type="button" data-world="fantasy">🏔️ Fantasy</button></div>
       <div class="ch-grid" id="placesGrid"></div>
       <div class="ch-close-row"><button class="ch-freefly" id="placesCloseBtn" type="button">✓ Stay here — back to flying</button></div>
     </div>
@@ -609,7 +615,18 @@
   <div id="settingsPanel" role="dialog" aria-label="Settings">
     <div class="set-card">
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v28</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v29</div>
+      <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
+      <div class="set-list" id="worldList">
+        <button class="set-opt" type="button" data-world="tn">
+          <span class="so-head">🌳 Tennessee <span class="so-tag">CHEATHAM COUNTY</span><span class="so-check">✓</span></span>
+          <span class="so-body">Real country: Cumberland River bends, Cheatham Lake, Harpeth River, Ashland City, Nashville, Clarksville — true bearings and distances.</span>
+        </button>
+        <button class="set-opt" type="button" data-world="fantasy">
+          <span class="so-head">🏔️ Fantasy <span class="so-tag">FOUR QUADRANTS</span><span class="so-check">✓</span></span>
+          <span class="so-body">The original world: snow mountains NW, pine forest NE, desert SW, river country SE, one river tying it together.</span>
+        </button>
+      </div>
       <p>Choose which stick does what. These are the four standard RC stick layouts — pick the one that feels right and the labels under the sticks (and the keyboard controls) update to match, right away, even mid-flight.</p>
       <div class="set-list" id="stickModeList">
         <button class="set-opt" type="button" data-stickmode="3">
@@ -660,7 +677,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -678,13 +695,18 @@
         <div class="cg"><b>🎥 Free-look &amp; gimbal lock</b><span>In Chase or High cam, drag a finger on the open screen to orbit the camera around the drone; 🎥 Reset view (or <kbd>V</kbd>) snaps it back behind you. In FPV, the Gimbal button (or <kbd>G</kbd>) locks the camera rigidly to the drone — the horizon banks and pitches with it — or frees it back to the stabilized, level view. The button always shows FREE or 🔒 LOCKED.</span></div>
         <div class="cg"><b>🕊️ Free Fly is home</b><span>No timer, no fail state. Explore the huge pasture, forest edge, barn interior and all four ponds however you like — challenges never lock or interrupt free flight. The objective line under the top buttons can be tapped to dismiss it.</span></div>
 
-        <div class="cg"><b>🗺️ Places — four quadrants</b><span>☰ Menu → 🗺️ Places jumps you to the NW mountains, NE forest, SW desert or SE river country (the drone arrives hovering, the Cub in cruise). Home brings you back to the pasture and strip. The ceiling is 12,500 ft everywhere.</span></div>
+        <div class="cg"><b>🌍 Two worlds + 🗺️ Places</b><span>🌍 World button (menu, settings, start card or Places) switches Tennessee ⇄ Fantasy — same home strip and fuel drum either way. ☰ Menu → 🗺️ Places jumps you across the active world (the drone arrives hovering, the Cub in cruise). Home brings you back to the pasture and strip. The ceiling is 12,500 ft everywhere.</span></div>
         <div class="cg"><b>🛩️ Piper J-3 Cub — controls</b><span>☰ Menu → aircraft button swaps the drone for a 65 hp J-3 on the grass strip (runway 09/27). <b>Right stick is the Cub's stick:</b> ↑↓ elevator (PULL back/down = nose up), ←→ ailerons. <b>Left stick:</b> ↑↓ throttle — it <b>holds where you set it</b>, like a real quadrant, not spring-centered — and ←→ rudder pedals, springing back to neutral. <b>🛑 BRAKE</b> button (hold it) = heel brakes for taxi and run-up; <kbd>B</kbd> works too. <b>↟/↡ TRIM</b> buttons = the J-3 trim crank, usable in flight (<kbd>[</kbd>/<kbd>]</kbd>). <b>🌡️ CARB HEAT</b> toggles carb heat (<kbd>C</kbd> in Cub mode): long low-power descents without it can ice the carb — rough running and fading power — pull heat to clear it; heat costs a little power while it's on. Keyboard: <kbd>W</kbd>/<kbd>S</kbd> throttle, <kbd>A</kbd>/<kbd>D</kbd> rudder, arrows = stick. Tail rises ~25 mph, rotate ~45, stall 38, Vy 55, cruise 75, Vne 122, no flaps — slip her to get down steep. Coordinate with rudder or she'll tell you: adverse yaw, P-factor and torque are all in there.</span></div>
         <div class="cg"><b>🌀 Stalls &amp; spins — the real thing</b><span>She stalls at 38 mph power-off (faster in a turn — Vs × √load factor), with airframe buffet, mushy controls and fading wind noise — she never had a stall horn, or electrics to run one — then the nose drop and a wing drop if you're uncoordinated. Stall her with rudder in and she'll spin: incipient first, then developed autorotation, nose steep down, airspeed staying low. Recover the real way — <b>PARE</b>: <b>P</b>ower idle, <b>A</b>ilerons neutral, <b>R</b>udder full opposite the rotation, <b>E</b>levator briskly forward to break the stall — then ease out of the dive. Wrong inputs (aileron into the spin, pulling back, power left in) delay or prevent recovery. A spiral dive is different: airspeed and G build — throttle idle, wings level, then pull.</span></div>
         <div class="cg"><b>🌀 Hand-prop, mags, door &amp; rear seat</b><span>She has <b>no starter and no electrics</b>: tap the fuel valve on, pump the primer 2–3 times cold (none warm — over-prime and she floods; clear her with throttle full, mags OFF, a couple of dead swings), crack the throttle with the left stick, mags BOTH (“contact!”), set fuel/prime/mags/throttle from beside the cockpit, step out to the nose (outside view, brakes and chocks holding her), hold the heel brakes and swipe down across the prop blade — she coughs, catches and settles to a ~600 rpm idle, then tap 🧗 Climb in for the rear-seat solo cockpit view (vintage panel, cork gauge, Garmin on the dash, door state visible) with the engine running. The 📷 button in the Cub controls toggles one-tap between cockpit and external chase (whole Cub, wood/brass prop, control surfaces moving) in flight; 🎥 reset-and-lock still governs chase panning. Swing with mags OFF and she just turns over dead; swing with lots of throttle and no brakes and she'll surge forward and teach you why. A skip-to-running option is there for repeat starts (full-throttle static ~2,150, redline 2,300; rpm rises in a dive and falls in a climb like a fixed-pitch prop should). After the first time you can tick “skip the sequence” for a one-tap start. The <b>🧲 MAGS</b> button cycles OFF/L/R/BOTH — do a run-up mag check on the brakes and watch each mag drop ~85 rpm; flying on one mag costs a little power and smoothness. <b>No mixture control</b> — the A-65 J-3 runs fixed mixture; power simply falls off with altitude. The <b>🚪 DOOR</b> button opens the split door (top half up, bottom half down) for open-air flying — more wind in your ears, a touch more drag. FPV cam in the Cub is the <b>rear seat</b>, solo over the nose, exactly as a J-3 is flown alone. Firm arrivals bounce on the <b>bungee-cord gear</b> — springy, not damped — so hold her off or go around.</span></div>
-        <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash works like the real handheld: tap to enlarge, PAGE cycles Satellite/Position/Map/HSI/Route, NRST lists nearest places, D-&gt; goes direct-to with the magenta line and CDI, IN/OUT zoom, MENU for orientation/declutter/backlight, ENTER declutters the map. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over sunlit farmland and towns; expect sink over the Cumberland, Cheatham Lake and the forested hills. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
+        <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash works like the real handheld: tap to enlarge, PAGE cycles Satellite/Position/Map/HSI/Route, NRST lists nearest places, D-&gt; goes direct-to with the magenta line and CDI, IN/OUT zoom, MENU for orientation/declutter/backlight, ENTER declutters the map. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over sunlit farmland and towns in Tennessee (over the desert in Fantasy); expect sink over water and forest. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
         <div class="cg"><b>🎥 Reset + lock view</b><span>Tap 🎥 Reset view once: the camera snaps behind you AND locks, so stray pans can't move it mid-flight (button shows 🔒 View locked). Tap it again to unlock and pan freely. Keyboard: <kbd>V</kbd>.</span></div>
         <div class="cg"><b>🎵 Ambient music</b><span>A slow, calm synthesized pad drifts along while you free-fly (it fades out during challenges). Turn it on or off any time in ⚙️ Settings — the 🔊 Sound button mutes everything, music included.</span></div>
+      </div>
+      <div class="world-row" role="group" aria-label="World">
+        <span class="world-lbl">World:</span>
+        <button type="button" data-world="tn">🌳 Tennessee</button>
+        <button type="button" data-world="fantasy">🏔️ Fantasy</button>
       </div>
       <button id="flyBtn" type="button">Start flying →</button>
       <div class="keys">On a keyboard: <kbd>W</kbd>/<kbd>S</kbd> climb &amp; descend · <kbd>A</kbd>/<kbd>D</kbd> turn · <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Cine/Normal/Sport · <kbd>R</kbd> return home · <kbd>C</kbd> camera · <kbd>F</kbd> full screen · <kbd>O</kbd> portrait/landscape · <kbd>H</kbd> screen layout: All → Sticks only → Clean · <kbd>V</kbd> reset follow view · <kbd>G</kbd> FPV gimbal lock · <kbd>M</kbd> flight menu</div>
@@ -888,6 +910,36 @@ var windmillRotor=null;
 var smokePuff=null; /* damage smoke mesh, created with the drone */
 
 
+/* ================= WORLD SWITCHER (v29) =================
+   Two 100 nm worlds share the SAME home pasture, grass strip 09/27
+   (threshold/edge markers, windsock), fuel drum + hand pump and rings —
+   only the surrounding landscape/geography changes:
+     'tn'      — real Cheatham County, Tennessee (v28)
+     'fantasy' — the original four quadrants: NW snow mountains,
+                 NE pine forest + lake, SW desert, SE river country (v24-v27)
+   Only the active world's terrain/dressing meshes exist; switching
+   disposes the old group and rebuilds. Choice persists. */
+var WORLD='tn';
+try{ var _w=localStorage.getItem('simWorld'); if(_w==='fantasy'||_w==='tn') WORLD=_w; }catch(e){}
+function isFantasy(){ return WORLD==='fantasy'; }
+var worldGroup=null;
+function disposeWorldGroup(){
+  if(!worldGroup) return;
+  worldGroup.traverse(function(o){
+    if(o.geometry) o.geometry.dispose();
+    if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){
+      if(m.map) m.map.dispose(); m.dispose(); }); }
+    if(o.isInstancedMesh&&o.dispose) o.dispose();
+  });
+  scene.remove(worldGroup); worldGroup=null;
+}
+function buildWorld(){
+  disposeWorldGroup();
+  worldGroup=new THREE.Group(); worldGroup.name='world-'+WORLD; scene.add(worldGroup);
+  if(isFantasy()){ buildTerrainFantasy(worldGroup); fantasyDressing(worldGroup); }
+  else { buildTerrainTN(worldGroup); tnDressing(worldGroup); }
+}
+
 /* ================= THE BIG WORLD — Cheatham County, Tennessee (v28) =================
    100 nm x 100 nm (bounds +/-92,600 m), 12,500 ft ceiling. Real geography
    around Ashland City: Cumberland River bends + Cheatham Lake NW, Harpeth
@@ -959,7 +1011,43 @@ function polyDist(pts,x,z){
 function riverDist(x,z){ return polyDist(CUMBERLAND,x,z); }
 function harpethDist(x,z){ return polyDist(HARPETH,x,z); }
 var RIVER_Y=-65; /* Cheatham Lake pool ~385 ft MSL, home field 600 ft */
-function terrainHeight(x,z){
+/* fantasy world geography (v24-v27 quadrants) */
+/* the river: centreline x as a function of z, NW mountains → east of home → SE */
+function riverX(z){ return -52000 + (z+90000)/180000*111000 + 9000*Math.sin(z/14000) + 6000; }
+function riverY(z){ return 4 + clamp((-z+25000)/115000,0,1)*880; } /* falls from the mountains to the SE plain */
+var LAKE_SE={x:44000,z:40000,r:6500,y:16};
+var LAKE_NE={x:52000,z:-38000,r:5200,y:150};
+function terrainHeight(x,z){ return isFantasy()?terrainHeightFantasy(x,z):terrainHeightTN(x,z); }
+function terrainHeightFantasy(x,z){
+  var r=Math.hypot(x,z);
+  var home=sstep(1000,3400,r);
+  if(home<=0) return 0;
+  var east=sstep(-7000,7000,x), south=sstep(-7000,7000,z);
+  /* NW mountains */
+  var mtn=260 + Math.pow(ridged(x,z,15000),1.6)*1850 + fbm(x,z,4200,3)*260;
+  /* NE forest hills */
+  var forest=70 + fbm(x,z,9000,4)*300 + fbm(x,z,2600,3)*60;
+  /* SW desert: dune ridges + mesa plateaus */
+  var dune=Math.pow(0.5+0.5*Math.sin((x*0.7+z*0.7)/900 + fbm(x,z,7000,3)*6),2)*55;
+  var mesa=sstep(0.62,0.68,fbm(x+40000,z-20000,11000,3))*190;
+  var desert=45 + dune + mesa + fbm(x,z,5000,3)*40;
+  /* SE river country */
+  var riverC=26 + fbm(x,z,10000,4)*130 + fbm(x,z,3000,3)*34;
+  var h=(mtn*(1-east)*(1-south)) + (forest*east*(1-south)) + (desert*(1-east)*south) + (riverC*east*south);
+  h*=home;
+  /* lakes: flatten a basin and drop below water level */
+  [LAKE_SE,LAKE_NE].forEach(function(L){
+    var d=Math.hypot(x-L.x,z-L.z);
+    if(d<L.r*1.7){ var t=sstep(L.r*0.82,L.r*1.7,d); h=L.y-7 + (h-(L.y-7))*t; }
+  });
+  /* river valley carve (only outside the home flat) */
+  if(r>2600){
+    var rd=Math.abs(x-riverX(z));
+    if(rd<1600){ var ry=riverY(z); var t2=sstep(150,1600,rd); h=(ry-5)+(h-(ry-5))*t2; }
+  }
+  return h;
+}
+function terrainHeightTN(x,z){
   var r=Math.hypot(x,z);
   var home=sstep(1000,3400,r);
   if(home<=0) return 0;
@@ -991,7 +1079,7 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
 /* terrain mesh — one 185 km sheet of Tennessee, vertex-coloured:
    patchwork farmland in the lowlands, hardwood forest on the hills,
    pale limestone bluffs along the Cumberland, sandy shores. */
-(function buildTerrain(){
+function buildTerrainTN(group){
   var SIZE=WORLD_BOUND*2, SEG=280;
   var geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);
   geo.rotateX(-Math.PI/2);
@@ -1031,7 +1119,7 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
   geo.computeVertexNormals();
   var mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0}));
   mesh.receiveShadow=true;
-  scene.add(mesh);
+  group.add(mesh);
   /* water + road ribbons following polylines */
   function ribbon(pts,widthFn,yFn,color,rough,op){
     var pts3=[],idx=[],n=0;
@@ -1051,7 +1139,7 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
     g.setAttribute('position',new THREE.Float32BufferAttribute(pts3,3));
     g.setIndex(idx); g.computeVertexNormals();
     var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.12,transparent:op<1,opacity:op,side:THREE.DoubleSide}));
-    scene.add(m); return m;
+    group.add(m); return m;
   }
   /* Cumberland + Cheatham Lake (wide at the lake), Harpeth narrower */
   ribbon(CUMBERLAND,function(x,z){ return 640+sstep(9000,3000,Math.hypot(x+20500,z-800))*3000; },
@@ -1068,14 +1156,14 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
   /* TN-12 bridge at Ashland City + Cheatham Dam */
   (function bridgeDam(){
     var deckM=new THREE.MeshStandardMaterial({color:0x8a8f94,roughness:0.8});
-    var g=new THREE.Group(); g.position.set(500,RIVER_Y,-3200); g.rotation.y=0.5; scene.add(g);
+    var g=new THREE.Group(); g.position.set(500,RIVER_Y,-3200); g.rotation.y=0.5; group.add(g);
     var deck=new THREE.Mesh(new THREE.BoxGeometry(1500,7,30),deckM);
     deck.position.y=52; deck.castShadow=true; g.add(deck);
     [-520,0,520].forEach(function(px){
       var pier=new THREE.Mesh(new THREE.BoxGeometry(22,54,34),deckM);
       pier.position.set(px,25,0); g.add(pier);
     });
-    var dam=new THREE.Group(); dam.position.set(-25000,RIVER_Y,-2500); dam.rotation.y=-0.7; scene.add(dam);
+    var dam=new THREE.Group(); dam.position.set(-25000,RIVER_Y,-2500); dam.rotation.y=-0.7; group.add(dam);
     var wall=new THREE.Mesh(new THREE.BoxGeometry(1900,58,60),
       new THREE.MeshStandardMaterial({color:0xa9a49a,roughness:0.9}));
     wall.position.y=24; wall.castShadow=true; dam.add(wall);
@@ -1083,11 +1171,11 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
       new THREE.MeshStandardMaterial({color:0x8f8a80,roughness:0.9}));
     lock.position.set(700,28,0); dam.add(lock);
   })();
-})();
+}
 
 /* Tennessee dressing — instanced hardwood forest + town buildings.
    Seeded scatter kept out of home pasture, strip, rivers and towns. */
-(function tnDressing(){
+function tnDressing(group){
   var seed=987654;
   function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
   var dummy=new THREE.Object3D();
@@ -1102,7 +1190,7 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
       dummy.updateMatrix(); im.setMatrixAt(i,dummy.matrix);
     });
     im.instanceMatrix.needsUpdate=true;
-    scene.add(im); return im;
+    group.add(im); return im;
   }
   /* hardwood forest on hills/hollows + river bluffs */
   var trees=[],guard=0;
@@ -1140,7 +1228,136 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
       color:T.ident==='BNA'?0x8d99a6:0xb0a696,roughness:0.85,flatShading:true}),
       spots,0,function(sp){return sp.s;});
   });
-})();
+}
+
+/* terrain mesh — one 185 km sheet, vertex-coloured by quadrant/height/slope.
+   220×220 segments (~97k tris) keeps the Fold smooth; the home pasture disc
+   sits on top of the flat centre exactly as before. */
+function buildTerrainFantasy(group){
+  var SIZE=WORLD_BOUND*2, SEG=220;
+  var geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);
+  geo.rotateX(-Math.PI/2);
+  var posA=geo.attributes.position;
+  var colors=new Float32Array(posA.count*3);
+  var cGrass=new THREE.Color(0x6d9c50), cForest=new THREE.Color(0x3d6b34), cPine=new THREE.Color(0x2c5527),
+      cSand=new THREE.Color(0xd9b878), cDesertRock=new THREE.Color(0xb07a4a), cRock=new THREE.Color(0x7a7d80),
+      cSnow=new THREE.Color(0xf4f7fa), cRiverGreen=new THREE.Color(0x5d9450), cShore=new THREE.Color(0xc2b088),
+      tmp=new THREE.Color(), tmp2=new THREE.Color();
+  for(var i=0;i<posA.count;i++){
+    var x=posA.getX(i), z=posA.getZ(i);
+    var h=terrainHeight(x,z);
+    posA.setY(i,h-0.08);
+    var east=sstep(-7000,7000,x), south=sstep(-7000,7000,z);
+    /* quadrant base colour, bilinear like the heights */
+    tmp.copy(cRock).lerp(cForest,east);            /* north row: mountains→forest */
+    tmp2.copy(cSand).lerp(cRiverGreen,east);       /* south row: desert→river country */
+    tmp.lerp(tmp2,south);
+    var home=sstep(1000,3400,Math.hypot(x,z));
+    tmp.lerp(cGrass,1-home);                        /* home pasture green at the centre */
+    if(east>0.5&&south<0.5) tmp.lerp(cPine,clamp((h-120)/300,0,0.7));        /* forest darkens uphill */
+    if(south>0.5&&east<0.5) tmp.lerp(cDesertRock,clamp((h-120)/160,0,0.8));  /* mesa tops go red-rock */
+    if(h>900) tmp.lerp(cRock,clamp((h-900)/500,0,0.85));                    /* bare rock high up */
+    if(h>1520) tmp.lerp(cSnow,clamp((h-1520)/420,0,1));                     /* snow caps */
+    var rd=Math.abs(x-riverX(z));
+    if(rd<420&&Math.hypot(x,z)>2600) tmp.lerp(cShore,clamp(1-rd/420,0,1)*0.75); /* sandy banks */
+    var vary=0.94+hash2(i%977,(i/977)|0)*0.12;
+    colors[i*3]=tmp.r*vary; colors[i*3+1]=tmp.g*vary; colors[i*3+2]=tmp.b*vary;
+  }
+  geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  geo.computeVertexNormals();
+  var mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0});
+  var mesh=new THREE.Mesh(geo,mat);
+  mesh.receiveShadow=true;
+  group.add(mesh);
+  /* the river itself: a reflective ribbon following the carved valley */
+  function ribbon(width,yOff,color,rough,op){
+    var pts=[], idx=[], n=0;
+    for(var z=-92000;z<=92000;z+=1600){
+      var cx=riverX(z), cy=riverY(z)+yOff;
+      var dx=(riverX(z+400)-riverX(z-400))/800; /* centreline slope */
+      var inv=1/Math.hypot(1,dx), nx=inv, nz=-dx*inv; /* bank normal */
+      pts.push(cx-nx*width/2,cy,z-nz*width/2, cx+nx*width/2,cy,z+nz*width/2);
+      if(n>0){ var a=(n-1)*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+      n++;
+    }
+    var g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+    g.setIndex(idx); g.computeVertexNormals();
+    var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.15,transparent:op<1,opacity:op,side:THREE.DoubleSide}));
+    group.add(m); return m;
+  }
+  ribbon(430,0.4,0xc2b088,1,1);        /* sandy banks */
+  ribbon(210,2.2,0x2e6ea8,0.08,0.96);  /* the water */
+  /* quadrant lakes */
+  [LAKE_SE,LAKE_NE].forEach(function(L){
+    var lake=new THREE.Mesh(new THREE.CircleGeometry(L.r,40),new THREE.MeshStandardMaterial({color:0x2e6ea8,roughness:0.08,metalness:0.15,transparent:true,opacity:0.96}));
+    lake.rotation.x=-Math.PI/2; lake.position.set(L.x,L.y,L.z); group.add(lake);
+  });
+}
+
+/* quadrant dressing — instanced trees / cactus / rocks so the far country
+   reads at a glance without thousands of draw calls. Seeded scatter, kept
+   out of the home pasture, the strip and the river. */
+function fantasyDressing(group){
+  var seed=1234567;
+  function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+  function scatter(count,accept){
+    var out=[], guard=0;
+    while(out.length<count&&guard++<count*30){
+      var x=(rnd()*2-1)*88000, z=(rnd()*2-1)*88000;
+      if(Math.hypot(x,z)<4200) continue;
+      if(Math.abs(x-riverX(z))<700) continue;
+      if(inStrip(x,z,200)) continue;
+      var h=terrainHeight(x,z);
+      if(accept(x,z,h)) out.push({x:x,z:z,h:h,s:0.7+rnd()*0.9,rot:rnd()*Math.PI*2});
+    }
+    return out;
+  }
+  var dummy=new THREE.Object3D();
+  function instanced(geo,mat,spots,yOff,scaleFn){
+    if(!spots.length) return;
+    var im=new THREE.InstancedMesh(geo,mat,spots.length);
+    spots.forEach(function(sp,i){
+      var s=scaleFn?scaleFn(sp):sp.s;
+      dummy.position.set(sp.x,sp.h+yOff*s,sp.z);
+      dummy.rotation.set(0,sp.rot,0); dummy.scale.setScalar(s);
+      dummy.updateMatrix(); im.setMatrixAt(i,dummy.matrix);
+    });
+    im.instanceMatrix.needsUpdate=true;
+    group.add(im); return im;
+  }
+  /* NE forest: big pines */
+  var forestTrees=scatter(3400,function(x,z,h){ return x>2500&&z<-2500&&h<520&&Math.hypot(x-LAKE_NE.x,z-LAKE_NE.z)>LAKE_NE.r+600; });
+  instanced(new THREE.ConeGeometry(7,26,7),new THREE.MeshStandardMaterial({color:0x2c5e2e,roughness:1,flatShading:true}),forestTrees,13,function(sp){return sp.s*1.15;});
+  instanced(new THREE.CylinderGeometry(0.9,1.3,7,6),new THREE.MeshStandardMaterial({color:0x5a4230,roughness:1}),forestTrees,3.5,function(sp){return sp.s*1.15;});
+  /* NW mountain pines on the lower slopes */
+  var mtnTrees=scatter(1500,function(x,z,h){ return x<-2500&&z<-2500&&h>180&&h<1150; });
+  instanced(new THREE.ConeGeometry(6,22,7),new THREE.MeshStandardMaterial({color:0x33512e,roughness:1,flatShading:true}),mtnTrees,11,function(sp){return sp.s;});
+  /* SE river-country oaks */
+  var riverTrees=scatter(1100,function(x,z,h){ return x>2500&&z>2500&&h<300&&Math.hypot(x-LAKE_SE.x,z-LAKE_SE.z)>LAKE_SE.r+600; });
+  instanced(new THREE.SphereGeometry(9,8,6),new THREE.MeshStandardMaterial({color:0x4c8a3f,roughness:1,flatShading:true}),riverTrees,10,function(sp){return sp.s;});
+  instanced(new THREE.CylinderGeometry(1,1.5,9,6),new THREE.MeshStandardMaterial({color:0x6b4a2b,roughness:1}),riverTrees,4.5,function(sp){return sp.s;});
+  /* SW desert: saguaro cactus + red rocks */
+  var cacti=scatter(650,function(x,z,h){ return x<-2500&&z>2500&&h<230; });
+  instanced(new THREE.CylinderGeometry(0.8,1.0,9,7),new THREE.MeshStandardMaterial({color:0x3e7d44,roughness:0.9}),cacti,4.5,function(sp){return sp.s;});
+  var rocks=scatter(700,function(x,z,h){ return (x<-2500&&z>2500)||(x<-2500&&z<-2500&&h>700); });
+  instanced(new THREE.DodecahedronGeometry(4.5),new THREE.MeshStandardMaterial({color:0x9a7a5c,roughness:1,flatShading:true}),rocks,1.6,function(sp){return sp.s*1.4;});
+  /* a bridge over the river in the SE — a landmark for the GPS and the eye */
+  (function bridge(){
+    var bz=42000, bx=riverX(bz), by=riverY(bz);
+    var g=new THREE.Group(); g.position.set(bx,by,bz); group.add(g);
+    var deckM=new THREE.MeshStandardMaterial({color:0x8a8f94,roughness:0.8});
+    var towerM=new THREE.MeshStandardMaterial({color:0xb8543e,roughness:0.7});
+    var deck=new THREE.Mesh(new THREE.BoxGeometry(1500,7,26),deckM); deck.position.y=46; deck.castShadow=true; g.add(deck);
+    [-520,520].forEach(function(tx){
+      [-14,14].forEach(function(tz){ var t=new THREE.Mesh(new THREE.BoxGeometry(16,120,16),towerM); t.position.set(tx,60,tz); t.castShadow=true; g.add(t); });
+      var cross=new THREE.Mesh(new THREE.BoxGeometry(14,10,44),towerM); cross.position.set(tx,104,0); g.add(cross);
+    });
+    [-750,-260,260,750].forEach(function(px){ var pier=new THREE.Mesh(new THREE.BoxGeometry(20,50,30),deckM); pier.position.set(px,22,0); g.add(pier); });
+  })();
+}
+
+buildWorld(); /* initial world (persisted choice) */
 
 /* ground — daytime pasture */
 var grassTex=makeGrassTexture(); var groundMat=new THREE.MeshStandardMaterial({color:0xf2f5ec,map:grassTex,bumpMap:grassTex,bumpScale:0.6,roughness:1,metalness:0});
@@ -2321,6 +2538,12 @@ document.getElementById('rthBtn').addEventListener('click',startRTH);
 document.getElementById('resetBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); resetFlight(); damage=0; updateHullHud(); });
 renderer.domElement.addEventListener('pointerdown',function(){ initAudio(); if(!started) startFlying(); });
 document.getElementById('placesBtn').addEventListener('click',function(){ initAudio(); openPlaces(); });
+document.getElementById('worldBtn').addEventListener('click',function(){ initAudio(); setWorld(isFantasy()?'tn':'fantasy'); });
+document.querySelectorAll('[data-world]').forEach(function(b){
+  b.addEventListener('click',function(){ initAudio(); setWorld(b.getAttribute('data-world'));
+    if(document.getElementById('placesPanel').classList.contains('show')) openPlaces(); });
+});
+paintWorldUI();
 document.getElementById('placesCloseBtn').addEventListener('click',closePlaces);
 document.getElementById('placesPanel').addEventListener('click',function(e){ if(e.target===this) closePlaces(); });
 document.getElementById('aircraftBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); setMenuOpen(false,true); setAircraft(aircraft==='cub'?'drone':'cub'); });
@@ -2720,7 +2943,16 @@ function altIndicatedFt(mslFt,kollsmanInHg,qnhInHg){ return mslFt+(kollsmanInHg-
 function compassDeviation(hdgDeg){ /* the little card screwed to the panel */
   var card=[2,1,0,-1,-2,-1,0,1], f=((hdgDeg%360)+360)%360/45, i=Math.floor(f)%8;
   return card[i]+(card[(i+1)%8]-card[i])*(f-Math.floor(f)); }
-function thermalLift(x,z,aglM){ /* TN: thermals over farmland/towns, sink over river/lake/forest */
+function thermalLift(x,z,aglM){ return isFantasy()?thermalLiftFantasy(x,z,aglM):thermalLiftTN(x,z,aglM); }
+function thermalLiftFantasy(x,z,aglM){ /* desert thermals up, river/forest sink; fades with height */
+  var fade=clamp(1-aglM/1400,0,1); if(fade<=0) return 0;
+  var cell=Math.sin(x*0.0011+1.7)*Math.sin(z*0.0009-0.6)+0.6*Math.sin(x*0.0023)*Math.sin(z*0.0019+2.1);
+  if(x<-2500&&z>2500) return Math.max(0,cell)*1.5*fade;          /* SW desert: rising */
+  if(x>2500&&z>2500) return -0.55*fade*(0.6+0.4*cell);           /* SE river country: sink */
+  if(x>2500&&z<-2500) return -0.4*fade*(0.6+0.4*cell);           /* NE forest: gentle sink */
+  return cell*0.25*fade;                                          /* home country: a whisper */
+}
+function thermalLiftTN(x,z,aglM){ /* TN: thermals over farmland/towns, sink over river/lake/forest */
   var fade=clamp(1-aglM/1400,0,1); if(fade<=0) return 0;
   var cell=Math.sin(x*0.0011+1.7)*Math.sin(z*0.0009-0.6)+0.6*Math.sin(x*0.0023)*Math.sin(z*0.0019+2.1);
   if(riverDist(x,z)<900||harpethDist(x,z)<500) return -0.55*fade*(0.6+0.4*cell); /* cool water sink */
@@ -3324,8 +3556,10 @@ function cubStep(dt,inp){
   }
   /* water is not a runway */
   if(cub.onGround){
-    var inLake=Math.hypot(pos.x+20500,pos.z-800)<4200;
-    var inRiver=(riverDist(pos.x,pos.z)<240||harpethDist(pos.x,pos.z)<90)&&Math.hypot(pos.x,pos.z)>2600;
+    var inLake=isFantasy()?[LAKE_SE,LAKE_NE].some(function(L){ return Math.hypot(pos.x-L.x,pos.z-L.z)<L.r*0.9; })
+                          :Math.hypot(pos.x+20500,pos.z-800)<4200;
+    var inRiver=(isFantasy()?(Math.abs(pos.x-riverX(pos.z))<130)
+                            :(riverDist(pos.x,pos.z)<240||harpethDist(pos.x,pos.z)<90))&&Math.hypot(pos.x,pos.z)>2600;
     var inPond=ALL_PONDS.some(function(p){ return ((pos.x-p.x)*(pos.x-p.x))/((p.rx-1)*(p.rx-1))+((pos.z-p.z)*(pos.z-p.z))/((p.rz-1)*(p.rz-1))<1; });
     if((inLake||inRiver||inPond)&&cub.V>2){
       registerImpact(30,'Ditched in the water');
@@ -3439,7 +3673,7 @@ function cubStep(dt,inp){
    The drone tops out at 36 mph and the Cub cruises at 75; crossing 100 nm
    either way is a long sit. Places puts you over each quadrant's country
    instantly (drone hovering, Cub in cruise flight), Home returns you. */
-var PLACES=[
+var PLACES_TN=[
   {id:'home',    emoji:'🏠', name:'Home pasture & strip', x:0,      z:0,      desc:'The farm and grass strip in Cheatham County farm country — where everything started.'},
   {id:'ashland', emoji:'🏘️', name:'Ashland City',         x:1800,   z:-4200,  desc:'County seat on the NE bank of the Cumberland, Sydney\'s Bluff across the river, TN-12/TN-49 junction.'},
   {id:'cheatham',emoji:'🌊', name:'Cheatham Lake',        x:-20500, z:800,    desc:'The wide Cumberland impoundment behind Cheatham Dam, Harpeth River joining from the south.'},
@@ -3449,7 +3683,46 @@ var PLACES=[
   {id:'springfield',emoji:'🏘️',name:'Springfield',       x:15700,  z:-26600, desc:'NE in Robertson County tobacco country, TN-49 back to Ashland City.'},
   {id:'kingston',emoji:'🌳', name:'Kingston Springs',     x:-4600,  z:18500,  desc:'On the Harpeth River by I-40, Narrows of the Harpeth just west.'}
 ];
-function placePos(p){ return {x:p.x,z:p.z}; }
+var PLACES_FANTASY=[
+  {id:'home',    emoji:'🏠', name:'Home pasture & strip', x:0,      z:0,      desc:'The farm, the rings, the grass strip — where everything started.'},
+  {id:'mountains',emoji:'🏔️', name:'NW Mountains',        x:-46000, z:-46000, desc:'Snow-capped peaks to ~6,900 ft, pine slopes, the river rising below.'},
+  {id:'forest',  emoji:'🌲', name:'NE Forest',            x:46000,  z:-46000, desc:'Deep pine hills and a still lake in the trees.'},
+  {id:'desert',  emoji:'🏜️', name:'SW Desert',            x:-46000, z:46000,  desc:'Dunes, red mesas and saguaro cactus under a big sky.'},
+  {id:'river',   emoji:'🏞️', name:'SE River Country',     x:0,      z:42000,  river:true, desc:'The big river, its bridge, green hills and the south-east lake.'}
+];
+var PLACES=isFantasy()?PLACES_FANTASY:PLACES_TN;
+function placePos(p){ return p.river?{x:riverX(p.z),z:p.z}:{x:p.x,z:p.z}; }
+/* v29 world switch: rebuild landscape only — home pasture, strip 09/27,
+   markers, windsock, fuel drum, rings and aircraft are shared/untouched.
+   Aircraft returns home so it never wakes up inside a mountain. */
+function setWorld(w,quiet){
+  if(w!=='tn'&&w!=='fantasy') return;
+  if(w===WORLD){ paintWorldUI(); return; }
+  WORLD=w;
+  try{ localStorage.setItem('simWorld',w); }catch(e){}
+  PLACES=isFantasy()?PLACES_FANTASY:PLACES_TN;
+  buildWorld();
+  gps.dest={ident:'HOME',name:'Home Strip 09/27',x:STRIP.x,z:STRIP.z}; gps.courseFrom=null;
+  if(activeChallenge) quitChallenge(true);
+  rth=null; autoMode=null; hoverAnchor=null; hoverIntegral.x=0; hoverIntegral.z=0;
+  if(aircraft==='cub') cubResetToStrip(); else resetFlight();
+  snapCam=true; paintWorldUI();
+  if(!quiet) toast(isFantasy()?'🏔️ Fantasy world — mountains NW, forest NE, desert SW, river SE. Same home strip, same fuel drum'
+                             :'🌳 Tennessee — Cheatham County, Cumberland River, Ashland City. Same home strip, same fuel drum',3600);
+  beep(880,0.12,0.1);
+}
+function paintWorldUI(){
+  var lbl=isFantasy()?'🌍 Fantasy':'🌍 Tennessee';
+  var wb=document.getElementById('worldBtn'); if(wb) wb.textContent=lbl;
+  document.querySelectorAll('[data-world]').forEach(function(b){
+    var on=b.getAttribute('data-world')===WORLD;
+    b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  var pd=document.getElementById('placesDesc');
+  if(pd) pd.textContent=isFantasy()
+    ?'The original four quadrants: snow mountains NW, pine forest NE, desert SW, river country SE — one river tying it together across 100 nm. Jump straight to any quadrant — the drone arrives hovering, the Cub arrives in cruise flight.'
+    :'Real Cheatham County country: Ashland City and the Cumberland bends, Cheatham Lake, the Harpeth, Nashville, Clarksville, Dickson, Springfield — true bearings and distances across 100 nm. Jump straight to any of them — the drone arrives hovering, the Cub arrives in cruise flight.';
+}
 function goPlace(id){
   var p=null; PLACES.forEach(function(q){ if(q.id===id) p=q; });
   if(!p) return;
@@ -3529,7 +3802,7 @@ function gpsLatLon(x,z){
 function gpsPlaces(){
   var list=[{ident:'HOME',name:'Home Strip 09/27',x:STRIP.x,z:STRIP.z}];
   PLACES.forEach(function(p){ if(p.id==='home')return; var pp=placePos(p);
-    list.push({ident:{mountains:'MTNS',forest:'FRST',desert:'DSRT',river:'RIVR'}[p.id]||'WPT',
+    list.push({ident:{mountains:'MTNS',forest:'FRST',desert:'DSRT',river:'RIVR',ashland:'ASHL',cheatham:'CHLK',nashville:'BNA',clarksville:'CKV',dickson:'DKSN',springfield:'SPRG',kingston:'KGSP'}[p.id]||'WPT',
       name:p.name.replace(/^.. /,''),x:pp.x,z:pp.z}); });
   list.forEach(function(w){ w.dist=Math.hypot(w.x-pos.x,w.z-pos.z); w.brg=bearingDeg(w.x,w.z); });
   return list.sort(function(a,b){return a.dist-b.dist;});
@@ -3663,6 +3936,38 @@ function gpsDrawMap(cx,W,H,n){
       if(i===0)cx.moveTo(p[0],p[1]); else cx.lineTo(p[0],p[1]); });
     cx.stroke();
   }
+  if(isFantasy()){
+    /* fantasy quadrants on the 295: snow NW, forest NE, desert SW, river SE */
+    var o2=mx(0,0);
+    cx.save(); cx.translate(o2[0],o2[1]); cx.rotate(rot);
+    var Q=span*1.5;
+    cx.fillStyle='#8a8f94'; cx.fillRect(-Q,-Q,Q,Q);            /* NW mountains */
+    cx.fillStyle='#3d6b34'; cx.fillRect(0,-Q,Q,Q);             /* NE forest */
+    cx.fillStyle='#d9b878'; cx.fillRect(-Q,0,Q,Q);             /* SW desert */
+    cx.fillStyle='#5d9450'; cx.fillRect(0,0,Q,Q);              /* SE river country */
+    cx.fillStyle='rgba(244,247,250,.85)';
+    for(var qx=0;qx<26;qx++)for(var qz=0;qz<26;qz++){
+      var wx=-88000+qx*3400, wz=-88000+qz*3400;
+      if(terrainHeightFantasy(wx,wz)>1450){ var pp=mx(wx,wz);
+        cx.beginPath(); cx.arc(pp[0]-o2[0],pp[1]-o2[1],Math.max(2,1500*scale),0,7); cx.fill(); }
+    }
+    cx.restore();
+    var riverPts=[]; for(var rz=-92000;rz<=92000;rz+=4000) riverPts.push([riverX(rz),rz]);
+    drawPoly(riverPts,Math.max(3,300*scale),'#2e6ea8');
+    [LAKE_SE,LAKE_NE].forEach(function(L){ var lp3=mx(L.x,L.z);
+      cx.fillStyle='#2e6ea8'; cx.beginPath();
+      cx.ellipse(lp3[0],lp3[1],Math.max(4,L.r*scale),Math.max(3,L.r*0.8*scale),rot,0,7); cx.fill(); });
+    if(gps.declutter<3){
+      var hp3=mx(STRIP.x,STRIP.z);
+      cx.strokeStyle='rgba(200,0,160,.8)'; cx.setLineDash([7,5]); cx.lineWidth=1.6;
+      cx.beginPath(); cx.arc(hp3[0],hp3[1],10*1852*scale,0,7); cx.stroke(); cx.setLineDash([]);
+    }
+    if(gps.declutter<2){
+      cx.font='700 10px Arial'; cx.textAlign='center'; cx.fillStyle='rgba(20,40,20,.92)';
+      [['MOUNTAINS',-46000,-46000],['FOREST',46000,-46000],['DESERT',-46000,46000],['RIVER COUNTRY',30000,52000]].forEach(function(L){
+        var p3=mx(L[1],L[2]); cx.fillText(L[0],p3[0],p3[1]-8); });
+    }
+  } else {
   drawPoly(CUMBERLAND,Math.max(3,420*scale),'#2e6ea8');
   var lk=mx(-20500,800);
   cx.fillStyle='#2e6ea8'; cx.beginPath();
@@ -3683,6 +3988,7 @@ function gpsDrawMap(cx,W,H,n){
     var hp2=mx(-7000,12000); cx.fillText('HARPETH R',hp2[0],hp2[1]-8);
     var lp=mx(-20500,800); cx.fillText('CHEATHAM LAKE',lp[0],lp[1]-10);
   }
+  } /* end Tennessee map geography */
   /* magenta course line: origin -> dest, ownship deviation visible */
   var cf=gps.courseFrom||{x:pos.x,z:pos.z}, a2=mx(cf.x,cf.z), b2=mx(gps.dest.x,gps.dest.z);
   cx.strokeStyle='#ff00c8'; cx.lineWidth=2.6;
