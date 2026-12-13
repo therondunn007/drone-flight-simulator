@@ -604,7 +604,7 @@
   <div id="settingsPanel" role="dialog" aria-label="Settings">
     <div class="set-card">
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v25</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v26</div>
       <p>Choose which stick does what. These are the four standard RC stick layouts — pick the one that feels right and the labels under the sticks (and the keyboard controls) update to match, right away, even mid-flight.</p>
       <div class="set-list" id="stickModeList">
         <button class="set-opt" type="button" data-stickmode="3">
@@ -655,7 +655,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture is now the centre of a <b>100 nautical mile world</b> — snow-capped mountains NW, deep forest NE, desert SW, river country SE, one river running through it all, a grass strip with field markers and a windsock south of home, and a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to any quadrant, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture is now the centre of a <b>100 nautical mile world</b> — snow-capped mountains NW, deep forest NE, desert SW, river country SE, one river running through it all, a grass strip with field markers and a windsock south of home, and a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to any quadrant, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -2659,9 +2659,10 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
     le.rotation.z=Math.PI/2; le.position.set(side*2.47,0,-0.81); le.castShadow=true; half.add(le);
     var tip=new THREE.Mesh(new THREE.SphereGeometry(0.81,12,9),yellowTop);
     tip.scale.set(0.28,0.1,1); tip.position.x=side*4.95; tip.castShadow=true; half.add(tip);
+    var ailPivot=new THREE.Group(); ailPivot.position.set(side*3.45,-0.02,0.76); half.add(ailPivot); /* hinge line */
     var ail=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.07,0.44),yellow);
-    ail.position.set(side*3.45,-0.02,0.98); ail.castShadow=true; half.add(ail);
-    if(side<0) cubAilL=ail; else cubAilR=ail;
+    ail.position.set(0,0,0.22); ail.castShadow=true; ailPivot.add(ail);
+    if(side<0) cubAilL=ailPivot; else cubAilR=ailPivot;
     /* lift struts: front + rear pairs with jury struts */
     [[-1.15],[-0.1]].forEach(function(sp){
       var from=new THREE.Vector3(side*0.44,-0.6,sp[0]+0.55), to=new THREE.Vector3(side*2.5,1.06,-0.62+(sp[0]+0.55)*0.34);
@@ -2674,7 +2675,8 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   /* tail: fin with rounded top, rudder, stabilizer, elevator, black trim */
   var fin=part(new THREE.BoxGeometry(0.09,1.1,1.2),yellowTop,0,0.68,2.95); fin.rotation.x=0.16;
   var finTop=part(new THREE.SphereGeometry(0.55,10,8),yellowTop,0,1.18,3.05); finTop.scale.set(0.1,0.55,1.05);
-  cubRudderMesh=part(new THREE.BoxGeometry(0.08,1.05,0.66),yellow,0,0.58,3.66);
+  cubRudderMesh=new THREE.Group(); cubRudderMesh.position.set(0,0.58,3.33); inner.add(cubRudderMesh); /* hinge line */
+  part(new THREE.BoxGeometry(0.08,1.05,0.66),yellow,0,0,0.33,cubRudderMesh);
   /* registration N76SVF — period black lettering, both sides of the fin */
   (function(){
     var cv=document.createElement('canvas'); cv.width=512; cv.height=128;
@@ -2696,11 +2698,12 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
       inner.add(m2);
     });
   })();
-  part(new THREE.BoxGeometry(0.1,0.22,0.6),black,0,0.95,3.66);
+  part(new THREE.BoxGeometry(0.1,0.22,0.6),black,0,0.37,0.33,cubRudderMesh); /* rudder trim tab area rides with the rudder */
   [-1,1].forEach(function(side){
     var stab=part(new THREE.BoxGeometry(1.7,0.09,0.98),yellowTop,side*0.85,0.26,3.05); stab.rotation.z=side*0.03;
   });
-  cubElevMesh=part(new THREE.BoxGeometry(3.35,0.07,0.56),yellow,0,0.26,3.82);
+  cubElevMesh=new THREE.Group(); cubElevMesh.position.set(0,0.26,3.54); inner.add(cubElevMesh); /* hinge line */
+  part(new THREE.BoxGeometry(3.35,0.07,0.56),yellow,0,0,0.28,cubElevMesh);
   /* taildragger gear: splayed bungee legs, axle fairing, big tyres, tailwheel */
   [-1,1].forEach(function(side){
     var leg=part(new THREE.CylinderGeometry(0.06,0.07,1.55,8),yellowTop,side*0.64,-0.74,-1.55); leg.rotation.z=side*0.44;
@@ -3080,8 +3083,15 @@ function cubStep(dt,inp){
   if(cubProp) cubProp.rotation.z+=dt*cub.rpm*0.045; /* wood prop turns with the tach */
   if(cubPropDisc) cubPropDisc.material.opacity=clamp(0.02+cub.rpm/2300*0.15,0.02,0.17);
   if(cubPropRim) cubPropRim.material.opacity=clamp(0.03+cub.rpm/2300*0.20,0.03,0.23);
-  if(cubRudderMesh) cubRudderMesh.rotation.y=-inp.rud*0.45;
-  if(cubElevMesh) cubElevMesh.rotation.x=inp.elev*0.4;
+  /* Control-surface deflection, real-airplane directions (v26 fix — elevator
+     and rudder were reversed). Model space: nose -Z, tail +Z, up +Y, right +X;
+     every surface pivots on its hinge (leading edge), trailing edge at +Z.
+     rotation.x>0 swings +Z down (TE down); rotation.y>0 swings +Z to +X (TE right).
+     Inputs: elev>0 = stick pulled back, ail>0 = stick right, rud>0 = right rudder.
+     Pull -> elevator TE up; stick right -> right aileron TE up, left TE down;
+     right rudder -> rudder TE right. */
+  if(cubRudderMesh) cubRudderMesh.rotation.y=inp.rud*0.45;
+  if(cubElevMesh) cubElevMesh.rotation.x=-inp.elev*0.4;
   if(cubAilL) cubAilL.rotation.x=inp.ail*0.4;
   if(cubAilR) cubAilR.rotation.x=-inp.ail*0.4;
   /* engine note through the same hum oscillators, lower and lazier */
