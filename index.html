@@ -401,19 +401,19 @@
   /* vintage J-3 panel */
   #cubPanel{position:absolute;left:44%;transform:translateX(-50%);bottom:calc(208px + env(safe-area-inset-bottom));z-index:6;display:none;pointer-events:none;width:min(88vw,540px);}
   #cubPanel canvas{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.5);}
-  @media (orientation:landscape) and (max-height:500px){ #cubPanel{width:min(56vw,500px);bottom:calc(112px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(8px + env(safe-area-inset-bottom));} #gpsUnit{top:calc(52px + env(safe-area-inset-top));width:148px;} }
-  /* Garmin GPSMAP 295 dash unit */
-  #gpsUnit{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(138px + env(safe-area-inset-top));z-index:6;display:none;width:196px;background:linear-gradient(160deg,#3c4043,#232628);border:2px solid #101214;border-radius:18px;padding:9px 9px 7px;box-shadow:0 12px 30px rgba(0,0,0,.55);cursor:pointer;}
-  #gpsUnit .gps-brand{display:flex;justify-content:space-between;align-items:baseline;color:#e8e2d2;font-weight:900;letter-spacing:.08em;font-size:11px;padding:0 2px 5px;}
-  #gpsUnit .gps-brand small{color:#9fb3ab;font-size:8.5px;letter-spacing:.14em;}
-  #gpsMap{width:100%;height:auto;display:block;border:2px solid #0c0e0f;border-radius:6px;background:#6fae5c;}
-  #gpsUnit .gps-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;}
-  #gpsUnit .gps-f{min-width:0;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:3px 5px;text-align:center;}
-  #gpsUnit .gps-f b{display:block;font-size:11.5px;line-height:1.1;color:#ffe9a8;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  #gpsUnit .gps-f span{display:block;font-size:7.5px;letter-spacing:.12em;color:#9fb3ab;font-weight:800;}
-  #gpsUnit .gps-wide{grid-column:1/-1;}
-  #gpsUnit.big{width:min(88vw,340px);}
-  @media (max-width:560px){ #gpsUnit{width:124px;top:calc(140px + env(safe-area-inset-top));} #cubPanel{left:50%;width:94vw;bottom:calc(258px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(214px + env(safe-area-inset-bottom));gap:8px;padding:6px 10px;max-width:96vw;} #cubControls{top:36%;} #cubControls button{min-height:37px;font-size:11px;padding:5px 6px;} }
+  @media (orientation:landscape) and (max-height:500px){ #cubPanel{width:min(56vw,500px);bottom:calc(112px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(8px + env(safe-area-inset-bottom));} #gpsUnit{top:calc(52px + env(safe-area-inset-top));width:158px;} #gpsUnit.big{width:min(96vw,400px);top:calc(44px + env(safe-area-inset-top));} }
+  /* Garmin GPSMAP 295 dash unit (v28 true-to-life) */
+  #gpsUnit{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(138px + env(safe-area-inset-top));z-index:6;display:none;width:212px;background:linear-gradient(160deg,#43484c,#222527);border:2px solid #101214;border-radius:20px;padding:8px 9px 9px;box-shadow:0 12px 30px rgba(0,0,0,.55);cursor:pointer;}
+  #gpsUnit .gps-brand{display:flex;justify-content:space-between;align-items:baseline;color:#f0ead6;font-weight:900;letter-spacing:.1em;font-size:11px;padding:0 2px 5px;}
+  #gpsUnit .gps-brand small{color:#b8c4bb;font-size:8.5px;letter-spacing:.16em;}
+  #gpsMap{width:100%;height:auto;display:block;border:3px solid #0c0e0f;border-radius:8px;background:#6fae5c;}
+  #gpsKeys{display:none;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:7px;}
+  #gpsUnit.big{width:min(94vw,430px);top:calc(64px + env(safe-area-inset-top));}
+  #gpsUnit.big #gpsKeys{display:grid;}
+  #gpsKeys button{min-height:40px;border-radius:9px;border:1px solid #0c0e0f;background:linear-gradient(180deg,#565d61,#33383b);color:#f4f1e4;font-weight:900;font-size:10.5px;letter-spacing:.04em;padding:4px 2px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+  #gpsKeys button:active{background:#f5c518;color:#17130a;}
+  #gpsKeys button.pwr{color:#ffb3a0;}
+  @media (max-width:560px){ #gpsUnit{width:132px;top:calc(140px + env(safe-area-inset-top));} #cubPanel{left:50%;width:94vw;bottom:calc(258px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(214px + env(safe-area-inset-bottom));gap:8px;padding:6px 10px;max-width:96vw;} #cubControls{top:36%;} #cubControls button{min-height:37px;font-size:11px;padding:5px 6px;} }
   body.cub-outside #gpsUnit,body.cub-outside #cubPanel,body.cub-outside #cubHud,body.cub-outside #cubControls,body.cub-mode #objective{display:none !important;}
   #cubControls{position:absolute;left:calc(10px + env(safe-area-inset-left));top:40%;transform:translateY(-50%);z-index:7;display:none;flex-direction:column;gap:8px;}
   #cubControls button{min-width:92px;min-height:46px;border-radius:14px;border:1px solid rgba(245,197,24,.55);background:rgba(8,14,12,.82);color:#ffe9a8;font-weight:900;font-size:13px;line-height:1.15;padding:7px 9px;box-shadow:0 8px 22px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;}
@@ -569,25 +569,28 @@
 
   <div id="cubPanel" aria-label="Vintage J-3 instrument panel"><canvas id="panelCanvas" width="640" height="148"></canvas></div>
 
-  <div id="gpsUnit" aria-label="Garmin GPSMAP 295 — tap to enlarge" title="Tap to enlarge / shrink">
+  <div id="gpsUnit" aria-label="Garmin GPSMAP 295 — tap to enlarge" title="Tap to enlarge · tap GARMIN to shrink">
     <div class="gps-brand"><span>GARMIN</span><small>GPSMAP 295</small></div>
-    <canvas id="gpsMap" width="380" height="300"></canvas>
-    <div class="gps-fields">
-      <div class="gps-f"><b id="gpsGs">0 mph</b><span>GROUNDSPD</span></div>
-      <div class="gps-f"><b id="gpsTrk">000°</b><span>TRACK</span></div>
-      <div class="gps-f"><b id="gpsHdg">000°</b><span>HEADING</span></div>
-      <div class="gps-f gps-wide"><b id="gpsHome">—</b><span>BRG · DIST TO HOME STRIP</span></div>
-      <div class="gps-f"><b id="gpsNear">—</b><span>NEAREST</span></div>
-      <div class="gps-f"><b id="gpsFuel">12.0 gal</b><span>FUEL</span></div>
-      <div class="gps-f"><b>09/27 · 600 FT</b><span>HOME RWY · ELEV</span></div>
-      <div class="gps-f gps-wide"><b id="gpsWx">—</b><span>OAT · DENSITY ALT</span></div>
+    <canvas id="gpsMap" width="480" height="320"></canvas>
+    <div id="gpsKeys">
+      <button type="button" class="pwr" data-gps="pwr">⏻ PWR</button>
+      <button type="button" data-gps="page">PAGE</button>
+      <button type="button" data-gps="quit">QUIT</button>
+      <button type="button" data-gps="menu">MENU</button>
+      <button type="button" data-gps="enter">ENTER</button>
+      <button type="button" data-gps="nrst">NRST</button>
+      <button type="button" data-gps="direct">D-&gt;</button>
+      <button type="button" data-gps="out">OUT</button>
+      <button type="button" data-gps="in">IN</button>
+      <button type="button" data-gps="up">▲</button>
+      <button type="button" data-gps="down">▼</button>
     </div>
   </div>
 
   <div id="placesPanel" role="dialog" aria-label="Choose a place">
     <div class="ch-panel-card">
       <h2>🗺️ <em>Places</em> — 100 nautical miles of country</h2>
-      <p>The pasture is now the centre of a 100 nm world: mountains NW, forest NE, desert SW, river country SE, one river tying it together, and a 12,500 ft ceiling overhead. Jump straight to any quadrant — the drone arrives hovering, the Cub arrives in cruise flight.</p>
+      <p>Real Cheatham County country: Ashland City and the Cumberland bends, Cheatham Lake, the Harpeth, Nashville, Clarksville, Dickson, Springfield — true bearings and distances across 100 nm. Jump straight to any of them — the drone arrives hovering, the Cub arrives in cruise flight.</p>
       <div class="ch-grid" id="placesGrid"></div>
       <div class="ch-close-row"><button class="ch-freefly" id="placesCloseBtn" type="button">✓ Stay here — back to flying</button></div>
     </div>
@@ -606,7 +609,7 @@
   <div id="settingsPanel" role="dialog" aria-label="Settings">
     <div class="set-card">
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v27</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v28</div>
       <p>Choose which stick does what. These are the four standard RC stick layouts — pick the one that feels right and the labels under the sticks (and the keyboard controls) update to match, right away, even mid-flight.</p>
       <div class="set-list" id="stickModeList">
         <button class="set-opt" type="button" data-stickmode="3">
@@ -657,7 +660,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture is now the centre of a <b>100 nautical mile world</b> — snow-capped mountains NW, deep forest NE, desert SW, river country SE, one river running through it all, a grass strip with field markers and a windsock south of home, and a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to any quadrant, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -679,7 +682,7 @@
         <div class="cg"><b>🛩️ Piper J-3 Cub — controls</b><span>☰ Menu → aircraft button swaps the drone for a 65 hp J-3 on the grass strip (runway 09/27). <b>Right stick is the Cub's stick:</b> ↑↓ elevator (PULL back/down = nose up), ←→ ailerons. <b>Left stick:</b> ↑↓ throttle — it <b>holds where you set it</b>, like a real quadrant, not spring-centered — and ←→ rudder pedals, springing back to neutral. <b>🛑 BRAKE</b> button (hold it) = heel brakes for taxi and run-up; <kbd>B</kbd> works too. <b>↟/↡ TRIM</b> buttons = the J-3 trim crank, usable in flight (<kbd>[</kbd>/<kbd>]</kbd>). <b>🌡️ CARB HEAT</b> toggles carb heat (<kbd>C</kbd> in Cub mode): long low-power descents without it can ice the carb — rough running and fading power — pull heat to clear it; heat costs a little power while it's on. Keyboard: <kbd>W</kbd>/<kbd>S</kbd> throttle, <kbd>A</kbd>/<kbd>D</kbd> rudder, arrows = stick. Tail rises ~25 mph, rotate ~45, stall 38, Vy 55, cruise 75, Vne 122, no flaps — slip her to get down steep. Coordinate with rudder or she'll tell you: adverse yaw, P-factor and torque are all in there.</span></div>
         <div class="cg"><b>🌀 Stalls &amp; spins — the real thing</b><span>She stalls at 38 mph power-off (faster in a turn — Vs × √load factor), with airframe buffet, mushy controls and fading wind noise — she never had a stall horn, or electrics to run one — then the nose drop and a wing drop if you're uncoordinated. Stall her with rudder in and she'll spin: incipient first, then developed autorotation, nose steep down, airspeed staying low. Recover the real way — <b>PARE</b>: <b>P</b>ower idle, <b>A</b>ilerons neutral, <b>R</b>udder full opposite the rotation, <b>E</b>levator briskly forward to break the stall — then ease out of the dive. Wrong inputs (aileron into the spin, pulling back, power left in) delay or prevent recovery. A spiral dive is different: airspeed and G build — throttle idle, wings level, then pull.</span></div>
         <div class="cg"><b>🌀 Hand-prop, mags, door &amp; rear seat</b><span>She has <b>no starter and no electrics</b>: tap the fuel valve on, pump the primer 2–3 times cold (none warm — over-prime and she floods; clear her with throttle full, mags OFF, a couple of dead swings), crack the throttle with the left stick, mags BOTH (“contact!”), set fuel/prime/mags/throttle from beside the cockpit, step out to the nose (outside view, brakes and chocks holding her), hold the heel brakes and swipe down across the prop blade — she coughs, catches and settles to a ~600 rpm idle, then tap 🧗 Climb in for the rear-seat solo cockpit view (vintage panel, cork gauge, Garmin on the dash, door state visible) with the engine running. The 📷 button in the Cub controls toggles one-tap between cockpit and external chase (whole Cub, wood/brass prop, control surfaces moving) in flight; 🎥 reset-and-lock still governs chase panning. Swing with mags OFF and she just turns over dead; swing with lots of throttle and no brakes and she'll surge forward and teach you why. A skip-to-running option is there for repeat starts (full-throttle static ~2,150, redline 2,300; rpm rises in a dive and falls in a climb like a fixed-pitch prop should). After the first time you can tick “skip the sequence” for a one-tap start. The <b>🧲 MAGS</b> button cycles OFF/L/R/BOTH — do a run-up mag check on the brakes and watch each mag drop ~85 rpm; flying on one mag costs a little power and smoothness. <b>No mixture control</b> — the A-65 J-3 runs fixed mixture; power simply falls off with altitude. The <b>🚪 DOOR</b> button opens the split door (top half up, bottom half down) for open-air flying — more wind in your ears, a touch more drag. FPV cam in the Cub is the <b>rear seat</b>, solo over the nose, exactly as a J-3 is flown alone. Firm arrivals bounce on the <b>bungee-cord gear</b> — springy, not damped — so hold her off or go around.</span></div>
-        <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash maps the whole 100 nm with bearing and distance home. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over the desert; expect sink over the river and forest. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
+        <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash works like the real handheld: tap to enlarge, PAGE cycles Satellite/Position/Map/HSI/Route, NRST lists nearest places, D-&gt; goes direct-to with the magenta line and CDI, IN/OUT zoom, MENU for orientation/declutter/backlight, ENTER declutters the map. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over sunlit farmland and towns; expect sink over the Cumberland, Cheatham Lake and the forested hills. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
         <div class="cg"><b>🎥 Reset + lock view</b><span>Tap 🎥 Reset view once: the camera snaps behind you AND locks, so stray pans can't move it mid-flight (button shows 🔒 View locked). Tap it again to unlock and pan freely. Keyboard: <kbd>V</kbd>.</span></div>
         <div class="cg"><b>🎵 Ambient music</b><span>A slow, calm synthesized pad drifts along while you free-fly (it fades out during challenges). Turn it on or off any time in ⚙️ Settings — the 🔊 Sound button mutes everything, music included.</span></div>
       </div>
@@ -885,20 +888,13 @@ var windmillRotor=null;
 var smokePuff=null; /* damage smoke mesh, created with the drone */
 
 
-/* ================= THE BIG WORLD — 100 nautical miles, four quadrants =================
-   v24 expansion (Theron, Dec 13 2026): the pasture is now the center of a
-   100 nm × 100 nm world (185.2 km across, bounds ±92,600 m) with a 12,500 ft
-   ceiling, built for the Piper Cub mode that shares this field. Quadrants:
-     NW — mountains (snow-capped, up to ~6,900 ft)
-     NE — deep forest (rolling pine hills + a lake)
-     SW — desert (dunes, mesas, cactus)
-     SE — river country (low green hills, a big lake, the river's lower reach)
-   One river system ties it together: it rises in the NW mountains, runs east
-   of the home pasture, and winds down through the SE to the lake country.
-   Terrain is one analytic height function — the mesh, the ground collision,
-   the teleport spots and the GPS map all read the same numbers, so what you
-   see is what you land on. Home (r < 1 km) stays dead flat: the original
-   pasture, rings, challenges and herds are untouched. */
+/* ================= THE BIG WORLD — Cheatham County, Tennessee (v28) =================
+   100 nm x 100 nm (bounds +/-92,600 m), 12,500 ft ceiling. Real geography
+   around Ashland City: Cumberland River bends + Cheatham Lake NW, Harpeth
+   River from the south, Nashville SE, Clarksville NW, Dickson SW,
+   Springfield NE, Highland Rim hills, patchwork farmland. Terrain is one
+   analytic height function — mesh, collision, teleports and GPS map all
+   read the same numbers. Home (r < 1 km) dead flat, untouched. */
 var WORLD_BOUND=92600;            /* ±92.6 km = 100 nautical miles across */
 var CEIL_FT=12500;                /* Theron's ceiling, feet above the home field */
 var CEIL_Y=0.42+CEIL_FT/3.28084;  /* same ceiling in world units (metres) */
@@ -915,126 +911,185 @@ function vnoise(x,z,scale){
 }
 function fbm(x,z,scale,oct){ var s=0,amp=0.55,f=1,norm=0; for(var i=0;i<oct;i++){ s+=amp*vnoise(x*f+ i*137.5, z*f - i*89.3, scale); norm+=amp; amp*=0.5; f*=2.1; } return s/norm; } /* 0..1 */
 function ridged(x,z,scale){ var n=fbm(x,z,scale,4); var r=1-Math.abs(2*n-1); return r*r; } /* sharp crests 0..1 */
-/* the river: centreline x as a function of z, NW mountains → east of home → SE */
-function riverX(z){ return -52000 + (z+90000)/180000*111000 + 9000*Math.sin(z/14000) + 6000; }
-function riverY(z){ return 4 + clamp((-z+25000)/115000,0,1)*880; } /* falls from the mountains to the SE plain */
-var LAKE_SE={x:44000,z:40000,r:6500,y:16};
-var LAKE_NE={x:52000,z:-38000,r:5200,y:150};
+/* v28: the real country — Ashland City / Cheatham County, Tennessee.
+   Home strip sits at 600 ft MSL in farm country near Ashland City
+   (36.27N 87.06W). The Cumberland River bends past town (NE bank),
+   Cheatham Lake spreads NW behind Cheatham Dam, the Harpeth River winds
+   up from Kingston Springs to join the Cumberland west of town.
+   Nashville SE, Clarksville NW, Dickson SW, Springfield NE — all at true
+   relative bearings/distances (1 unit = 1 m). Rolling Highland Rim hills
+   and hollows, patchwork farmland, hardwood forest, limestone bluffs
+   along the river. River pool ~385 ft MSL = -65 m vs home. */
+var CUMBERLAND=[[62000,42000],[45000,30000],[33000,19000],[25000,12500],[17000,6500],
+  [10000,1500],[3500,-1800],[500,-3200],[-4500,-5200],[-10500,-3800],[-15500,-1200],
+  [-20500,800],[-25000,-2500],[-28500,-8500],[-30500,-16500],[-28500,-24500],
+  [-32000,-36000],[-42000,-58000],[-56000,-86000]];
+var HARPETH=[[26000,52000],[15000,40000],[6000,30000],[-1500,22500],[-4600,18500],
+  [-7000,12000],[-9500,5500],[-12500,1200],[-15500,-1200]];
+var TOWNS=[
+  {ident:'ASHL',name:'Ashland City',x:1800,z:-4200,r:2600,n:260,h:16},
+  {ident:'BNA',name:'Nashville',x:25000,z:12500,r:6500,n:900,h:95},
+  {ident:'CKV',name:'Clarksville',x:-28500,z:-24500,r:5200,n:520,h:34},
+  {ident:'DKSN',name:'Dickson',x:-29400,z:21500,r:3600,n:300,h:22},
+  {ident:'SPRG',name:'Springfield',x:15700,z:-26600,r:3600,n:300,h:22},
+  {ident:'KGSP',name:'Kingston Springs',x:-4600,z:18500,r:2400,n:180,h:15},
+  {ident:'PLVW',name:'Pleasant View',x:1700,z:-14100,r:2400,n:180,h:15},
+  {ident:'PGRM',name:'Pegram',x:450,z:15400,r:2000,n:140,h:14},
+  {ident:'CHRL',name:'Charlotte',x:-24700,z:10200,r:2200,n:150,h:15},
+  {ident:'JLTN',name:'Joelton',x:17200,z:-6100,r:2200,n:150,h:15}
+];
+var ROADS=[
+  {name:'TN-12',pts:[[25000,12500],[17000,6500],[9000,1200],[1800,-4200],[-6000,-9000],[-16000,-16000],[-28500,-24500]]},
+  {name:'TN-49',pts:[[15700,-26600],[8000,-15000],[1800,-4200],[-9000,-1000],[-18000,4000],[-24700,10200],[-33000,17000]]},
+  {name:'US-41A',pts:[[25000,12500],[20500,2000],[17200,-6100],[9000,-11000],[1700,-14100],[-9000,-19000],[-20000,-22500],[-28500,-24500]]},
+  {name:'I-24',pts:[[33000,19000],[26000,3000],[20500,-9000],[12000,-20000],[2000,-30000],[-12000,-42000],[-26000,-60000]]},
+  {name:'I-40',pts:[[45000,30000],[25000,23000],[6000,20500],[-4600,18500],[-14000,18200],[-24000,19500],[-36000,22000]]}
+];
+function polyDist(pts,x,z){
+  var best=1e18;
+  for(var i=0;i<pts.length-1;i++){
+    var ax=pts[i][0],az=pts[i][1],bx=pts[i+1][0],bz=pts[i+1][1];
+    var dx=bx-ax,dz=bz-az,L2=dx*dx+dz*dz;
+    var t=L2?clamp(((x-ax)*dx+(z-az)*dz)/L2,0,1):0;
+    var px=ax+dx*t,pz=az+dz*t;
+    var d=Math.hypot(x-px,z-pz); if(d<best)best=d;
+  }
+  return best;
+}
+function riverDist(x,z){ return polyDist(CUMBERLAND,x,z); }
+function harpethDist(x,z){ return polyDist(HARPETH,x,z); }
+var RIVER_Y=-65; /* Cheatham Lake pool ~385 ft MSL, home field 600 ft */
 function terrainHeight(x,z){
   var r=Math.hypot(x,z);
   var home=sstep(1000,3400,r);
   if(home<=0) return 0;
-  var east=sstep(-7000,7000,x), south=sstep(-7000,7000,z);
-  /* NW mountains */
-  var mtn=260 + Math.pow(ridged(x,z,15000),1.6)*1850 + fbm(x,z,4200,3)*260;
-  /* NE forest hills */
-  var forest=70 + fbm(x,z,9000,4)*300 + fbm(x,z,2600,3)*60;
-  /* SW desert: dune ridges + mesa plateaus */
-  var dune=Math.pow(0.5+0.5*Math.sin((x*0.7+z*0.7)/900 + fbm(x,z,7000,3)*6),2)*55;
-  var mesa=sstep(0.62,0.68,fbm(x+40000,z-20000,11000,3))*190;
-  var desert=45 + dune + mesa + fbm(x,z,5000,3)*40;
-  /* SE river country */
-  var riverC=26 + fbm(x,z,10000,4)*130 + fbm(x,z,3000,3)*34;
-  var h=(mtn*(1-east)*(1-south)) + (forest*east*(1-south)) + (desert*(1-east)*south) + (riverC*east*south);
+  /* rolling Highland Rim hills and hollows */
+  var h=14 + fbm(x,z,9500,4)*92 + fbm(x,z,2700,3)*30;
+  h+=sstep(8000,42000,-x)*34;                 /* rim rises west */
+  h+=sstep(10000,46000,z)*22;                 /* and south */
+  h-=sstep(12000,34000,x)*16;                 /* Nashville basin eases east */
   h*=home;
-  /* lakes: flatten a basin and drop below water level */
-  [LAKE_SE,LAKE_NE].forEach(function(L){
-    var d=Math.hypot(x-L.x,z-L.z);
-    if(d<L.r*1.7){ var t=sstep(L.r*0.82,L.r*1.7,d); h=L.y-7 + (h-(L.y-7))*t; }
-  });
-  /* river valley carve (only outside the home flat) */
-  if(r>2600){
-    var rd=Math.abs(x-riverX(z));
-    if(rd<1600){ var ry=riverY(z); var t2=sstep(150,1600,rd); h=(ry-5)+(h-(ry-5))*t2; }
+  /* Cumberland valley + Cheatham Lake widening */
+  var dC=riverDist(x,z);
+  var lakeW=sstep(9000,3000,Math.hypot(x+20500,z-800)); /* 1 at lake centre */
+  var halfW=300+lakeW*1500, bluffW=1500+lakeW*2600;
+  if(dC<bluffW){
+    var t=sstep(halfW,bluffW,dC);
+    h=(RIVER_Y-4)+(h-(RIVER_Y-4))*Math.pow(t,0.72); /* steep limestone bluffs */
+  }
+  /* Harpeth valley, narrower */
+  var dH=harpethDist(x,z);
+  if(dH<950){
+    var t2=sstep(130,950,dH);
+    h=(RIVER_Y+3)+(h-(RIVER_Y+3))*Math.pow(t2,0.8);
   }
   return h;
 }
 function groundYAt(x,z){ return terrainHeight(x,z); }
 var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
 
-/* terrain mesh — one 185 km sheet, vertex-coloured by quadrant/height/slope.
-   220×220 segments (~97k tris) keeps the Fold smooth; the home pasture disc
-   sits on top of the flat centre exactly as before. */
+/* terrain mesh — one 185 km sheet of Tennessee, vertex-coloured:
+   patchwork farmland in the lowlands, hardwood forest on the hills,
+   pale limestone bluffs along the Cumberland, sandy shores. */
 (function buildTerrain(){
-  var SIZE=WORLD_BOUND*2, SEG=220;
+  var SIZE=WORLD_BOUND*2, SEG=280;
   var geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);
   geo.rotateX(-Math.PI/2);
   var posA=geo.attributes.position;
   var colors=new Float32Array(posA.count*3);
-  var cGrass=new THREE.Color(0x6d9c50), cForest=new THREE.Color(0x3d6b34), cPine=new THREE.Color(0x2c5527),
-      cSand=new THREE.Color(0xd9b878), cDesertRock=new THREE.Color(0xb07a4a), cRock=new THREE.Color(0x7a7d80),
-      cSnow=new THREE.Color(0xf4f7fa), cRiverGreen=new THREE.Color(0x5d9450), cShore=new THREE.Color(0xc2b088),
-      tmp=new THREE.Color(), tmp2=new THREE.Color();
+  var cPasture=new THREE.Color(0x74a856), cFieldA=new THREE.Color(0x86b364),
+      cFieldB=new THREE.Color(0xc9b978), cFieldC=new THREE.Color(0x5f9448),
+      cForest=new THREE.Color(0x3e6b34), cForest2=new THREE.Color(0x2f5a2c),
+      cBluff=new THREE.Color(0xb8b0a0), cShore=new THREE.Color(0xc2b088),
+      cTown=new THREE.Color(0x9a968c), tmp=new THREE.Color();
+  var fieldCols=[cPasture,cFieldA,cFieldB,cFieldC];
   for(var i=0;i<posA.count;i++){
     var x=posA.getX(i), z=posA.getZ(i);
     var h=terrainHeight(x,z);
     posA.setY(i,h-0.08);
-    var east=sstep(-7000,7000,x), south=sstep(-7000,7000,z);
-    /* quadrant base colour, bilinear like the heights */
-    tmp.copy(cRock).lerp(cForest,east);            /* north row: mountains→forest */
-    tmp2.copy(cSand).lerp(cRiverGreen,east);       /* south row: desert→river country */
-    tmp.lerp(tmp2,south);
+    /* patchwork fields: hash cells ~1.1 km in the lowlands */
+    var cell=hash2(Math.floor(x/1100),Math.floor(z/1100));
+    tmp.copy(fieldCols[Math.floor(cell*4)%4]);
+    /* hardwood forest takes the hills and hollows */
+    var forest=sstep(46,96,h)*0.85+sstep(0.58,0.78,fbm(x+9000,z-7000,5200,3))*0.55;
+    tmp.lerp(cell>0.5?cForest:cForest2,clamp(forest,0,0.92));
+    /* town ground grey */
+    for(var ti=0;ti<TOWNS.length;ti++){ var T=TOWNS[ti];
+      var td=Math.hypot(x-T.x,z-T.z);
+      if(td<T.r) tmp.lerp(cTown,sstep(T.r,T.r*0.45,td)*0.75);
+    }
+    /* limestone bluffs + shore along the rivers */
+    var dC=riverDist(x,z), dH=harpethDist(x,z), dR=Math.min(dC,dH);
+    if(dR<1500&&h>RIVER_Y+6) tmp.lerp(cBluff,clamp(1-dR/1500,0,1)*0.55);
+    if(dR<430) tmp.lerp(cShore,clamp(1-dR/430,0,1)*0.8);
     var home=sstep(1000,3400,Math.hypot(x,z));
-    tmp.lerp(cGrass,1-home);                        /* home pasture green at the centre */
-    if(east>0.5&&south<0.5) tmp.lerp(cPine,clamp((h-120)/300,0,0.7));        /* forest darkens uphill */
-    if(south>0.5&&east<0.5) tmp.lerp(cDesertRock,clamp((h-120)/160,0,0.8));  /* mesa tops go red-rock */
-    if(h>900) tmp.lerp(cRock,clamp((h-900)/500,0,0.85));                    /* bare rock high up */
-    if(h>1520) tmp.lerp(cSnow,clamp((h-1520)/420,0,1));                     /* snow caps */
-    var rd=Math.abs(x-riverX(z));
-    if(rd<420&&Math.hypot(x,z)>2600) tmp.lerp(cShore,clamp(1-rd/420,0,1)*0.75); /* sandy banks */
+    tmp.lerp(cPasture,1-home);
     var vary=0.94+hash2(i%977,(i/977)|0)*0.12;
     colors[i*3]=tmp.r*vary; colors[i*3+1]=tmp.g*vary; colors[i*3+2]=tmp.b*vary;
   }
   geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
   geo.computeVertexNormals();
-  var mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0});
-  var mesh=new THREE.Mesh(geo,mat);
+  var mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0}));
   mesh.receiveShadow=true;
   scene.add(mesh);
-  /* the river itself: a reflective ribbon following the carved valley */
-  function ribbon(width,yOff,color,rough,op){
-    var pts=[], idx=[], n=0;
-    for(var z=-92000;z<=92000;z+=1600){
-      var cx=riverX(z), cy=riverY(z)+yOff;
-      var dx=(riverX(z+400)-riverX(z-400))/800; /* centreline slope */
-      var inv=1/Math.hypot(1,dx), nx=inv, nz=-dx*inv; /* bank normal */
-      pts.push(cx-nx*width/2,cy,z-nz*width/2, cx+nx*width/2,cy,z+nz*width/2);
-      if(n>0){ var a=(n-1)*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
-      n++;
+  /* water + road ribbons following polylines */
+  function ribbon(pts,widthFn,yFn,color,rough,op){
+    var pts3=[],idx=[],n=0;
+    for(var s=0;s<pts.length-1;s++){
+      var ax=pts[s][0],az=pts[s][1],bx=pts[s+1][0],bz=pts[s+1][1];
+      var len=Math.hypot(bx-ax,bz-az), steps=Math.max(2,Math.round(len/900));
+      for(var k=(s===0?0:1);k<=steps;k++){
+        var t=k/steps, x=ax+(bx-ax)*t, z=az+(bz-az)*t;
+        var dx=(bx-ax)/len, dz=(bz-az)/len, nx=-dz, nz=dx;
+        var w=widthFn(x,z)/2, y=yFn(x,z);
+        pts3.push(x-nx*w,y,z-nz*w, x+nx*w,y,z+nz*w);
+        if(n>0){ var a=(n-1)*2; idx.push(a,a+1,a+2,a+1,a+3,a+2); }
+        n++;
+      }
     }
     var g=new THREE.BufferGeometry();
-    g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pts3,3));
     g.setIndex(idx); g.computeVertexNormals();
-    var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.15,transparent:op<1,opacity:op,side:THREE.DoubleSide}));
+    var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.12,transparent:op<1,opacity:op,side:THREE.DoubleSide}));
     scene.add(m); return m;
   }
-  ribbon(430,0.4,0xc2b088,1,1);        /* sandy banks */
-  ribbon(210,2.2,0x2e6ea8,0.08,0.96);  /* the water */
-  /* quadrant lakes */
-  [LAKE_SE,LAKE_NE].forEach(function(L){
-    var lake=new THREE.Mesh(new THREE.CircleGeometry(L.r,40),new THREE.MeshStandardMaterial({color:0x2e6ea8,roughness:0.08,metalness:0.15,transparent:true,opacity:0.96}));
-    lake.rotation.x=-Math.PI/2; lake.position.set(L.x,L.y,L.z); scene.add(lake);
+  /* Cumberland + Cheatham Lake (wide at the lake), Harpeth narrower */
+  ribbon(CUMBERLAND,function(x,z){ return 640+sstep(9000,3000,Math.hypot(x+20500,z-800))*3000; },
+    function(){ return RIVER_Y-1.2; },0xc2b088,1,1);
+  ribbon(CUMBERLAND,function(x,z){ return 380+sstep(9000,3000,Math.hypot(x+20500,z-800))*2700; },
+    function(){ return RIVER_Y+0.6; },0x2e6ea8,0.08,0.96);
+  ribbon(HARPETH,function(){ return 210; },function(){ return RIVER_Y+4; },0xc2b088,1,1);
+  ribbon(HARPETH,function(){ return 120; },function(){ return RIVER_Y+5.4; },0x35749f,0.1,0.96);
+  /* highways on the terrain */
+  ROADS.forEach(function(r){
+    ribbon(r.pts,function(){ return r.name.indexOf('I-')===0?44:26; },
+      function(x,z){ return Math.max(terrainHeight(x,z),RIVER_Y+8)+2.2; },0x555a5e,0.9,1);
   });
+  /* TN-12 bridge at Ashland City + Cheatham Dam */
+  (function bridgeDam(){
+    var deckM=new THREE.MeshStandardMaterial({color:0x8a8f94,roughness:0.8});
+    var g=new THREE.Group(); g.position.set(500,RIVER_Y,-3200); g.rotation.y=0.5; scene.add(g);
+    var deck=new THREE.Mesh(new THREE.BoxGeometry(1500,7,30),deckM);
+    deck.position.y=52; deck.castShadow=true; g.add(deck);
+    [-520,0,520].forEach(function(px){
+      var pier=new THREE.Mesh(new THREE.BoxGeometry(22,54,34),deckM);
+      pier.position.set(px,25,0); g.add(pier);
+    });
+    var dam=new THREE.Group(); dam.position.set(-25000,RIVER_Y,-2500); dam.rotation.y=-0.7; scene.add(dam);
+    var wall=new THREE.Mesh(new THREE.BoxGeometry(1900,58,60),
+      new THREE.MeshStandardMaterial({color:0xa9a49a,roughness:0.9}));
+    wall.position.y=24; wall.castShadow=true; dam.add(wall);
+    var lock=new THREE.Mesh(new THREE.BoxGeometry(320,66,110),
+      new THREE.MeshStandardMaterial({color:0x8f8a80,roughness:0.9}));
+    lock.position.set(700,28,0); dam.add(lock);
+  })();
 })();
 
-/* quadrant dressing — instanced trees / cactus / rocks so the far country
-   reads at a glance without thousands of draw calls. Seeded scatter, kept
-   out of the home pasture, the strip and the river. */
-(function quadrantDressing(){
-  var seed=1234567;
+/* Tennessee dressing — instanced hardwood forest + town buildings.
+   Seeded scatter kept out of home pasture, strip, rivers and towns. */
+(function tnDressing(){
+  var seed=987654;
   function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
-  function scatter(count,accept){
-    var out=[], guard=0;
-    while(out.length<count&&guard++<count*30){
-      var x=(rnd()*2-1)*88000, z=(rnd()*2-1)*88000;
-      if(Math.hypot(x,z)<4200) continue;
-      if(Math.abs(x-riverX(z))<700) continue;
-      if(inStrip(x,z,200)) continue;
-      var h=terrainHeight(x,z);
-      if(accept(x,z,h)) out.push({x:x,z:z,h:h,s:0.7+rnd()*0.9,rot:rnd()*Math.PI*2});
-    }
-    return out;
-  }
   var dummy=new THREE.Object3D();
   function instanced(geo,mat,spots,yOff,scaleFn){
     if(!spots.length) return;
@@ -1042,41 +1097,49 @@ var curGroundY=0; /* terrain height under the aircraft, refreshed each frame */
     spots.forEach(function(sp,i){
       var s=scaleFn?scaleFn(sp):sp.s;
       dummy.position.set(sp.x,sp.h+yOff*s,sp.z);
-      dummy.rotation.set(0,sp.rot,0); dummy.scale.setScalar(s);
+      dummy.rotation.set(0,sp.rot,0);
+      dummy.scale.set(s,sp.sy||s,s);
       dummy.updateMatrix(); im.setMatrixAt(i,dummy.matrix);
     });
     im.instanceMatrix.needsUpdate=true;
     scene.add(im); return im;
   }
-  /* NE forest: big pines */
-  var forestTrees=scatter(3400,function(x,z,h){ return x>2500&&z<-2500&&h<520&&Math.hypot(x-LAKE_NE.x,z-LAKE_NE.z)>LAKE_NE.r+600; });
-  instanced(new THREE.ConeGeometry(7,26,7),new THREE.MeshStandardMaterial({color:0x2c5e2e,roughness:1,flatShading:true}),forestTrees,13,function(sp){return sp.s*1.15;});
-  instanced(new THREE.CylinderGeometry(0.9,1.3,7,6),new THREE.MeshStandardMaterial({color:0x5a4230,roughness:1}),forestTrees,3.5,function(sp){return sp.s*1.15;});
-  /* NW mountain pines on the lower slopes */
-  var mtnTrees=scatter(1500,function(x,z,h){ return x<-2500&&z<-2500&&h>180&&h<1150; });
-  instanced(new THREE.ConeGeometry(6,22,7),new THREE.MeshStandardMaterial({color:0x33512e,roughness:1,flatShading:true}),mtnTrees,11,function(sp){return sp.s;});
-  /* SE river-country oaks */
-  var riverTrees=scatter(1100,function(x,z,h){ return x>2500&&z>2500&&h<300&&Math.hypot(x-LAKE_SE.x,z-LAKE_SE.z)>LAKE_SE.r+600; });
-  instanced(new THREE.SphereGeometry(9,8,6),new THREE.MeshStandardMaterial({color:0x4c8a3f,roughness:1,flatShading:true}),riverTrees,10,function(sp){return sp.s;});
-  instanced(new THREE.CylinderGeometry(1,1.5,9,6),new THREE.MeshStandardMaterial({color:0x6b4a2b,roughness:1}),riverTrees,4.5,function(sp){return sp.s;});
-  /* SW desert: saguaro cactus + red rocks */
-  var cacti=scatter(650,function(x,z,h){ return x<-2500&&z>2500&&h<230; });
-  instanced(new THREE.CylinderGeometry(0.8,1.0,9,7),new THREE.MeshStandardMaterial({color:0x3e7d44,roughness:0.9}),cacti,4.5,function(sp){return sp.s;});
-  var rocks=scatter(700,function(x,z,h){ return (x<-2500&&z>2500)||(x<-2500&&z<-2500&&h>700); });
-  instanced(new THREE.DodecahedronGeometry(4.5),new THREE.MeshStandardMaterial({color:0x9a7a5c,roughness:1,flatShading:true}),rocks,1.6,function(sp){return sp.s*1.4;});
-  /* a bridge over the river in the SE — a landmark for the GPS and the eye */
-  (function bridge(){
-    var bz=42000, bx=riverX(bz), by=riverY(bz);
-    var g=new THREE.Group(); g.position.set(bx,by,bz); scene.add(g);
-    var deckM=new THREE.MeshStandardMaterial({color:0x8a8f94,roughness:0.8});
-    var towerM=new THREE.MeshStandardMaterial({color:0xb8543e,roughness:0.7});
-    var deck=new THREE.Mesh(new THREE.BoxGeometry(1500,7,26),deckM); deck.position.y=46; deck.castShadow=true; g.add(deck);
-    [-520,520].forEach(function(tx){
-      [-14,14].forEach(function(tz){ var t=new THREE.Mesh(new THREE.BoxGeometry(16,120,16),towerM); t.position.set(tx,60,tz); t.castShadow=true; g.add(t); });
-      var cross=new THREE.Mesh(new THREE.BoxGeometry(14,10,44),towerM); cross.position.set(tx,104,0); g.add(cross);
-    });
-    [-750,-260,260,750].forEach(function(px){ var pier=new THREE.Mesh(new THREE.BoxGeometry(20,50,30),deckM); pier.position.set(px,22,0); g.add(pier); });
-  })();
+  /* hardwood forest on hills/hollows + river bluffs */
+  var trees=[],guard=0;
+  while(trees.length<6500&&guard++<220000){
+    var x=(rnd()*2-1)*90000, z=(rnd()*2-1)*90000;
+    if(Math.hypot(x,z)<4200) continue;
+    if(riverDist(x,z)<520||harpethDist(x,z)<300) continue;
+    var inTown=false;
+    for(var ti=0;ti<TOWNS.length;ti++) if(Math.hypot(x-TOWNS[ti].x,z-TOWNS[ti].z)<TOWNS[ti].r*0.8){inTown=true;break;}
+    if(inTown) continue;
+    var h=terrainHeight(x,z);
+    var forestBias=sstep(40,95,h)+sstep(0.55,0.8,fbm(x+9000,z-7000,5200,3));
+    if(rnd()>forestBias*0.85) continue;
+    trees.push({x:x,z:z,h:h,s:0.8+rnd()*1.1,rot:rnd()*Math.PI*2});
+  }
+  instanced(new THREE.SphereGeometry(10,8,6),
+    new THREE.MeshStandardMaterial({color:0x3f7038,roughness:1,flatShading:true}),
+    trees,11,function(sp){return sp.s;});
+  instanced(new THREE.CylinderGeometry(1.1,1.7,10,6),
+    new THREE.MeshStandardMaterial({color:0x5f4630,roughness:1}),
+    trees,5,function(sp){return sp.s;});
+  /* town buildings; Nashville gets a skyline */
+  TOWNS.forEach(function(T){
+    var spots=[];
+    for(var i=0;i<T.n;i++){
+      var a=rnd()*Math.PI*2, rr=Math.pow(rnd(),0.6)*T.r*0.85;
+      var bx=T.x+Math.cos(a)*rr, bz=T.z+Math.sin(a)*rr;
+      if(riverDist(bx,bz)<420) continue;
+      var tall=T.ident==='BNA'&&rr<T.r*0.3;
+      spots.push({x:bx,z:bz,h:terrainHeight(bx,bz),s:14+rnd()*30,
+        sy:tall?40+rnd()*95:9+rnd()*T.h,rot:rnd()*Math.PI});
+    }
+    var geo=new THREE.BoxGeometry(1,1,1); geo.translate(0,0.5,0);
+    instanced(geo,new THREE.MeshStandardMaterial({
+      color:T.ident==='BNA'?0x8d99a6:0xb0a696,roughness:0.85,flatShading:true}),
+      spots,0,function(sp){return sp.s;});
+  });
 })();
 
 /* ground — daytime pasture */
@@ -2267,7 +2330,7 @@ document.getElementById('gpsBtn').addEventListener('click',function(){
   if(u) u.style.display=(gpsOn&&aircraft==='cub')?'block':'none';
   toast(gpsOn?(aircraft==='cub'?'🛰️ Garmin 295 on the dash — tap it to enlarge':'🛰️ Garmin ready — it appears in Cub mode'):'🛰️ Garmin stowed');
 });
-document.getElementById('gpsUnit').addEventListener('click',function(){ gpsBig=!gpsBig; this.classList.toggle('big',gpsBig); gpsT=0; });
+document.getElementById('gpsUnit').addEventListener('click',function(e){ if(gpsBig&&!e.target.closest('.gps-brand'))return; gpsBig=!gpsBig; this.classList.toggle('big',gpsBig); gpsT=0; });
 
 /* Cub cockpit controls: heel-brake button (hold), trim crank buttons, carb heat */
 function paintCubControls(){
@@ -2657,13 +2720,17 @@ function altIndicatedFt(mslFt,kollsmanInHg,qnhInHg){ return mslFt+(kollsmanInHg-
 function compassDeviation(hdgDeg){ /* the little card screwed to the panel */
   var card=[2,1,0,-1,-2,-1,0,1], f=((hdgDeg%360)+360)%360/45, i=Math.floor(f)%8;
   return card[i]+(card[(i+1)%8]-card[i])*(f-Math.floor(f)); }
-function thermalLift(x,z,aglM){ /* desert thermals up, river/forest sink; fades with height */
+function thermalLift(x,z,aglM){ /* TN: thermals over farmland/towns, sink over river/lake/forest */
   var fade=clamp(1-aglM/1400,0,1); if(fade<=0) return 0;
   var cell=Math.sin(x*0.0011+1.7)*Math.sin(z*0.0009-0.6)+0.6*Math.sin(x*0.0023)*Math.sin(z*0.0019+2.1);
-  if(x<-2500&&z>2500) return Math.max(0,cell)*1.5*fade;          /* SW desert: rising */
-  if(x>2500&&z>2500) return -0.55*fade*(0.6+0.4*cell);           /* SE river country: sink */
-  if(x>2500&&z<-2500) return -0.4*fade*(0.6+0.4*cell);           /* NE forest: gentle sink */
-  return cell*0.25*fade;                                          /* home country: a whisper */
+  if(riverDist(x,z)<900||harpethDist(x,z)<500) return -0.55*fade*(0.6+0.4*cell); /* cool water sink */
+  var urban=0;
+  for(var i=0;i<TOWNS.length;i++){ var d=Math.hypot(x-TOWNS[i].x,z-TOWNS[i].z);
+    if(d<TOWNS[i].r) urban=Math.max(urban,1-d/TOWNS[i].r); }
+  if(urban>0.2) return Math.max(0,cell)*1.4*fade*urban;      /* town thermals */
+  var h=terrainHeight(x,z);
+  if(h>75) return -0.35*fade*(0.6+0.4*cell);                 /* forested hills: gentle sink */
+  return Math.max(0,cell)*0.9*fade;                          /* sunlit farmland: rising */
 }
 try{ cub.hours=parseFloat(localStorage.getItem('cubHours')||'0')||0; }catch(e){}
 var cubGroup=new THREE.Group(); cubGroup.visible=false; scene.add(cubGroup);
@@ -3257,8 +3324,8 @@ function cubStep(dt,inp){
   }
   /* water is not a runway */
   if(cub.onGround){
-    var inLake=[LAKE_SE,LAKE_NE].some(function(L){ return Math.hypot(pos.x-L.x,pos.z-L.z)<L.r*0.9; });
-    var inRiver=Math.abs(pos.x-riverX(pos.z))<130&&Math.hypot(pos.x,pos.z)>2600;
+    var inLake=Math.hypot(pos.x+20500,pos.z-800)<4200;
+    var inRiver=(riverDist(pos.x,pos.z)<240||harpethDist(pos.x,pos.z)<90)&&Math.hypot(pos.x,pos.z)>2600;
     var inPond=ALL_PONDS.some(function(p){ return ((pos.x-p.x)*(pos.x-p.x))/((p.rx-1)*(p.rx-1))+((pos.z-p.z)*(pos.z-p.z))/((p.rz-1)*(p.rz-1))<1; });
     if((inLake||inRiver||inPond)&&cub.V>2){
       registerImpact(30,'Ditched in the water');
@@ -3373,13 +3440,16 @@ function cubStep(dt,inp){
    either way is a long sit. Places puts you over each quadrant's country
    instantly (drone hovering, Cub in cruise flight), Home returns you. */
 var PLACES=[
-  {id:'home',    emoji:'🏠', name:'Home pasture & strip', x:0,      z:0,      desc:'The farm, the rings, the grass strip — where everything started.'},
-  {id:'mountains',emoji:'🏔️', name:'NW Mountains',        x:-46000, z:-46000, desc:'Snow-capped peaks to ~6,900 ft, pine slopes, the river rising below.'},
-  {id:'forest',  emoji:'🌲', name:'NE Forest',            x:46000,  z:-46000, desc:'Deep pine hills and a still lake in the trees.'},
-  {id:'desert',  emoji:'🏜️', name:'SW Desert',            x:-46000, z:46000,  desc:'Dunes, red mesas and saguaro cactus under a big sky.'},
-  {id:'river',   emoji:'🏞️', name:'SE River Country',     x:0,      z:42000,  river:true, desc:'The big river, its bridge, green hills and the south-east lake.'}
+  {id:'home',    emoji:'🏠', name:'Home pasture & strip', x:0,      z:0,      desc:'The farm and grass strip in Cheatham County farm country — where everything started.'},
+  {id:'ashland', emoji:'🏘️', name:'Ashland City',         x:1800,   z:-4200,  desc:'County seat on the NE bank of the Cumberland, Sydney\'s Bluff across the river, TN-12/TN-49 junction.'},
+  {id:'cheatham',emoji:'🌊', name:'Cheatham Lake',        x:-20500, z:800,    desc:'The wide Cumberland impoundment behind Cheatham Dam, Harpeth River joining from the south.'},
+  {id:'nashville',emoji:'🏙️',name:'Nashville',            x:25000,  z:12500,  desc:'Music City on the Cumberland bend, ~15 nm SE — skyline, I-40/I-24, TN-12 home.'},
+  {id:'clarksville',emoji:'🏙️',name:'Clarksville',       x:-28500, z:-24500, desc:'Up the Cumberland NW past the dam, US-41A and TN-12 country.'},
+  {id:'dickson', emoji:'🏘️', name:'Dickson',              x:-29400, z:21500,  desc:'SW on the Highland Rim, I-40 and the Harpeth headwaters east of town.'},
+  {id:'springfield',emoji:'🏘️',name:'Springfield',       x:15700,  z:-26600, desc:'NE in Robertson County tobacco country, TN-49 back to Ashland City.'},
+  {id:'kingston',emoji:'🌳', name:'Kingston Springs',     x:-4600,  z:18500,  desc:'On the Harpeth River by I-40, Narrows of the Harpeth just west.'}
 ];
-function placePos(p){ return p.river?{x:riverX(p.z),z:p.z}:{x:p.x,z:p.z}; }
+function placePos(p){ return {x:p.x,z:p.z}; }
 function goPlace(id){
   var p=null; PLACES.forEach(function(q){ if(q.id===id) p=q; });
   if(!p) return;
@@ -3424,12 +3494,21 @@ function openPlaces(){
 }
 function closePlaces(){ document.getElementById('placesPanel').classList.remove('show'); }
 
-/* ================= GARMIN GPSMAP 295 — dash GPS for the Cub =================
-   A chunky handheld on the glareshield: colour moving map of the whole
-   100 nm world (quadrants, river, lakes, home strip), ownship with track
-   vector, groundspeed, track, bearing + distance home, nearest place.
-   Tap it to enlarge; 🛰 GPS in the menu shows/hides it. Cub mode only. */
+/* ================= GARMIN GPSMAP 295 — true-to-life dash GPS (v28) =================
+   Modelled on the real aviation handheld: power-up satellite acquisition,
+   PAGE cycles Satellite -> Position -> Map -> HSI -> Active Route, QUIT goes
+   back, MENU opens page options (twice = main menu), ENTER selects (on the
+   map it declutters), NRST lists nearest places, D-> is direct-to with a
+   magenta course line + CDI, IN/OUT zoom through map ranges, rocker moves
+   the highlight. Split-screen map with data fields, track-up or north-up,
+   terrain-shaded map colours, water blue, airspace ring, ownship airplane.
+   Tap the unit to enlarge (bezel buttons work enlarged); tap GARMIN to shrink. */
 var gpsOn=true, gpsBig=false, gpsT=0;
+var GPS_RANGES=[0.5,1,2,3,5,8,12,20,30,50,80,120]; /* nm across, like the real zoom scales */
+var gps={power:true,page:'sat',satT:0,acquired:false,rangeIdx:8,orient:'track',
+  declutter:0,menu:null,menuSel:0,nrstSel:0,backlight:2,units:'mph',fields:true,
+  dest:{ident:'HOME',name:'Home Strip 09/27',x:0,z:560},courseFrom:null,msg:'',msgT:0};
+var GPS_PAGES=['sat','pos','map','hsi','route'];
 function fmtDistM(m){
   if(m<1852) return Math.round(m*3.28084)+' ft';
   var nm=m/1852; return (nm<10?nm.toFixed(1):Math.round(nm))+' nm';
@@ -3438,81 +3517,404 @@ function bearingDeg(tx,tz){
   var d=Math.atan2(tx-pos.x,-(tz-pos.z))*180/Math.PI;
   return ((d%360)+360)%360;
 }
+function gpsPad3(d){ return String(Math.round(((d%360)+360)%360)).padStart(3,'0'); }
+function gpsCdiDots(xtkNm){ return Math.max(-5,Math.min(5,xtkNm/0.5)); } /* enroute CDI: 0.5 nm/dot */
+function gpsEteMin(distM,gsMs){ return gsMs>3?distM/gsMs/60:null; }
+function gpsLatLon(x,z){
+  var lat=36.27-z/111320, lon=-87.06+x/(111320*Math.cos(36.27*Math.PI/180));
+  function f(v,hem){ var a=Math.abs(v),d=Math.floor(a),m=(a-d)*60;
+    return hem+' '+String(d).padStart(2,'0')+'°'+m.toFixed(2).padStart(5,'0')+"'"; }
+  return f(lat,lat>=0?'N':'S')+'  '+f(lon,lon>=0?'E':'W');
+}
+function gpsPlaces(){
+  var list=[{ident:'HOME',name:'Home Strip 09/27',x:STRIP.x,z:STRIP.z}];
+  PLACES.forEach(function(p){ if(p.id==='home')return; var pp=placePos(p);
+    list.push({ident:{mountains:'MTNS',forest:'FRST',desert:'DSRT',river:'RIVR'}[p.id]||'WPT',
+      name:p.name.replace(/^.. /,''),x:pp.x,z:pp.z}); });
+  list.forEach(function(w){ w.dist=Math.hypot(w.x-pos.x,w.z-pos.z); w.brg=bearingDeg(w.x,w.z); });
+  return list.sort(function(a,b){return a.dist-b.dist;});
+}
+function gpsNav(){
+  var gsVecX=cub.onGround?vel.x:(vel.x+windX), gsVecZ=cub.onGround?vel.z:(vel.z+windZ);
+  var gs=Math.hypot(gsVecX,gsVecZ);
+  var trk=gs>0.5?((Math.atan2(gsVecX,-gsVecZ)*180/Math.PI)%360+360)%360:((-yaw)*180/Math.PI%360+360)%360;
+  var hdg=((-yaw)*180/Math.PI%360+360)%360;
+  var d=gps.dest, dist=Math.hypot(d.x-pos.x,d.z-pos.z), brg=bearingDeg(d.x,d.z);
+  if(!gps.courseFrom) gps.courseFrom={x:pos.x,z:pos.z};
+  var cf=gps.courseFrom, cdx=d.x-cf.x, cdz=d.z-cf.z, clen=Math.hypot(cdx,cdz)||1;
+  var ux=cdx/clen, uz=cdz/clen;
+  var dtk=((Math.atan2(cdx,-cdz)*180/Math.PI)%360+360)%360;
+  var xtk=((pos.x-cf.x)*uz-(pos.z-cf.z)*ux); /* + = right of course (z south) -> check sign below */
+  xtk=-xtk;
+  var ete=gpsEteMin(dist,gs);
+  return {gs:gs,gsMph:gs*2.23694,trk:trk,hdg:hdg,dist:dist,brg:brg,dtk:dtk,
+    xtkNm:xtk/1852,ete:ete,altMsl:FIELD_ELEV_FT+Math.max(0,pos.y)*3.28084};
+}
+function gpsSpeedTxt(n){ return gps.units==='kt'?Math.round(n.gs*1.94384)+'kt':Math.round(n.gsMph)+'mph'; }
+function gpsDirectTo(w){
+  gps.dest={ident:w.ident,name:w.name,x:w.x,z:w.z};
+  gps.courseFrom={x:pos.x,z:pos.z};
+  gps.page='map'; gps.menu=null;
+  gps.msg='Direct-To '+w.ident; gps.msgT=3;
+}
+function gpsMenuItems(){
+  if(gps.menu==='main') return ['Backlight: '+['Low','Med','High'][gps.backlight],
+    'Speed Units: '+gps.units,'Satellite Page','Position Page','HSI Page','Active Route','Nearest (NRST)'];
+  if(gps.page==='map') return ['Orientation: '+(gps.orient==='track'?'Track Up':'North Up'),
+    'Declutter: '+['Off','1','2','3'][gps.declutter],'Data Fields: '+(gps.fields?'On':'Off'),
+    'Direct-To HOME','Nearest (NRST)'];
+  if(gps.page==='hsi') return ['Direct-To HOME','Nearest (NRST)','Map Page'];
+  return ['Map Page','HSI Page','Nearest (NRST)','Direct-To HOME'];
+}
+function gpsMenuAction(item){
+  if(item.indexOf('Backlight')===0){ gps.backlight=(gps.backlight+1)%3; }
+  else if(item.indexOf('Speed Units')===0){ gps.units=gps.units==='mph'?'kt':'mph'; }
+  else if(item.indexOf('Orientation')===0){ gps.orient=gps.orient==='track'?'north':'track'; }
+  else if(item.indexOf('Declutter')===0){ gps.declutter=(gps.declutter+1)%4; }
+  else if(item.indexOf('Data Fields')===0){ gps.fields=!gps.fields; }
+  else if(item==='Direct-To HOME'){ gpsDirectTo(gpsPlaces()[0].ident==='HOME'?gpsPlaces()[0]:{ident:'HOME',name:'Home Strip 09/27',x:STRIP.x,z:STRIP.z}); return; }
+  else if(item==='Nearest (NRST)'){ gps.page='nrst'; gps.menu=null; return; }
+  else if(item==='Satellite Page'){ gps.page='sat'; gps.menu=null; return; }
+  else if(item==='Position Page'){ gps.page='pos'; gps.menu=null; return; }
+  else if(item==='HSI Page'){ gps.page='hsi'; gps.menu=null; return; }
+  else if(item==='Active Route'){ gps.page='route'; gps.menu=null; return; }
+  else if(item==='Map Page'){ gps.page='map'; gps.menu=null; return; }
+  gpsT=0;
+}
+function gpsKey(k){
+  initAudio(); beep(1400,0.03,0.04);
+  if(k==='pwr'){
+    gps.power=!gps.power;
+    if(gps.power){ gps.page='sat'; gps.satT=0; gps.acquired=false; }
+    gpsT=0; return;
+  }
+  if(!gps.power) return;
+  if(k==='page'){
+    if(gps.menu){ gps.menu=null; }
+    else if(gps.page==='nrst'){ gps.page='map'; }
+    else { var i=GPS_PAGES.indexOf(gps.page); gps.page=GPS_PAGES[(i+1)%GPS_PAGES.length]; }
+  }
+  else if(k==='quit'){
+    if(gps.menu) gps.menu=null;
+    else if(gps.page==='nrst') gps.page='map';
+    else { var j=GPS_PAGES.indexOf(gps.page); gps.page=GPS_PAGES[(j+GPS_PAGES.length-1)%GPS_PAGES.length]; }
+  }
+  else if(k==='menu'){
+    if(!gps.menu){ gps.menu='page'; gps.menuSel=0; }
+    else if(gps.menu==='page'){ gps.menu='main'; gps.menuSel=0; }
+    else gps.menu=null;
+  }
+  else if(k==='enter'){
+    if(gps.menu){ gpsMenuAction(gpsMenuItems()[gps.menuSel]); }
+    else if(gps.page==='nrst'){ var l=gpsPlaces(); if(l[gps.nrstSel]) gpsDirectTo(l[gps.nrstSel]); }
+    else if(gps.page==='map'){ gps.declutter=(gps.declutter+1)%4; gps.msg='Declutter '+['Off','1','2','3'][gps.declutter]; gps.msgT=2; }
+  }
+  else if(k==='nrst'){ gps.page='nrst'; gps.menu=null; gps.nrstSel=0; }
+  else if(k==='direct'){
+    if(gps.page==='nrst'){ var l2=gpsPlaces(); if(l2[gps.nrstSel]) gpsDirectTo(l2[gps.nrstSel]); }
+    else gpsDirectTo({ident:'HOME',name:'Home Strip 09/27',x:STRIP.x,z:STRIP.z});
+  }
+  else if(k==='in'){ gps.rangeIdx=Math.max(0,gps.rangeIdx-1); if(gps.page!=='map')gps.page='map'; }
+  else if(k==='out'){ gps.rangeIdx=Math.min(GPS_RANGES.length-1,gps.rangeIdx+1); if(gps.page!=='map')gps.page='map'; }
+  else if(k==='up'||k==='down'){
+    var d=k==='down'?1:-1;
+    if(gps.menu){ var n=gpsMenuItems().length; gps.menuSel=(gps.menuSel+d+n)%n; }
+    else if(gps.page==='nrst'){ var m=gpsPlaces().length; gps.nrstSel=(gps.nrstSel+d+m)%m; }
+  }
+  gpsT=0;
+}
+function gpsHeader(cx,W,title,n){
+  cx.fillStyle='#1c3d6e'; cx.fillRect(0,0,W,26);
+  cx.fillStyle='#fff'; cx.font='900 14px Arial'; cx.textAlign='left';
+  cx.fillText(title,8,18);
+  cx.textAlign='right'; cx.font='700 12px Arial';
+  cx.fillText(gps.acquired?'3D GPS':'ACQUIRING',W-8,18);
+}
+function gpsField(cx,x,y,w,label,val){
+  cx.fillStyle='#f4f1e4'; cx.fillRect(x,y,w,40);
+  cx.strokeStyle='#222'; cx.lineWidth=1; cx.strokeRect(x,y,w,40);
+  cx.fillStyle='#444'; cx.font='700 9px Arial'; cx.textAlign='left'; cx.fillText(label,x+4,y+11);
+  cx.fillStyle='#000'; cx.font='900 16px Arial'; cx.fillText(val,x+4,y+32);
+}
+function gpsDrawMap(cx,W,H,n){
+  var fw=gps.fields?118:0, MW=W-fw;
+  var span=GPS_RANGES[gps.rangeIdx]*1852, scale=MW/span;
+  var rot=gps.orient==='track'?-n.trk*Math.PI/180:0;
+  var cy=H*0.58;
+  function mx(x,z){ var dx=x-pos.x,dz=z-pos.z;
+    var rx=dx*Math.cos(rot)-dz*Math.sin(rot), rz=dx*Math.sin(rot)+dz*Math.cos(rot);
+    return [MW/2+rx*scale, cy+rz*scale]; }
+  /* Tennessee terrain: green patchwork, forest hills, blue rivers */
+  cx.save(); cx.beginPath(); cx.rect(0,0,MW,H); cx.clip();
+  cx.fillStyle='#7fae5c'; cx.fillRect(0,0,MW,H);
+  var o=mx(0,0);
+  cx.save(); cx.translate(o[0],o[1]); cx.rotate(rot);
+  var S=span*1.5;
+  cx.fillStyle='#86b364'; cx.fillRect(-S,-S,S*2,S*2);
+  cx.fillStyle='rgba(62,107,52,.55)';
+  for(var gx=-4;gx<5;gx++)for(var gz=-4;gz<5;gz++){
+    if(hash2(gx*7+Math.floor(pos.x/9000),gz*7+Math.floor(pos.z/9000))>0.55)
+      cx.fillRect(gx*9000*scale,gz*9000*scale,9000*scale,9000*scale);
+  }
+  cx.restore();
+  function drawPoly(pts,width,color){
+    cx.strokeStyle=color; cx.lineWidth=width; cx.lineJoin='round'; cx.beginPath();
+    pts.forEach(function(q,i){ var p=mx(q[0],q[1]);
+      if(i===0)cx.moveTo(p[0],p[1]); else cx.lineTo(p[0],p[1]); });
+    cx.stroke();
+  }
+  drawPoly(CUMBERLAND,Math.max(3,420*scale),'#2e6ea8');
+  var lk=mx(-20500,800);
+  cx.fillStyle='#2e6ea8'; cx.beginPath();
+  cx.ellipse(lk[0],lk[1],Math.max(4,4200*scale),Math.max(3,2400*scale),rot+0.4,0,7); cx.fill();
+  drawPoly(HARPETH,Math.max(2,160*scale),'#35749f');
+  if(gps.declutter<3){
+    ROADS.forEach(function(r){ drawPoly(r.pts,r.name.indexOf('I-')===0?2.2:1.4,'rgba(80,80,80,.85)'); });
+    var hp=mx(STRIP.x,STRIP.z);
+    cx.strokeStyle='rgba(200,0,160,.8)'; cx.setLineDash([7,5]); cx.lineWidth=1.6;
+    cx.beginPath(); cx.arc(hp[0],hp[1],10*1852*scale,0,7); cx.stroke(); cx.setLineDash([]);
+  }
+  if(gps.declutter<2){
+    cx.fillStyle='rgba(20,40,20,.92)'; cx.font='700 10px Arial'; cx.textAlign='center';
+    TOWNS.forEach(function(T){ var p=mx(T.x,T.z);
+      cx.fillStyle='#666'; cx.beginPath(); cx.arc(p[0],p[1],Math.max(2,T.r*scale*0.5),0,7); cx.fill();
+      cx.fillStyle='rgba(20,40,20,.92)'; cx.fillText(T.name.toUpperCase(),p[0],p[1]-8); });
+    var rp=mx(-9000,-4500); cx.fillStyle='#1c4d75'; cx.fillText('CUMBERLAND R',rp[0],rp[1]-8);
+    var hp2=mx(-7000,12000); cx.fillText('HARPETH R',hp2[0],hp2[1]-8);
+    var lp=mx(-20500,800); cx.fillText('CHEATHAM LAKE',lp[0],lp[1]-10);
+  }
+  /* magenta course line: origin -> dest, ownship deviation visible */
+  var cf=gps.courseFrom||{x:pos.x,z:pos.z}, a2=mx(cf.x,cf.z), b2=mx(gps.dest.x,gps.dest.z);
+  cx.strokeStyle='#ff00c8'; cx.lineWidth=2.6;
+  cx.beginPath(); cx.moveTo(a2[0],a2[1]); cx.lineTo(b2[0],b2[1]); cx.stroke();
+  /* waypoint symbols */
+  gpsPlaces().forEach(function(w){
+    if(gps.declutter>=1&&w.ident!=='HOME'&&w.ident!==gps.dest.ident) return;
+    var p=mx(w.x,w.z);
+    cx.fillStyle=w.ident===gps.dest.ident?'#ff00c8':'#fff'; cx.strokeStyle='#222'; cx.lineWidth=1;
+    cx.beginPath(); cx.arc(p[0],p[1],4,0,7); cx.fill(); cx.stroke();
+    if(gps.declutter<1){ cx.fillStyle='#111'; cx.font='900 10px Arial'; cx.textAlign='left';
+      cx.fillText(w.ident,p[0]+6,p[1]+3); }
+  });
+  /* home runway bar */
+  var hs=mx(STRIP.x,STRIP.z);
+  cx.save(); cx.translate(hs[0],hs[1]); cx.rotate(rot);
+  cx.fillStyle='#333'; cx.fillRect(-10,-2,20,4); cx.restore();
+  /* ownship airplane + track vector */
+  cx.strokeStyle='#000'; cx.lineWidth=2;
+  cx.beginPath(); cx.moveTo(MW/2,cy);
+  cx.lineTo(MW/2,cy-34); cx.stroke();
+  cx.save(); cx.translate(MW/2,cy);
+  cx.rotate(gps.orient==='track'?(n.hdg-n.trk)*Math.PI/180:n.hdg*Math.PI/180);
+  cx.fillStyle='#111'; cx.strokeStyle='#fff'; cx.lineWidth=1.2;
+  cx.beginPath(); cx.moveTo(0,-9); cx.lineTo(2.6,2); cx.lineTo(9,5.5); cx.lineTo(2.6,4.8);
+  cx.lineTo(1.8,9); cx.lineTo(-1.8,9); cx.lineTo(-2.6,4.8); cx.lineTo(-9,5.5);
+  cx.lineTo(-2.6,2); cx.closePath(); cx.fill(); cx.stroke(); cx.restore();
+  /* north arrow + range scale */
+  cx.fillStyle='#111'; cx.font='900 12px Arial'; cx.textAlign='center';
+  cx.save(); cx.translate(MW-18,34); cx.rotate(rot);
+  cx.fillText('N',0,-8); cx.beginPath(); cx.moveTo(0,-6); cx.lineTo(4,6); cx.lineTo(-4,6);
+  cx.closePath(); cx.fill(); cx.restore();
+  cx.fillStyle='rgba(244,241,228,.92)'; cx.fillRect(6,H-24,86,18);
+  cx.strokeStyle='#222'; cx.strokeRect(6,H-24,86,18);
+  cx.fillStyle='#000'; cx.font='900 11px Arial'; cx.textAlign='left';
+  cx.fillText(GPS_RANGES[gps.rangeIdx]+' nm',12,H-11);
+  cx.restore();
+  if(gps.fields){
+    var x=MW+2,y=28;
+    gpsField(cx,x,y,114,'GS',gpsSpeedTxt(n)); y+=42;
+    gpsField(cx,x,y,114,'TRK',gpsPad3(n.trk)+'°'); y+=42;
+    gpsField(cx,x,y,114,'DTK',gpsPad3(n.dtk)+'°'); y+=42;
+    gpsField(cx,x,y,114,'BRG',gpsPad3(n.brg)+'°'); y+=42;
+    gpsField(cx,x,y,114,'DIST',fmtDistM(n.dist)); y+=42;
+    gpsField(cx,x,y,114,'ETE',n.ete===null?'--:--':Math.floor(n.ete/60)+':'+String(Math.round(n.ete%60)).padStart(2,'0'));
+  }
+}
+function gpsDrawHsi(cx,W,H,n){
+  cx.fillStyle='#101418'; cx.fillRect(0,26,W,H-26);
+  var cx0=W*0.38, cy0=H*0.56, R=Math.min(W,H)*0.34;
+  cx.strokeStyle='#fff'; cx.lineWidth=2;
+  cx.beginPath(); cx.arc(cx0,cy0,R,0,7); cx.stroke();
+  for(var d=0;d<360;d+=10){
+    var a=(d-n.trk)*Math.PI/180, r1=R-(d%30===0?14:8);
+    cx.beginPath();
+    cx.moveTo(cx0+Math.sin(a)*r1,cy0-Math.cos(a)*r1);
+    cx.lineTo(cx0+Math.sin(a)*R,cy0-Math.cos(a)*R); cx.stroke();
+    if(d%30===0){ cx.fillStyle='#fff'; cx.font='900 13px Arial'; cx.textAlign='center';
+      var lab=d===0?'N':d===90?'E':d===180?'S':d===270?'W':String(d/10);
+      cx.fillText(lab,cx0+Math.sin(a)*(R-26),cy0-Math.cos(a)*(R-26)+5); }
+  }
+  /* lubber line + track readout */
+  cx.fillStyle='#ffe600'; cx.beginPath();
+  cx.moveTo(cx0,cy0-R-4); cx.lineTo(cx0-7,cy0-R-16); cx.lineTo(cx0+7,cy0-R-16);
+  cx.closePath(); cx.fill();
+  /* course arrow (magenta) with CDI needle */
+  cx.save(); cx.translate(cx0,cy0); cx.rotate((n.dtk-n.trk)*Math.PI/180);
+  cx.strokeStyle='#ff00c8'; cx.lineWidth=3.4;
+  cx.beginPath(); cx.moveTo(0,-R+8); cx.lineTo(0,R-8); cx.stroke();
+  cx.fillStyle='#ff00c8'; cx.beginPath();
+  cx.moveTo(0,-R+2); cx.lineTo(-8,-R+20); cx.lineTo(8,-R+20); cx.closePath(); cx.fill();
+  var dev=Math.max(-1,Math.min(1,gpsCdiDots(n.xtkNm)/5))*(R*0.55);
+  cx.strokeStyle='#ffe600'; cx.lineWidth=3;
+  cx.beginPath(); cx.moveTo(dev,-R*0.42); cx.lineTo(dev,R*0.42); cx.stroke();
+  cx.restore();
+  /* CDI dots */
+  cx.fillStyle='#fff';
+  for(var i=-2;i<=2;i++){ if(i===0)continue;
+    cx.beginPath(); cx.arc(cx0+i*R*0.22,cy0,3.4,0,7); cx.fill(); }
+  /* ownship */
+  cx.fillStyle='#ffe600'; cx.beginPath();
+  cx.moveTo(cx0,cy0-12); cx.lineTo(cx0+10,cy0+10); cx.lineTo(cx0,cy0+4);
+  cx.lineTo(cx0-10,cy0+10); cx.closePath(); cx.fill();
+  cx.fillStyle='#fff'; cx.font='900 13px Arial'; cx.textAlign='center';
+  cx.fillText((n.dist>300?'TO ':'')+gps.dest.ident,cx0,cy0+R+24);
+  var x=W-120,y=28;
+  gpsField(cx,x,y,116,'GS',gpsSpeedTxt(n)); y+=42;
+  gpsField(cx,x,y,116,'TRK',gpsPad3(n.trk)+'°'); y+=42;
+  gpsField(cx,x,y,116,'DTK',gpsPad3(n.dtk)+'°'); y+=42;
+  gpsField(cx,x,y,116,'BRG',gpsPad3(n.brg)+'°'); y+=42;
+  gpsField(cx,x,y,116,'DIST',fmtDistM(n.dist)); y+=42;
+  gpsField(cx,x,y,116,'XTK',(n.xtkNm>=0?'R ':'L ')+Math.abs(n.xtkNm).toFixed(1)+'nm');
+}
+function gpsDrawSat(cx,W,H,n){
+  cx.fillStyle='#e8e4d2'; cx.fillRect(0,26,W,H-26);
+  var cx0=110,cy0=170,R=78;
+  cx.strokeStyle='#335'; cx.lineWidth=1.6;
+  [R,R*0.66,R*0.33].forEach(function(r){ cx.beginPath(); cx.arc(cx0,cy0,r,0,7); cx.stroke(); });
+  cx.beginPath(); cx.moveTo(cx0-R,cy0); cx.lineTo(cx0+R,cy0);
+  cx.moveTo(cx0,cy0-R); cx.lineTo(cx0,cy0+R); cx.stroke();
+  cx.fillStyle='#111'; cx.font='900 13px Arial'; cx.textAlign='center';
+  cx.fillText('N',cx0,cy0-R-6);
+  var sats=[[18,0.3],[64,0.55],[112,0.25],[158,0.7],[205,0.4],[248,0.62],[292,0.35],[330,0.8],[88,0.85],[272,0.15]];
+  sats.forEach(function(s,i){
+    var a=s[0]*Math.PI/180, r=R*(1-s[1]*0.85);
+    var on=gps.satT>0.4+i*0.32;
+    cx.fillStyle=on?'#1a9e3c':'#999';
+    cx.beginPath(); cx.arc(cx0+Math.sin(a)*r,cy0-Math.cos(a)*r,5,0,7); cx.fill();
+    cx.fillStyle='#111'; cx.font='700 9px Arial';
+    cx.fillText(String(i+3),cx0+Math.sin(a)*r,cy0-Math.cos(a)*r+3);
+  });
+  /* signal bars */
+  for(var i=0;i<10;i++){
+    var bx=216+i*25, hgt=gps.satT>0.4+i*0.32?26+((i*37)%38):4;
+    cx.fillStyle='#bbb'; cx.fillRect(bx,238,18,64);
+    cx.fillStyle='#1a9e3c'; cx.fillRect(bx,302-hgt,18,hgt);
+    cx.fillStyle='#111'; cx.font='700 9px Arial'; cx.textAlign='center';
+    cx.fillText(String(i+3),bx+9,314);
+  }
+  cx.fillStyle='#111'; cx.font='900 16px Arial'; cx.textAlign='left';
+  cx.fillText(gps.acquired?'3D GPS Location':'Acquiring Satellites',216,64);
+  cx.font='700 13px Arial';
+  cx.fillText('EPE ±'+(gps.acquired?'14':'--')+' ft',216,90);
+  cx.fillText('DOP '+(gps.acquired?'1.2':'--'),216,112);
+  cx.fillText(gpsLatLon(pos.x,pos.z),216,140);
+  cx.fillText('ALT '+Math.round(n.altMsl).toLocaleString('en-US')+' ft',216,162);
+}
+function gpsDrawPos(cx,W,H,n){
+  cx.fillStyle='#e8e4d2'; cx.fillRect(0,26,W,H-26);
+  cx.fillStyle='#111'; cx.font='900 19px Arial'; cx.textAlign='left';
+  cx.fillText(gpsLatLon(pos.x,pos.z),18,66);
+  var rows=[['ALT (MSL)',Math.round(n.altMsl).toLocaleString('en-US')+' ft'],
+    ['GS',gpsSpeedTxt(n)],['TRK',gpsPad3(n.trk)+'°'],['HDG',gpsPad3(n.hdg)+'°'],
+    ['DEST',gps.dest.ident+'  '+gps.dest.name],
+    ['BRG / DIST',gpsPad3(n.brg)+'°  ·  '+fmtDistM(n.dist)],
+    ['ETE',n.ete===null?'--:--':Math.floor(n.ete/60)+':'+String(Math.round(n.ete%60)).padStart(2,'0')],
+    ['FUEL',cub.fuel.toFixed(1)+' gal'],
+    ['OAT / DA',Math.round(OAT_C*9/5+32)+'°F · '+Math.round(cub.densityAltFt||FIELD_ELEV_FT).toLocaleString('en-US')+' ft']];
+  rows.forEach(function(r,i){
+    var y=96+i*24;
+    cx.fillStyle='#555'; cx.font='700 12px Arial'; cx.fillText(r[0],18,y);
+    cx.fillStyle='#000'; cx.font='900 15px Arial'; cx.fillText(r[1],150,y);
+  });
+}
+function gpsDrawNrst(cx,W,H,n){
+  cx.fillStyle='#e8e4d2'; cx.fillRect(0,26,W,H-26);
+  cx.fillStyle='#444'; cx.font='700 11px Arial'; cx.textAlign='left';
+  cx.fillText('IDENT',14,46); cx.fillText('NAME',86,46);
+  cx.textAlign='right'; cx.fillText('BRG',W-120,46); cx.fillText('DIST',W-16,46);
+  gpsPlaces().forEach(function(w,i){
+    var y=58+i*38;
+    if(i===gps.nrstSel){ cx.fillStyle='#1c3d6e'; cx.fillRect(6,y-20,W-12,34); }
+    cx.fillStyle=i===gps.nrstSel?'#fff':'#000'; cx.textAlign='left';
+    cx.font='900 16px Arial'; cx.fillText(w.ident,14,y+4);
+    cx.font='700 14px Arial'; cx.fillText(w.name,86,y+4);
+    cx.textAlign='right'; cx.font='900 15px Arial';
+    cx.fillText(gpsPad3(w.brg)+'°',W-120,y+4);
+    cx.fillText(fmtDistM(w.dist),W-16,y+4);
+  });
+  cx.fillStyle='#444'; cx.font='700 11px Arial'; cx.textAlign='left';
+  cx.fillText('▲▼ select · ENTER / D-> direct-to',14,H-10);
+}
+function gpsDrawRoute(cx,W,H,n){
+  cx.fillStyle='#e8e4d2'; cx.fillRect(0,26,W,H-26);
+  cx.fillStyle='#111'; cx.font='900 15px Arial'; cx.textAlign='left';
+  cx.fillText('ACTIVE ROUTE — Direct-To',16,56);
+  cx.strokeStyle='#ff00c8'; cx.lineWidth=3;
+  cx.beginPath(); cx.moveTo(40,110); cx.lineTo(W-60,110); cx.stroke();
+  cx.fillStyle='#111'; cx.beginPath(); cx.arc(40,110,6,0,7); cx.fill();
+  cx.fillStyle='#ff00c8'; cx.beginPath(); cx.arc(W-60,110,7,0,7); cx.fill();
+  cx.fillStyle='#000'; cx.font='900 14px Arial';
+  cx.fillText('PRESENT POS',16,92); cx.textAlign='right';
+  cx.fillText(gps.dest.ident+' '+gps.dest.name,W-16,92);
+  var rows=[['DTK',gpsPad3(n.dtk)+'°'],['BRG',gpsPad3(n.brg)+'°'],
+    ['DIST',fmtDistM(n.dist)],['GS',gpsSpeedTxt(n)],
+    ['ETE',n.ete===null?'--:--':Math.floor(n.ete/60)+':'+String(Math.round(n.ete%60)).padStart(2,'0')],
+    ['XTK',(n.xtkNm>=0?'R ':'L ')+Math.abs(n.xtkNm).toFixed(2)+' nm']];
+  rows.forEach(function(r,i){
+    var x=16+(i%3)*156,y=160+Math.floor(i/3)*62;
+    gpsField(cx,x,y,148,r[0],r[1]);
+  });
+}
+function gpsDrawMenu(cx,W,H){
+  var items=gpsMenuItems(), mw=300, mh=items.length*34+44;
+  var x=(W-mw)/2, y=Math.max(36,(H-mh)/2);
+  cx.fillStyle='rgba(244,241,228,.97)'; cx.fillRect(x,y,mw,mh);
+  cx.strokeStyle='#1c3d6e'; cx.lineWidth=2.4; cx.strokeRect(x,y,mw,mh);
+  cx.fillStyle='#1c3d6e'; cx.fillRect(x,y,mw,32);
+  cx.fillStyle='#fff'; cx.font='900 14px Arial'; cx.textAlign='left';
+  cx.fillText(gps.menu==='main'?'Main Menu':'Page Menu',x+12,y+21);
+  items.forEach(function(it,i){
+    var iy=y+40+i*34;
+    if(i===gps.menuSel){ cx.fillStyle='#1c3d6e'; cx.fillRect(x+4,iy,mw-8,30); }
+    cx.fillStyle=i===gps.menuSel?'#fff':'#111'; cx.font='700 15px Arial';
+    cx.fillText(it,x+14,iy+21);
+  });
+}
 function updateGps(dt){
   var unit=document.getElementById('gpsUnit');
   if(!unit||aircraft!=='cub'||!gpsOn) return;
-  gpsT-=dt; if(gpsT>0) return; gpsT=0.25; /* 4 Hz refresh is plenty and cheap */
+  if(gps.power&&!gps.acquired){
+    gps.satT+=dt;
+    if(gps.satT>3.6){ gps.acquired=true; if(gps.page==='sat') gps.page='map'; }
+  }
+  if(gps.msgT>0) gps.msgT-=dt;
+  gpsT-=dt; if(gpsT>0) return; gpsT=0.2; /* 5 Hz like the real unit */
   var cv=document.getElementById('gpsMap'); if(!cv) return;
   var cx=cv.getContext('2d'), W=cv.width, H=cv.height;
-  /* map window: centred on ownship, ~46 nm across (whole world at the edges) */
-  var span=85000, scale=W/span;
-  function mx(x){ return W/2+(x-pos.x)*scale; }
-  function mz(z){ return H/2+(z-pos.z)*scale; }
-  /* quadrant base colours */
-  cx.fillStyle='#8a8d90'; cx.fillRect(0,0,W,H);                       /* NW mountains grey */
-  cx.fillStyle='#3d6b34'; cx.fillRect(mx(0),0,W,H);                   /* NE forest */
-  cx.fillStyle='#d9b878'; cx.fillRect(0,mz(0),mx(0),H);               /* SW desert */
-  cx.fillStyle='#6fae5c'; cx.fillRect(mx(0),mz(0),W,H);               /* SE river country */
-  /* home pasture patch */
-  cx.fillStyle='#86b166'; cx.beginPath(); cx.arc(mx(0),mz(0),Math.max(3,1400*scale),0,7); cx.fill();
-  /* lakes */
-  cx.fillStyle='#2e6ea8';
-  [LAKE_SE,LAKE_NE].forEach(function(L){ cx.beginPath(); cx.arc(mx(L.x),mz(L.z),L.r*scale,0,7); cx.fill(); });
-  /* river */
-  cx.strokeStyle='#2e6ea8'; cx.lineWidth=Math.max(2,340*scale); cx.lineJoin='round';
-  cx.beginPath();
-  for(var z=-92000;z<=92000;z+=4000){ var px=mx(riverX(z)), py=mz(z); if(z===-92000) cx.moveTo(px,py); else cx.lineTo(px,py); }
-  cx.stroke();
-  /* quadrant labels */
-  cx.fillStyle='rgba(255,255,255,.85)'; cx.font='700 10px system-ui,Arial'; cx.textAlign='center';
-  cx.fillText('MOUNTAINS',mx(-46000),mz(-46000)-8);
-  cx.fillText('FOREST',mx(46000),mz(-46000)-8);
-  cx.fillText('DESERT',mx(-46000),mz(46000)-8);
-  cx.fillText('RIVER',mx(riverX(42000)),mz(42000)-8);
-  /* places */
-  PLACES.forEach(function(p){
-    var pp=placePos(p);
-    cx.fillStyle='#ffffff'; cx.strokeStyle='#333'; cx.lineWidth=1;
-    cx.beginPath(); cx.arc(mx(pp.x),mz(pp.z),3.2,0,7); cx.fill(); cx.stroke();
-  });
-  /* home strip: little runway bar + label */
-  cx.save(); cx.translate(mx(STRIP.x),mz(STRIP.z));
-  cx.fillStyle='#f5c518'; cx.fillRect(-7,-1.6,14,3.2);
-  cx.fillStyle='#1a1a1a'; cx.font='900 9px system-ui,Arial'; cx.fillText('HOME 09/27',0,-6);
-  cx.restore();
-  /* direct-to line home */
-  cx.strokeStyle='rgba(255,60,180,.9)'; cx.lineWidth=1.6; cx.setLineDash([5,4]);
-  cx.beginPath(); cx.moveTo(W/2,H/2); cx.lineTo(mx(STRIP.x),mz(STRIP.z)); cx.stroke(); cx.setLineDash([]);
-  /* ownship + track vector */
-  var gsVecX=cub.onGround?vel.x:(vel.x+windX), gsVecZ=cub.onGround?vel.z:(vel.z+windZ); /* vel is ground velocity on the ground, air velocity airborne */
-  var gs=Math.hypot(gsVecX,gsVecZ);
-  var trk=Math.atan2(gsVecX,-gsVecZ);
-  cx.strokeStyle='#ffffff'; cx.lineWidth=2;
-  cx.beginPath(); cx.moveTo(W/2,H/2);
-  cx.lineTo(W/2+Math.sin(trk)*26,H/2-Math.cos(trk)*26); cx.stroke();
-  cx.save(); cx.translate(W/2,H/2); cx.rotate(((-yaw)%(Math.PI*2))); /* ownship = nose heading; white line = ground track — the gap between them IS the drift */
-  cx.fillStyle='#111'; cx.strokeStyle='#fff'; cx.lineWidth=1.2;
-  cx.beginPath(); cx.moveTo(0,-8); cx.lineTo(2.4,2); cx.lineTo(8,5); cx.lineTo(2.4,4.4); cx.lineTo(1.6,8); cx.lineTo(-1.6,8); cx.lineTo(-2.4,4.4); cx.lineTo(-8,5); cx.lineTo(-2.4,2); cx.closePath();
-  cx.fill(); cx.stroke(); cx.restore();
-  /* north arrow */
-  cx.fillStyle='#fff'; cx.font='900 11px system-ui,Arial'; cx.fillText('N↑',W-16,14);
-  /* data fields */
-  var gsMph=gs*2.23694;
-  var trkDeg=((trk*180/Math.PI)%360+360)%360;
-  var hdgDeg=((-yaw)*180/Math.PI%360+360)%360;
-  var distHome=Math.hypot(STRIP.x-pos.x,STRIP.z-pos.z);
-  var brgHome=bearingDeg(STRIP.x,STRIP.z);
-  var nearest=null, nd=1e18;
-  PLACES.forEach(function(p){ var pp=placePos(p); var d=Math.hypot(pp.x-pos.x,pp.z-pos.z); if(d<nd){ nd=d; nearest=p; } });
-  function set(id,txt){ var e=document.getElementById(id); if(e) e.textContent=txt; }
-  set('gpsGs',Math.round(gsMph)+' mph');
-  set('gpsTrk',String(Math.round(trkDeg)).padStart(3,'0')+'°');
-  set('gpsHdg',String(Math.round(hdgDeg)).padStart(3,'0')+'°');
-  set('gpsHome',String(Math.round(brgHome)).padStart(3,'0')+'° · '+fmtDistM(distHome));
-  set('gpsNear',nearest?(nearest.emoji+' '+nearest.name.replace(' pasture & strip','')+' '+fmtDistM(nd)):'—');
-  set('gpsFuel',cub.fuel.toFixed(1)+' gal');
-  set('gpsWx',Math.round(OAT_C*9/5+32)+'°F · DA '+Math.round(cub.densityAltFt||FIELD_ELEV_FT).toLocaleString('en-US')+' ft');
+  if(!gps.power){ cx.fillStyle='#0a0c0b'; cx.fillRect(0,0,W,H); return; }
+  var n=gpsNav();
+  var titles={sat:'Satellite Status',pos:'Position',map:'Map',hsi:'HSI',route:'Active Route',nrst:'Nearest'};
+  if(gps.page==='map') gpsDrawMap(cx,W,H,n);
+  else if(gps.page==='hsi') gpsDrawHsi(cx,W,H,n);
+  else if(gps.page==='sat') gpsDrawSat(cx,W,H,n);
+  else if(gps.page==='pos') gpsDrawPos(cx,W,H,n);
+  else if(gps.page==='nrst') gpsDrawNrst(cx,W,H,n);
+  else gpsDrawRoute(cx,W,H,n);
+  gpsHeader(cx,W,titles[gps.page]||'Map',n);
+  if(gps.menu) gpsDrawMenu(cx,W,H);
+  if(gps.msgT>0&&gps.msg){
+    cx.fillStyle='rgba(10,20,40,.88)'; cx.fillRect(W/2-110,H-40,220,28);
+    cx.fillStyle='#fff'; cx.font='900 14px Arial'; cx.textAlign='center';
+    cx.fillText(gps.msg,W/2,H-21);
+  }
+  cv.style.filter='brightness('+[0.72,0.88,1][gps.backlight]+')';
 }
+(function(){
+  document.querySelectorAll('#gpsUnit [data-gps]').forEach(function(b){
+    b.addEventListener('click',function(e){ e.stopPropagation(); gpsKey(b.getAttribute('data-gps')); });
+    b.addEventListener('touchstart',function(e){ e.stopPropagation(); },{passive:true});
+  });
+})();
 
 
 /* ================= VINTAGE J-3 PANEL — as she left Lock Haven =================
