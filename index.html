@@ -413,7 +413,7 @@
   #gpsUnit .gps-f span{display:block;font-size:7.5px;letter-spacing:.12em;color:#9fb3ab;font-weight:800;}
   #gpsUnit .gps-wide{grid-column:1/-1;}
   #gpsUnit.big{width:min(88vw,340px);}
-  @media (max-width:560px){ #gpsUnit{width:132px;top:calc(148px + env(safe-area-inset-top));} #cubPanel{left:50%;width:84vw;bottom:calc(302px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(264px + env(safe-area-inset-bottom));gap:8px;padding:6px 10px;max-width:96vw;} #cubControls{top:31%;} #cubControls button{min-height:37px;font-size:11px;padding:5px 6px;} }
+  @media (max-width:560px){ #gpsUnit{width:124px;top:calc(140px + env(safe-area-inset-top));} #cubPanel{left:50%;width:94vw;bottom:calc(258px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(214px + env(safe-area-inset-bottom));gap:8px;padding:6px 10px;max-width:96vw;} #cubControls{top:36%;} #cubControls button{min-height:37px;font-size:11px;padding:5px 6px;} }
   body.cub-outside #gpsUnit,body.cub-outside #cubPanel,body.cub-outside #cubHud,body.cub-outside #cubControls,body.cub-mode #objective{display:none !important;}
   #cubControls{position:absolute;left:calc(10px + env(safe-area-inset-left));top:40%;transform:translateY(-50%);z-index:7;display:none;flex-direction:column;gap:8px;}
   #cubControls button{min-width:92px;min-height:46px;border-radius:14px;border:1px solid rgba(245,197,24,.55);background:rgba(8,14,12,.82);color:#ffe9a8;font-weight:900;font-size:13px;line-height:1.15;padding:7px 9px;box-shadow:0 8px 22px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;}
@@ -423,20 +423,23 @@
   #cubControls button:active{transform:scale(.97);}
   @media (orientation:landscape) and (max-height:500px){ #cubControls{top:47%;gap:5px;} #cubControls button{min-width:82px;min-height:38px;font-size:12px;padding:5px 7px;} }
   @media (max-width:560px){ #cubControls{left:6px;top:38%;} #cubControls button{min-width:78px;min-height:43px;font-size:12px;} }
-  #cubStart{position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(196px + env(safe-area-inset-bottom));z-index:8;display:none;width:238px;background:rgba(10,14,12,.92);border:1px solid rgba(245,197,24,.6);border-radius:16px;padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.5);}
-  #cubStart h3{margin:0 0 4px;font-size:15px;color:#ffe9a8;}
-  #cubStart p{margin:0 0 9px;font-size:11.5px;line-height:1.4;color:var(--muted);}
-  #cubStart button{display:block;width:100%;min-height:42px;margin-top:7px;border-radius:11px;border:1px solid rgba(245,197,24,.5);background:rgba(245,197,24,.12);color:#ffe9a8;font-weight:900;font-size:13px;padding:8px;}
-  #cubStart button.done{background:rgba(47,191,113,.22);border-color:rgba(47,191,113,.7);color:#b9ffd6;}
-  #cubStart button:disabled{opacity:.38;}
-  #cubStart button.swing{background:#f5c518;color:#17130a;font-size:15px;}
-  #cubStart label{display:flex;gap:7px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--muted);font-weight:700;}
-  #cubPropSwipe{margin-top:9px;height:92px;border-radius:14px;border:1px dashed rgba(245,197,24,.65);background:radial-gradient(circle at 50% 50%,rgba(245,197,24,.16),rgba(0,0,0,.25) 62%);position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
-  #cubPropSwipe:before{content:'';position:absolute;left:50%;top:7px;width:15px;height:78px;margin-left:-7px;border-radius:50% 50% 42% 42%;background:linear-gradient(90deg,#c9a227 0 22%,#8a5f36 24% 55%,#6e4a26 58% 100%);transform:rotate(24deg);box-shadow:0 4px 12px rgba(0,0,0,.45);}
-  #cubPropSwipe:after{content:'⬇ SWIPE DOWN ACROSS THE PROP';position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:9.5px;letter-spacing:.1em;font-weight:900;color:#ffe9a8;text-shadow:0 1px 5px #000;}
+  #cubStart{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:none;width:min(500px,calc(100vw - 350px));min-width:330px;max-height:calc(100dvh - 96px);overflow-y:auto;background:rgba(10,14,12,.94);border:1.5px solid rgba(245,197,24,.75);border-radius:16px;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.55);}
+  #cubStart h3{margin:0 0 2px;font-size:15px;color:#ffe9a8;text-align:center;}
+  #cubStart p{margin:0 0 8px;font-size:11.5px;line-height:1.35;color:var(--muted);text-align:center;}
+  #cubStartSteps{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  #cubStart button{display:block;width:100%;min-height:52px;margin-top:7px;border-radius:11px;border:1.5px solid rgba(245,197,24,.55);background:rgba(245,197,24,.10);color:#ffe9a8;font-weight:900;font-size:13px;line-height:1.25;padding:7px 8px;cursor:pointer;}
+  #cubStartSteps button{margin-top:0;}
+  #cubStart button .st{display:block;font-size:15px;letter-spacing:.04em;margin-top:2px;}
+  #cubStart button.done{background:rgba(47,191,113,.25);border-color:rgba(47,191,113,.85);color:#b9ffd6;}
+  #cubStart button.next{border-color:#fff2b0;box-shadow:0 0 0 2px rgba(245,197,24,.55),0 0 14px rgba(245,197,24,.45);}
+  #cubStart button.swing{background:#f5c518;color:#17130a;font-size:16px;min-height:54px;}
+  #cubStart button.swing.ready{box-shadow:0 0 0 2px #fff2b0,0 0 18px rgba(245,197,24,.7);}
+  #cubStart .skiprow{display:flex;gap:10px;align-items:center;margin-top:7px;}
+  #cubStart .skiprow button{flex:1;margin-top:0;min-height:40px;font-size:12px;}
+  #cubStart label{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted);font-weight:700;flex:1;}
   #cubStart .linkish{background:none;border:none;color:#9fd8ff;min-height:30px;font-size:12px;text-decoration:underline;}
-  @media (orientation:landscape) and (max-height:500px){ #cubStart{bottom:calc(104px + env(safe-area-inset-bottom));width:220px;padding:9px;} #cubStart button{min-height:34px;margin-top:5px;} }
-  @media (max-width:560px){ #cubStart{left:6px;bottom:calc(176px + env(safe-area-inset-bottom));width:218px;} }
+  @media (orientation:portrait){ #cubStart{width:94vw;min-width:0;bottom:calc(196px + env(safe-area-inset-bottom));max-height:calc(100dvh - 330px);} }
+  @media (orientation:landscape) and (max-height:500px){ #cubStart{width:min(470px,calc(100vw - 320px));padding:8px 10px;} #cubStart button{min-height:46px;} #cubStart p{display:none;} }
   body.ui-1 #cubHud,body.ui-1 #gpsUnit,body.ui-1 #cubPanel,body.ui-1 #cubControls,body.ui-1 #cubStart{display:none !important;}
   body.menu-open #gpsUnit,body.menu-open #cubControls{display:none !important;}
   body.ui-2 #gpsUnit{display:none !important;}
@@ -546,19 +549,20 @@
   </div>
 
   <div id="cubStart" aria-label="Hand-prop engine start">
-    <h3>🌀 Hand-prop start — at the nose</h3>
-    <p id="cubStartHint">No starter, no battery, no electrics — she starts by hand, like 1946. Hold the heel brakes.</p>
+    <h3>🌀 Hand-prop start — you're at the nose</h3>
+    <p id="cubStartHint">No starter, no electrics — she starts by hand, like 1946. Work the checklist top to bottom, then swipe down across the prop in front of you (or tap Swing).</p>
     <div id="cubStartSteps">
-      <button id="cubFuelBtn" type="button">1 · Tap the fuel valve — ON</button>
-      <button id="cubPrimeBtn" type="button">2 · Primer knob — tap 2–3 pumps (cold)</button>
-      <button id="cubThrottleStep" type="button" disabled>3 · Throttle cracked — nudge left stick just off idle</button>
-      <button id="cubMagsBtn" type="button">4 · Mags BOTH — “contact!”</button>
+      <button id="cubFuelBtn" type="button">1 · ⛽ FUEL VALVE<span class="st">OFF — tap for ON</span></button>
+      <button id="cubPrimeBtn" type="button">2 · 💧 PRIMER — tap to pump<span class="st">0 pumps (cold: 2–3)</span></button>
+      <button id="cubThrottleStep" type="button">3 · 🎚️ THROTTLE — tap to crack it<span class="st">IDLE</span></button>
+      <button id="cubMagsBtn" type="button">4 · 🧲 MAG SWITCH — tap to turn<span class="st">OFF</span></button>
     </div>
-    <div id="cubPropSwipe" role="button" aria-label="Swipe down across the prop blade to swing it"></div>
-    <button id="cubSwingBtn" class="swing" type="button">5 · Swing the prop!</button>
-    <button id="cubSkipRunBtn" type="button">⏩ Skip — engine running</button>
+    <button id="cubSwingBtn" class="swing" type="button">5 · 🌀 SWING THE PROP!</button>
     <button id="cubClimbInBtn" class="swing" type="button" style="display:none">🧗 Climb in — rear seat, solo</button>
-    <label><input type="checkbox" id="cubSkipStart"> Skip the sequence next time (one-tap start)</label>
+    <div class="skiprow">
+      <button id="cubSkipRunBtn" type="button">⏩ Skip — engine running</button>
+      <label><input type="checkbox" id="cubSkipStart"> Skip sequence next time</label>
+    </div>
     <button id="cubFullStartBtn" class="linkish" type="button" style="display:none">Do the full hand-prop sequence</button>
   </div>
 
@@ -600,7 +604,7 @@
   <div id="settingsPanel" role="dialog" aria-label="Settings">
     <div class="set-card">
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v24</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v25</div>
       <p>Choose which stick does what. These are the four standard RC stick layouts — pick the one that feels right and the labels under the sticks (and the keyboard controls) update to match, right away, even mid-flight.</p>
       <div class="set-list" id="stickModeList">
         <button class="set-opt" type="button" data-stickmode="3">
@@ -651,7 +655,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v24:</b> the pasture is now the centre of a <b>100 nautical mile world</b> — snow-capped mountains NW, deep forest NE, desert SW, river country SE, one river running through it all, a grass strip with field markers and a windsock south of home, and a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to any quadrant, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture is now the centre of a <b>100 nautical mile world</b> — snow-capped mountains NW, deep forest NE, desert SW, river country SE, one river running through it all, a grass strip with field markers and a windsock south of home, and a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to any quadrant, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -1122,9 +1126,11 @@ var windsock=null; /* {group, cone} — updated in the main loop from windX/wind
     var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:color,roughness:1,transparent:op!==undefined,opacity:op===undefined?1:op}));
     m.rotation.x=-Math.PI/2; m.position.set(x||0,y,z||0); m.receiveShadow=true; g.add(m); return m;
   }
-  flat(STRIP.len+70,STRIP.wid+26,0x7fae60,0.018,0,0);              /* mowed surround, lighter */
-  flat(STRIP.len,STRIP.wid,0x86b166,0.028,0,0);                    /* the strip itself */
-  flat(STRIP.len,3.2,0x9cc47c,0.034,0,0);                          /* worn centreline */
+  flat(STRIP.len+80,STRIP.wid+34,0x69984c,0.018,0,0);              /* mowed surround */
+  flat(STRIP.len,STRIP.wid,0x5d8a3e,0.028,0,0);                    /* the strip: deep mowed green, reads against pasture */
+  for(var ms=0;ms<6;ms++) flat(STRIP.len,STRIP.wid/6,(ms%2)?0x649544:0x578237,0.031,0,-STRIP.wid/2+STRIP.wid/12+ms*STRIP.wid/6); /* mow stripes */
+  flat(STRIP.len,2.6,0xa8c686,0.034,0,0);                          /* worn centreline */
+  [-1,1].forEach(function(sd){ flat(STRIP.len,0.9,0xf4f7ee,0.036,0,sd*(STRIP.wid/2-0.8)); }); /* white edge lines */
   /* threshold markers: white bars across each end, like a real grass field */
   [-1,1].forEach(function(end){
     for(var i=0;i<6;i++) flat(26,2.6,0xffffff,0.045,end*(STRIP.len/2-16),-STRIP.wid/2+4.5+i*5.4);
@@ -2297,9 +2303,14 @@ function toggleCarbHeat(){
     else toast('💧 Primer pump '+cub.primerPumps+(cub.warm>0?' — she\'s warm, that\'s plenty':' of 2–3 cold'),1600);
     paintCubStart(); beep(720,0.07,0.07); });
   var gb=document.getElementById('cubMagsBtn');
-  if(gb) gb.addEventListener('click',function(){ initAudio(); cub.mags=(cub.mags==='BOTH')?'OFF':'BOTH';
+  if(gb) gb.addEventListener('click',function(){ initAudio();
+    var order=['OFF','L','R','BOTH']; cub.mags=order[(order.indexOf(cub.mags)+1)%4];
     paintCubControls(); paintCubStart();
-    toast(cub.mags==='BOTH'?'🧲 Mags BOTH — “contact!” Clear prop!':'🧲 Mags OFF'); beep(880,0.1,0.08); });
+    toast(cub.mags==='BOTH'?'🧲 Mags BOTH — “contact!” Clear prop!':'🧲 Mag switch: '+cub.mags+(cub.mags==='OFF'?'':' — keep tapping to BOTH')); beep(880,0.1,0.08); });
+  var thb=document.getElementById('cubThrottleStep');
+  if(thb) thb.addEventListener('click',function(){ initAudio();
+    cub.thr=(cub.thr>=0.03&&cub.thr<=0.32)?0:0.12; paintCubStart();
+    toast(cub.thr>0?'🎚️ Throttle cracked — just off idle, ready to start':'🎚️ Throttle back to idle'); beep(660,0.08,0.07); });
   var sk=document.getElementById('cubSkipRunBtn');
   if(sk) sk.addEventListener('click',function(){ initAudio(); cub.fuelOn=true; cub.flooded=false; cub.mags='BOTH';
     cub.engineOn=true; cub.startT=0.8; cub.rpm=Math.max(cub.rpm,600); cub.thr=Math.min(Math.max(cub.thr,0.08),0.2);
@@ -2311,11 +2322,12 @@ function toggleCarbHeat(){
     paintCubStart(); snapCam=true;
     toast('🧗 In the rear seat, solo over the nose — throttle left stick, stick right stick. Clear prop!',3400);
     beep(784,0.12,0.09); });
-  var swipe=document.getElementById('cubPropSwipe');
-  if(swipe){ var sy=null;
-    swipe.addEventListener('pointerdown',function(e){ sy=e.clientY; try{ swipe.setPointerCapture(e.pointerId); }catch(err){} });
-    swipe.addEventListener('pointerup',function(e){ if(sy!==null&&e.clientY-sy>42) swingProp(); sy=null; });
-    swipe.addEventListener('pointercancel',function(){ sy=null; });
+  /* swipe down across the actual prop in the 3D view while standing at the nose */
+  var sceneEl=document.getElementById('scene');
+  if(sceneEl){ var sy=null;
+    sceneEl.addEventListener('pointerdown',function(e){ if(typeof aircraft!=='undefined'&&aircraft==='cub'&&cub.outside&&!cub.engineOn) sy=e.clientY; });
+    sceneEl.addEventListener('pointerup',function(e){ if(sy!==null&&e.clientY-sy>42) swingProp(); sy=null; });
+    sceneEl.addEventListener('pointercancel',function(){ sy=null; });
   }
   var sb=document.getElementById('cubSwingBtn');
   if(sb) sb.addEventListener('click',function(){ swingProp(); });
@@ -2338,8 +2350,6 @@ function paintCubStart(){
   if(!show) return;
   var steps=document.getElementById('cubStartSteps');
   if(steps) steps.style.display=(cubQuickStart||cub.engineOn)?'none':'block';
-  var swipeEl=document.getElementById('cubPropSwipe');
-  if(swipeEl) swipeEl.style.display=cub.engineOn?'none':'block';
   var climb=document.getElementById('cubClimbInBtn');
   if(climb) climb.style.display=cub.engineOn?'block':'none';
   var skipRun=document.getElementById('cubSkipRunBtn');
@@ -2350,25 +2360,29 @@ function paintCubStart(){
   if(skip) skip.checked=cubQuickStart;
   var cracked=cub.thr>=0.03&&cub.thr<=0.32;
   var primeOk=cub.warm>0?cub.primerPumps<=1:(cub.primerPumps>=2&&cub.primerPumps<=3);
-  [['cubFuelBtn',cub.fuelOn],['cubPrimeBtn',primeOk&&!cub.flooded],['cubThrottleStep',cracked],['cubMagsBtn',cub.mags==='BOTH']].forEach(function(t){
+  var stepState=[['cubFuelBtn',cub.fuelOn],['cubPrimeBtn',primeOk&&!cub.flooded],['cubThrottleStep',cracked],['cubMagsBtn',cub.mags==='BOTH']];
+  var nextIdx=stepState.findIndex(function(t){ return !t[1]; });
+  stepState.forEach(function(t,i){
     var b=document.getElementById(t[0]); if(!b) return;
     b.classList.toggle('done',!!t[1]);
+    b.classList.toggle('next',i===nextIdx&&!cub.engineOn);
   });
   var fb=document.getElementById('cubFuelBtn');
-  if(fb) fb.textContent='1 · Fuel valve — '+(cub.fuelOn?'ON ✓':'tap to turn ON');
+  if(fb) fb.innerHTML='1 · ⛽ FUEL VALVE<span class="st">'+(cub.fuelOn?'ON ✓':'OFF — tap for ON')+'</span>';
   var pb=document.getElementById('cubPrimeBtn');
-  if(pb) pb.textContent=cub.flooded?'2 · FLOODED — clear her (full throttle, mags OFF, 2 swipes)':
-    '2 · Primer knob — '+cub.primerPumps+' pump'+(cub.primerPumps===1?'':'s')+(cub.warm>0?' (warm: none needed)':' (cold: 2–3)');
+  if(pb) pb.innerHTML=cub.flooded?'2 · 💧 FLOODED<span class="st">clear: full thr, mags OFF, 2 swipes</span>':
+    '2 · 💧 PRIMER — tap to pump<span class="st">'+cub.primerPumps+' pump'+(cub.primerPumps===1?'':'s')+(primeOk&&!cub.flooded?' ✓':(cub.warm>0?' (warm: none needed)':' (cold: 2–3)'))+'</span>';
   var tb=document.getElementById('cubThrottleStep');
-  if(tb) tb.textContent='3 · Throttle '+(cracked?'cracked ✓':(cub.thr>0.32?'TOO MUCH — she\'ll surge!':'cracked — nudge left stick just off idle'));
+  if(tb) tb.innerHTML='3 · 🎚️ THROTTLE — tap to crack it<span class="st">'+(cracked?'CRACKED ✓':(cub.thr>0.32?'TOO MUCH — she\'ll surge!':'IDLE'))+'</span>';
   var gb=document.getElementById('cubMagsBtn');
-  if(gb) gb.textContent='4 · Mags — '+cub.mags+(cub.mags==='BOTH'?' “contact!”':'');
+  if(gb) gb.innerHTML='4 · 🧲 MAG SWITCH — tap to turn<span class="st">'+cub.mags+(cub.mags==='BOTH'?' ✓ “contact!”':'')+'</span>';
   var hint=document.getElementById('cubStartHint');
   if(hint) hint.textContent=cub.flooded?'She\'s flooded. Throttle full, mags OFF, swipe the prop twice to clear her, then start again.':
     'No starter, no battery, no electrics — she starts by hand, like 1946. Hold the heel brakes, then swipe down across the prop.';
   var sb=document.getElementById('cubSwingBtn');
   if(sb){ sb.style.display=cub.engineOn?'none':'block';
-    sb.textContent=cubQuickStart?'🌀 Swing the prop — start her':'5 · Swing the prop! (or swipe the blade)'; }
+    sb.textContent=cubQuickStart?'🌀 SWING THE PROP — start her':'5 · 🌀 SWING THE PROP!';
+    sb.classList.toggle('ready',nextIdx===-1); }
   if(cub.engineOn&&hint) hint.textContent='She\'s idling on the chocks. Climb in — solo from the rear seat, over the nose.';
 }
 function swingProp(){
@@ -2581,66 +2595,131 @@ var CUB={m:553,S:16.6,P:48500,gear:1.1};
 var cub={thr:0,V:0,gamma:0,theta:0.19,phi:0,beta:0,onGround:true,stall:false,ias:0,vs:0,yawRate:0,brake:false,stallWarnT:0,vneWarnT:0,fuel:12,fuelWarned:false,refuelT:0,rpm:600,power:0,trim:0,carbHeat:false,carbIce:0,iceWarnT:0,brakeBtn:false,spin:0,spinDir:1,spinTurns:0,spinWarnT:0,load:1,alphaDeg:0,spiral:false,engineOn:false,mags:'OFF',fuelOn:false,primed:false,primerPumps:0,flooded:false,clearSwings:0,warm:0,outside:true,thetaRate:0,startStep:0,startT:0,doorOpen:false,gearFlex:0,gearVel:0}; /* fuel: gallons, 12-gal J-3 tank; rpm: A-65, idle ~600, static ~2,150, redline 2,300 */
 var FUEL_DRUM={x:34,z:STRIP.z-30}; /* refuel point at the home strip */
 var cubGroup=new THREE.Group(); cubGroup.visible=false; scene.add(cubGroup);
-var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBottom=null, cubRudderMesh=null, cubElevMesh=null, cubAilL=null, cubAilR=null;
+var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBottom=null, cubRudderMesh=null, cubElevMesh=null, cubAilL=null, cubAilR=null, cubShadow=null;
 (function buildCub(){
-  var yellow=new THREE.MeshStandardMaterial({color:0xf5c518,roughness:0.55,metalness:0.05}); /* Piper yellow */
-  var black=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:0.6});
-  var glass=new THREE.MeshStandardMaterial({color:0x18242e,roughness:0.15,metalness:0.4});
-  var tyre=new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:1});
-  function part(geo,mat,x,y,z,parent){ var m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.castShadow=true; (parent||cubGroup).add(m); return m; }
-  /* fuselage: tapered tube, nose at -Z (same forward convention as the drone) */
-  var fus=part(new THREE.CylinderGeometry(0.42,0.16,5.6,10),yellow,0,0,0.4); fus.rotation.x=Math.PI/2; fus.scale.set(0.92,1,1.12);
-  var cowl=part(new THREE.CylinderGeometry(0.46,0.42,1.1,10),yellow,0,0.02,-2.75); cowl.rotation.x=Math.PI/2; cowl.scale.set(0.95,1,1.05);
-  part(new THREE.BoxGeometry(0.72,0.1,0.5),black,0,0.3,-3.05);            /* cowling top / fuel cap panel */
-  /* cabin with windows */
-  part(new THREE.BoxGeometry(0.86,0.78,1.9),yellow,0,0.42,-0.55);
-  part(new THREE.BoxGeometry(0.88,0.5,1.7),glass,0,0.55,-0.55);
-  var shield=part(new THREE.BoxGeometry(0.8,0.62,0.06),glass,0,0.62,-1.52); shield.rotation.x=-0.32;
-  /* split door, right side: top half hinges up under the wing, bottom half
-     hinges down — the classic Cub open-door flying position */
-  cubDoorTop=new THREE.Group(); cubDoorTop.position.set(0.45,0.86,-0.55); cubGroup.add(cubDoorTop);
-  var dtMesh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.46,1.15),glass); dtMesh.position.y=-0.23; dtMesh.castShadow=true; cubDoorTop.add(dtMesh);
-  var dtFrame=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.07,1.18),yellow); dtFrame.position.y=-0.45; cubDoorTop.add(dtFrame);
-  cubDoorBottom=new THREE.Group(); cubDoorBottom.position.set(0.45,0.02,-0.55); cubGroup.add(cubDoorBottom);
-  var dbMesh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.38,1.15),yellow); dbMesh.position.y=0.19; dbMesh.castShadow=true; cubDoorBottom.add(dbMesh);
-  /* black lightning stripe down each side */
+  /* v25 rebuild: she must read instantly as a J-3 — deep Piper yellow with
+     panel variation, real fuselage volume, glass cabin, dihedral wing,
+     bungee gear under her and a contact shadow so she sits ON the strip
+     instead of blending into it. Nose at -Z. */
+  var yellow=new THREE.MeshStandardMaterial({color:0xf6b500,roughness:0.48,metalness:0.04});
+  var yellowTop=new THREE.MeshStandardMaterial({color:0xffc61a,roughness:0.42,metalness:0.04});
+  var yellowDark=new THREE.MeshStandardMaterial({color:0xd18f00,roughness:0.58,metalness:0.04});
+  var black=new THREE.MeshStandardMaterial({color:0x141414,roughness:0.55});
+  var glass=new THREE.MeshStandardMaterial({color:0x39586e,roughness:0.1,metalness:0.55,emissive:0x0d1c26});
+  var tyre=new THREE.MeshStandardMaterial({color:0x191919,roughness:1});
+  var steel=new THREE.MeshStandardMaterial({color:0x6a7076,roughness:0.4,metalness:0.7});
+  var inner=new THREE.Group(); inner.position.y=0.34; cubGroup.add(inner); /* stance: wheels/tailwheel ON the ground */
+  function part(geo,mat,x,y,z,parent){ var m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); m.castShadow=true; (parent||inner).add(m); return m; }
+  function tube(rFront,rBack,len,mat,x,y,z){ var m=part(new THREE.CylinderGeometry(rFront,rBack,len,14),mat,x,y,z); m.rotation.x=Math.PI/2; m.scale.set(0.88,1,1.1); return m; }
+  /* fuselage in three tapered sections — cabin volume, then taper to tail */
+  tube(0.45,0.41,1.7,yellow,0,0.02,-1.5);
+  tube(0.41,0.31,1.9,yellow,0,0.06,0.25);
+  tube(0.31,0.09,2.3,yellow,0,0.14,2.25);
+  var deck=part(new THREE.BoxGeometry(0.62,0.3,2.6),yellowTop,0,0.42,0.9); deck.rotation.x=0.06; /* turtledeck */
+  part(new THREE.BoxGeometry(0.66,0.16,3.4),yellowDark,0,-0.38,-0.5);                        /* shaded belly */
+  /* engine cowling: rounded, cylinder-head bumps, intake, exhaust */
+  tube(0.47,0.45,1.15,yellowTop,0,0.03,-2.82);
+  var face=part(new THREE.CylinderGeometry(0.44,0.44,0.08,14),yellowDark,0,0.03,-3.4); face.rotation.x=Math.PI/2; face.scale.set(0.88,1,1.1);
   [-1,1].forEach(function(side){
-    var s1=part(new THREE.BoxGeometry(0.03,0.16,2.6),black,side*0.4,-0.02,-0.9); s1.rotation.x=0.1;
-    var s2=part(new THREE.BoxGeometry(0.03,0.13,2.4),black,side*0.3,0.12,1.6); s2.rotation.x=-0.16;
+    var head=part(new THREE.BoxGeometry(0.2,0.34,0.62),black,side*0.44,-0.05,-3.05); head.rotation.z=side*0.15;
+    part(new THREE.BoxGeometry(0.06,0.2,0.5),steel,side*0.55,-0.05,-3.05);
   });
-  /* high wing: 35.3 ft span, struts to the lower longerons */
-  var wing=part(new THREE.BoxGeometry(10.76,0.13,1.62),yellow,0,0.92,-0.62);
+  part(new THREE.BoxGeometry(0.3,0.16,0.3),black,0,-0.42,-3.15);                              /* carb intake */
+  var exh=part(new THREE.CylinderGeometry(0.055,0.055,0.85,8),steel,0.3,-0.52,-2.8); exh.rotation.x=1.15; exh.rotation.z=0.25;
+  part(new THREE.BoxGeometry(0.7,0.07,0.85),black,0,0.5,-2.95);                               /* anti-glare + fuel cap panel */
+  var cap=part(new THREE.CylinderGeometry(0.09,0.09,0.07,10),steel,0,0.56,-2.8);
+  /* cabin: yellow frame, deep glass band, pillars, windshield, skylight */
+  part(new THREE.BoxGeometry(0.88,0.8,1.95),yellow,0,0.44,-0.55);
+  part(new THREE.BoxGeometry(0.92,0.48,1.7),glass,0,0.64,-0.55);
+  [-1,1].forEach(function(side){ [-1.32,-0.55,0.22].forEach(function(pz){
+    part(new THREE.BoxGeometry(0.05,0.52,0.09),yellowTop,side*0.46,0.64,pz); }); });
+  var shield=part(new THREE.BoxGeometry(0.82,0.66,0.05),glass,0,0.7,-1.56); shield.rotation.x=-0.34;
+  part(new THREE.BoxGeometry(0.86,0.06,0.1),yellowTop,0,0.98,-1.42);
+  part(new THREE.BoxGeometry(0.7,0.05,1.1),glass,0,0.87,-0.5);                                /* skylight */
+  /* split door, right side */
+  cubDoorTop=new THREE.Group(); cubDoorTop.position.set(0.47,0.9,-0.55); inner.add(cubDoorTop);
+  var dtMesh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.46,1.15),glass); dtMesh.position.y=-0.23; dtMesh.castShadow=true; cubDoorTop.add(dtMesh);
+  var dtFrame=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.08,1.18),yellowTop); dtFrame.position.y=-0.45; cubDoorTop.add(dtFrame);
+  cubDoorBottom=new THREE.Group(); cubDoorBottom.position.set(0.47,0.04,-0.55); inner.add(cubDoorBottom);
+  var dbMesh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.4,1.15),yellow); dbMesh.position.y=0.2; dbMesh.castShadow=true; cubDoorBottom.add(dbMesh);
+  var dbStripe=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.16,1.15),black); dbStripe.position.y=0.24; cubDoorBottom.add(dbStripe);
+  /* bold black lightning stripe, nose to tail, both sides */
   [-1,1].forEach(function(side){
-    var tip=part(new THREE.SphereGeometry(0.81,10,8),yellow,side*5.38,0.92,-0.62); tip.scale.set(0.24,0.09,1);
-    var ail=part(new THREE.BoxGeometry(2.5,0.07,0.42),yellow,side*3.9,0.92,0.32);
+    var s1=part(new THREE.BoxGeometry(0.04,0.22,2.9),black,side*0.4,-0.04,-1.15); s1.rotation.x=0.09;
+    var s2=part(new THREE.BoxGeometry(0.04,0.18,2.7),black,side*0.29,0.14,1.75); s2.rotation.x=-0.17;
+    var s3=part(new THREE.BoxGeometry(0.04,0.3,0.7),black,side*0.16,0.3,3.0); s3.rotation.x=-0.3;
+  });
+  /* high wing with dihedral, rounded leading edge, centre section, tips */
+  part(new THREE.BoxGeometry(1.05,0.15,1.66),yellowTop,0,0.99,-0.62);
+  [-1,1].forEach(function(side){
+    var half=new THREE.Group(); half.position.set(side*0.5,0.99,-0.62); half.rotation.z=side*0.038; inner.add(half);
+    var w=new THREE.Mesh(new THREE.BoxGeometry(4.95,0.14,1.62),yellowTop); w.position.x=side*2.47; w.castShadow=true; half.add(w);
+    var under=new THREE.Mesh(new THREE.BoxGeometry(4.95,0.05,1.56),yellowDark); under.position.set(side*2.47,-0.08,0); half.add(under);
+    var le=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.085,4.95,10),yellowTop);
+    le.rotation.z=Math.PI/2; le.position.set(side*2.47,0,-0.81); le.castShadow=true; half.add(le);
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.81,12,9),yellowTop);
+    tip.scale.set(0.28,0.1,1); tip.position.x=side*4.95; tip.castShadow=true; half.add(tip);
+    var ail=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.07,0.44),yellow);
+    ail.position.set(side*3.45,-0.02,0.98); ail.castShadow=true; half.add(ail);
     if(side<0) cubAilL=ail; else cubAilR=ail;
-    /* lift struts: front + rear, from gear fitting up to the spar */
-    [[-1.15,-0.35],[0.05,-0.35]].forEach(function(sp){
-      var from=new THREE.Vector3(side*0.42,-0.62,sp[0]+0.55), to=new THREE.Vector3(side*2.35,0.86,-0.62+ (sp[0]+0.55)*0.32);
+    /* lift struts: front + rear pairs with jury struts */
+    [[-1.15],[-0.1]].forEach(function(sp){
+      var from=new THREE.Vector3(side*0.44,-0.6,sp[0]+0.55), to=new THREE.Vector3(side*2.5,1.06,-0.62+(sp[0]+0.55)*0.34);
       var len=from.distanceTo(to);
-      var strut=part(new THREE.CylinderGeometry(0.035,0.045,len,6),yellow,(from.x+to.x)/2,(from.y+to.y)/2,(from.z+to.z)/2);
+      var strut=part(new THREE.CylinderGeometry(0.045,0.055,len,7),yellowTop,(from.x+to.x)/2,(from.y+to.y)/2,(from.z+to.z)/2);
       strut.lookAt(cubGroup.localToWorld(to.clone())); strut.rotateX(Math.PI/2);
     });
+    var jury=part(new THREE.CylinderGeometry(0.022,0.022,0.85,6),yellowDark,side*1.5,0.35,-0.55); jury.rotation.z=side*0.5;
   });
-  /* tail: fin, rudder, stabilizer, elevator — all Cub-yellow with black trim */
-  var fin=part(new THREE.BoxGeometry(0.09,1.05,1.15),yellow,0,0.62,2.95); fin.rotation.x=0.18;
-  cubRudderMesh=part(new THREE.BoxGeometry(0.08,1.0,0.62),yellow,0,0.55,3.62);
-  part(new THREE.BoxGeometry(3.35,0.09,0.95),yellow,0,0.22,3.05);
-  cubElevMesh=part(new THREE.BoxGeometry(3.3,0.07,0.55),yellow,0,0.22,3.78);
-  /* taildragger gear: bungee legs, spreader axle, big soft tyres, tailwheel */
+  /* tail: fin with rounded top, rudder, stabilizer, elevator, black trim */
+  var fin=part(new THREE.BoxGeometry(0.09,1.1,1.2),yellowTop,0,0.68,2.95); fin.rotation.x=0.16;
+  var finTop=part(new THREE.SphereGeometry(0.55,10,8),yellowTop,0,1.18,3.05); finTop.scale.set(0.1,0.55,1.05);
+  cubRudderMesh=part(new THREE.BoxGeometry(0.08,1.05,0.66),yellow,0,0.58,3.66);
+  /* registration N76SVF — period black lettering, both sides of the fin */
+  (function(){
+    var cv=document.createElement('canvas'); cv.width=512; cv.height=128;
+    var cx=cv.getContext('2d'); cx.clearRect(0,0,512,128);
+    cx.fillStyle='#141414'; cx.font='900 92px Georgia,"Times New Roman",serif';
+    cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText('N76SVF',256,68);
+    var tex=new THREE.CanvasTexture(cv); if('colorSpace' in tex&&THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
+    tex.anisotropy=4;
+    [-1,1].forEach(function(side){
+      var m=new THREE.Mesh(new THREE.PlaneGeometry(1.05,0.26),
+        new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+      m.position.set(side*0.055,0.68,3.22); m.rotation.y=side*Math.PI/2; m.rotation.z=0.0;
+      if(side<0) m.scale.x=-1; /* read correctly, not mirrored, on the left side */
+      inner.add(m);
+      var m2=new THREE.Mesh(new THREE.PlaneGeometry(1.5,0.375),
+        new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+      m2.position.set(side*0.24,0.32,2.15); m2.rotation.y=side*Math.PI/2;
+      if(side<0) m2.scale.x=-1;
+      inner.add(m2);
+    });
+  })();
+  part(new THREE.BoxGeometry(0.1,0.22,0.6),black,0,0.95,3.66);
   [-1,1].forEach(function(side){
-    var leg=part(new THREE.CylinderGeometry(0.05,0.06,1.5,7),yellow,side*0.62,-0.72,-1.55); leg.rotation.z=side*0.42;
-    var leg2=part(new THREE.CylinderGeometry(0.045,0.055,1.45,7),yellow,side*0.6,-0.7,-0.95); leg2.rotation.z=side*0.4; leg2.rotation.x=-0.35;
-    var wheel=part(new THREE.CylinderGeometry(0.36,0.36,0.24,14),tyre,side*0.92,-1.28,-1.5); wheel.rotation.z=Math.PI/2;
-    var hub=part(new THREE.CylinderGeometry(0.15,0.15,0.26,10),yellow,side*0.92,-1.28,-1.5); hub.rotation.z=Math.PI/2;
+    var stab=part(new THREE.BoxGeometry(1.7,0.09,0.98),yellowTop,side*0.85,0.26,3.05); stab.rotation.z=side*0.03;
   });
-  var axle=part(new THREE.CylinderGeometry(0.045,0.045,1.85,7),black,0,-1.28,-1.5); axle.rotation.z=Math.PI/2;
-  var tw=part(new THREE.CylinderGeometry(0.14,0.14,0.09,10),tyre,0,-0.52,3.55); tw.rotation.z=Math.PI/2;
-  part(new THREE.CylinderGeometry(0.03,0.03,0.55,6),black,0,-0.3,3.5);
-  /* prop: two wood blades + spinner, spins with throttle */
-  cubProp=new THREE.Group(); cubProp.position.set(0,0.02,-3.42); cubGroup.add(cubProp);
-  /* vintage laminated-wood prop (Sensenich style): visible wood laminations,
-     brass sheathing along the leading edge and around the tips */
+  cubElevMesh=part(new THREE.BoxGeometry(3.35,0.07,0.56),yellow,0,0.26,3.82);
+  /* taildragger gear: splayed bungee legs, axle fairing, big tyres, tailwheel */
+  [-1,1].forEach(function(side){
+    var leg=part(new THREE.CylinderGeometry(0.06,0.07,1.55,8),yellowTop,side*0.64,-0.74,-1.55); leg.rotation.z=side*0.44;
+    var leg2=part(new THREE.CylinderGeometry(0.055,0.065,1.5,8),yellowTop,side*0.62,-0.72,-0.92); leg2.rotation.z=side*0.42; leg2.rotation.x=-0.36;
+    for(var bi=0;bi<3;bi++){ var bun=part(new THREE.TorusGeometry(0.11,0.035,6,12),black,side*(0.82+bi*0.05),-1.08-bi*0.09,-1.5); bun.rotation.y=Math.PI/2; }
+    var wheel=part(new THREE.CylinderGeometry(0.4,0.4,0.3,18),tyre,side*0.98,-1.32,-1.5); wheel.rotation.z=Math.PI/2;
+    var hub=part(new THREE.CylinderGeometry(0.19,0.19,0.32,12),yellowTop,side*0.98,-1.32,-1.5); hub.rotation.z=Math.PI/2;
+    var capH=part(new THREE.CylinderGeometry(0.07,0.07,0.35,8),black,side*0.98,-1.32,-1.5); capH.rotation.z=Math.PI/2;
+  });
+  var axle=part(new THREE.BoxGeometry(1.95,0.1,0.22),yellowDark,0,-1.32,-1.5);
+  var tw=part(new THREE.CylinderGeometry(0.16,0.16,0.1,12),tyre,0,-0.58,3.6); tw.rotation.z=Math.PI/2;
+  var spring=part(new THREE.BoxGeometry(0.07,0.5,0.16),steel,0,-0.32,3.52); spring.rotation.x=0.3;
+  /* contact shadow — grounds her visually on the grass */
+  cubShadow=new THREE.Mesh(new THREE.CircleGeometry(1,26),
+    new THREE.MeshBasicMaterial({color:0x10240c,transparent:true,opacity:0.42,depthWrite:false}));
+  cubShadow.rotation.x=-Math.PI/2; cubShadow.scale.set(5.4,2.1,1); cubShadow.position.set(0,-1.42,0.1);
+  inner.add(cubShadow);
+  /* prop: laminated wood, brass leading-edge sheathing + tips */
+  cubProp=new THREE.Group(); cubProp.position.set(0,0.03,-3.56); inner.add(cubProp);
   var woodCv=document.createElement('canvas'); woodCv.width=64; woodCv.height=256;
   var wcx=woodCv.getContext('2d');
   var lam=['#7a5230','#8a5f36','#6e4a26','#96683c','#7a5230','#86592f','#6e4a26','#8a5f36'];
@@ -2648,28 +2727,24 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   for(var gi=0;gi<260;gi++){ wcx.fillStyle='rgba(60,38,18,'+(Math.random()*0.35)+')'; wcx.fillRect(Math.random()*64,Math.random()*256,1,6+Math.random()*22); }
   var woodTex=new THREE.CanvasTexture(woodCv); if('colorSpace' in woodTex&&THREE.SRGBColorSpace) woodTex.colorSpace=THREE.SRGBColorSpace;
   var wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:0.42,metalness:0.05});
-  var brass=new THREE.MeshStandardMaterial({color:0xc9a227,roughness:0.28,metalness:0.9}); /* catches the light */
+  var brass=new THREE.MeshStandardMaterial({color:0xc9a227,roughness:0.28,metalness:0.9});
   [0,Math.PI].forEach(function(a){
     var holder=new THREE.Group(); holder.rotation.z=a; cubProp.add(holder);
-    var bladeGrp=new THREE.Group(); bladeGrp.position.y=0.56; bladeGrp.rotation.y=0.35; holder.add(bladeGrp);
-    var bl=new THREE.Mesh(new THREE.BoxGeometry(0.17,1.04,0.05),wood); bl.castShadow=true; bladeGrp.add(bl);
-    /* brass leading-edge sheathing: a bright strip down the front edge */
-    var sheath=new THREE.Mesh(new THREE.BoxGeometry(0.045,1.0,0.062),brass);
-    sheath.position.set(-0.072,0,0); bladeGrp.add(sheath);
-    /* brass tip cap wrapping the end of the blade */
-    var tipCap=new THREE.Mesh(new THREE.BoxGeometry(0.185,0.17,0.062),brass);
-    tipCap.position.y=0.47; bladeGrp.add(tipCap);
-    /* hub bolt circle */
+    var bladeGrp=new THREE.Group(); bladeGrp.position.y=0.58; bladeGrp.rotation.y=0.35; holder.add(bladeGrp);
+    var bl=new THREE.Mesh(new THREE.BoxGeometry(0.19,1.08,0.055),wood); bl.castShadow=true; bladeGrp.add(bl);
+    var sheath=new THREE.Mesh(new THREE.BoxGeometry(0.05,1.04,0.068),brass);
+    sheath.position.set(-0.08,0,0); bladeGrp.add(sheath);
+    var tipCap=new THREE.Mesh(new THREE.BoxGeometry(0.205,0.18,0.068),brass);
+    tipCap.position.y=0.49; bladeGrp.add(tipCap);
     var bolt=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.07,8),brass);
-    bolt.rotation.x=Math.PI/2; bolt.position.y=-0.42; bladeGrp.add(bolt);
+    bolt.rotation.x=Math.PI/2; bolt.position.y=-0.44; bladeGrp.add(bolt);
   });
-  var hubPlate=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.07,14),wood);
+  var hubPlate=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.08,14),wood);
   hubPlate.rotation.x=Math.PI/2; cubProp.add(hubPlate);
-  var spinner=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.3,10),brass); spinner.rotation.x=-Math.PI/2; spinner.position.z=-0.14; cubProp.add(spinner);
-  /* blur disc keeps a hint of wood brown with a brass rim at the tips */
-  cubPropDisc=new THREE.Mesh(new THREE.CircleGeometry(1.12,28),new THREE.MeshBasicMaterial({color:0x7a5230,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false}));
+  var spinner=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.3,10),brass); spinner.rotation.x=-Math.PI/2; spinner.position.z=-0.15; cubProp.add(spinner);
+  cubPropDisc=new THREE.Mesh(new THREE.CircleGeometry(1.16,28),new THREE.MeshBasicMaterial({color:0x7a5230,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false}));
   cubProp.add(cubPropDisc);
-  cubPropRim=new THREE.Mesh(new THREE.RingGeometry(1.0,1.12,28),new THREE.MeshBasicMaterial({color:0xc9a227,transparent:true,opacity:0.20,side:THREE.DoubleSide,depthWrite:false}));
+  cubPropRim=new THREE.Mesh(new THREE.RingGeometry(1.04,1.16,28),new THREE.MeshBasicMaterial({color:0xc9a227,transparent:true,opacity:0.20,side:THREE.DoubleSide,depthWrite:false}));
   cubProp.add(cubPropRim);
 })();
 function cubResetToStrip(){
@@ -3000,6 +3075,8 @@ function cubStep(dt,inp){
   cubGroup.rotation.set(0,yaw,0);
   cubGroup.rotateX(-cub.theta-(cub.onGround?(cub.gearFlex||0)*0.16:0));
   cubGroup.rotateZ(-cub.phi);
+  if(typeof cubShadow!=='undefined'&&cubShadow){ var agl=Math.max(0,pos.y-((typeof groundYAt==='function')?groundYAt(pos.x,pos.z):0)-CUB.gear);
+    cubShadow.material.opacity=Math.max(0,0.42-agl*0.035); cubShadow.visible=agl<14; }
   if(cubProp) cubProp.rotation.z+=dt*cub.rpm*0.045; /* wood prop turns with the tach */
   if(cubPropDisc) cubPropDisc.material.opacity=clamp(0.02+cub.rpm/2300*0.15,0.02,0.17);
   if(cubPropRim) cubPropRim.material.opacity=clamp(0.03+cub.rpm/2300*0.20,0.03,0.23);
@@ -3775,9 +3852,10 @@ function animate(){
         /* standing outside at the nose to hand-prop her */
         var right2=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
         camera.up.set(0,1,0);
-        camera.position.copy(pos).addScaledVector(fwd2,5.2).addScaledVector(right2,2.6);
-        camera.position.y=pos.y+1.75;
-        var lookOut=new THREE.Vector3().copy(pos).addScaledVector(fwd2,2.4); lookOut.y=pos.y+0.75;
+        var outDist=(camera.aspect<0.7)?12.5:8.6; /* cover-screen portrait needs more room */
+        camera.position.copy(pos).addScaledVector(fwd2,outDist).addScaledVector(right2,3.4);
+        camera.position.y=pos.y+2.1;
+        var lookOut=new THREE.Vector3().copy(pos).addScaledVector(fwd2,0.6); lookOut.y=pos.y+0.85;
         camera.lookAt(lookOut);
         if(dmgShake>0.01) dmgShake=0;
         renderer.render(scene,camera);
