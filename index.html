@@ -664,6 +664,58 @@
      than a separate gold pill. Geometry unchanged (v36/v37 boxes). */
   #cubPanel canvas{border-radius:0;box-shadow:none;}
   #cubHud{background:rgba(13,12,11,.92);border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:none;}
+
+  /* ================= v40 DASH WORLD-ANCHORED =================
+     Theron: "when I look around the panel seems to be looking around
+     with me ... that secondary panel is still underneath."
+     The cluster/HUD/Garmin are DOM overlays: screen-fixed while the
+     3D world turned with the head, so the dash felt glued to the
+     pilot's face. Now JS drives --dash-* vars from the smoothed head
+     yaw/pitch every frame: look left and the dash slides right and
+     foreshortens, look down and it rises into view, look up and it
+     drops away, look hard sideways and it fades at the edge like a
+     real panel leaving your field of view. Sticks, OPTIONS pill and
+     telemetry stay screen UI. The ENLARGED Garmin stays put (you
+     opened it to work its bezel keys); the small dash-mounted unit
+     rides with the dash.
+     Secondary panel: the HUD strip still carried its own matte
+     backing + border under the cluster — a second panel edge. It is
+     now bare readouts (no backing, no border, text shadow only)
+     under the one dash canvas. */
+  body{--dash-x:0px;--dash-y:0px;--dash-ry:0deg;--dash-rx:0deg;--dash-sc:1;--dash-op:1;}
+  #cubPanel,#cubHud{transform:translate(calc(-50% + var(--dash-x)),var(--dash-y)) perspective(900px) rotateY(var(--dash-ry)) rotateX(var(--dash-rx)) scale(var(--dash-sc));transform-origin:50% 100%;opacity:var(--dash-op);will-change:transform,opacity;}
+  #gpsUnit{transform:translate(var(--dash-x),var(--dash-y)) perspective(900px) rotateY(var(--dash-ry)) rotateX(var(--dash-rx)) scale(var(--dash-sc));transform-origin:100% 100%;opacity:var(--dash-op);will-change:transform,opacity;}
+  body.gps-big #gpsUnit{transform:none;opacity:1;}
+  /* Theron's cover-portrait screenshot: the throttle/ball/cork/fuel
+     strip read as a SECOND dark plate stacked under the cluster.
+     It is now the lower half of the ONE dash: same width as the
+     cluster, flush against its bottom edge (no gap), same matte
+     gradient, square top corners, rounded bottom corners only, no
+     shadow — one continuous panel, ball under the compass. */
+  #cubHud{background:linear-gradient(180deg,#100f0e,#0b0a09);border:none;box-shadow:none;border-radius:0 0 14px 14px;height:56px;box-sizing:border-box;justify-content:space-around;padding:4px 10px;width:min(88vw,580px);bottom:calc(152px + env(safe-area-inset-bottom));}
+  @media (max-width:560px) and (orientation:portrait){
+    body.cub-mode #cubHud{width:97vw;max-width:none;bottom:calc(182px + env(safe-area-inset-bottom));}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #cubHud{width:min(60vw,540px);bottom:calc(56px + env(safe-area-inset-bottom));}
+  }
+  #cubHud .ch-item b,#cubHud .ch-item span{text-shadow:0 1px 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);}
+  /* Garmin anchored to the dash, not floating top-right: the small
+     unit sits on the dash's top-right corner with a mount stem down
+     to the glareshield, and rides the same parallax group. The
+     enlarged unit still stays put for bezel-key work. */
+  #gpsUnit{top:auto;bottom:calc(354px + env(safe-area-inset-bottom));right:calc(50% - min(44vw,290px));}
+  #gpsUnit::after{content:"";position:absolute;left:50%;top:100%;width:14px;height:22px;margin-left:-7px;background:linear-gradient(180deg,#2a2e30,#141617);border-radius:0 0 5px 5px;z-index:-1;}
+  body.gps-big #gpsUnit{top:calc(92px + env(safe-area-inset-top));bottom:auto;right:calc(10px + env(safe-area-inset-right));}
+  body.gps-big #gpsUnit::after{display:none;}
+  @media (max-width:560px) and (orientation:portrait){
+    #gpsUnit{bottom:calc(322px + env(safe-area-inset-bottom));right:calc(6px + env(safe-area-inset-right));}
+    body.gps-big #gpsUnit{top:calc(92px + env(safe-area-inset-top));bottom:auto;right:calc(6px + env(safe-area-inset-right));}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #gpsUnit{width:128px;bottom:calc(210px + env(safe-area-inset-bottom));right:calc(8px + env(safe-area-inset-right));}
+    body.gps-big #gpsUnit{width:min(96vw,400px);top:calc(44px + env(safe-area-inset-top));bottom:auto;}
+  }
 </style>
 </head>
 <body>
@@ -840,7 +892,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v39</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v40</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -902,7 +954,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v39:</b> one clean dash in the Cub cockpit — the instrument cluster no longer sits over a second panel. The old 3D panel behind it is gone from the rear seat (still there from outside, through the windshield), the cluster itself is the dash now with a glareshield lip and panel screws, and the throttle/ball/fuel strip underneath matches it instead of floating as a separate pill. <b>v38:</b> a real throttle slider where you need it — in the hand-prop checklist (slide to CRACKED to start, FULL to clear a flood, IDLE to shut her down) and in the Cub OPTIONS panel in flight, synced with the left stick. No more red fullscreen error in browsers that cannot do fullscreen. And the slip ball behaves: centred in coordinated cruise, and on takeoff/climb she asks for right rudder against torque/P-factor — step on it and the ball centres. <b>v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v40:</b> the dash stays with the airplane when you look around — turn your head left and the panel slides right and foreshortens like a real panel leaving your view, look down and it rises up to meet you, look up and it drops away. The Garmin rides with the dash (enlarge it and it stays put so you can work the keys), and the throttle/ball/fuel strip under the cluster is bare readouts now, no second panel backing underneath. <b>v39:</b> one clean dash in the Cub cockpit — the instrument cluster no longer sits over a second panel. The old 3D panel behind it is gone from the rear seat (still there from outside, through the windshield), the cluster itself is the dash now with a glareshield lip and panel screws, and the throttle/ball/fuel strip underneath matches it instead of floating as a separate pill. <b>v38:</b> a real throttle slider where you need it — in the hand-prop checklist (slide to CRACKED to start, FULL to clear a flood, IDLE to shut her down) and in the Cub OPTIONS panel in flight, synced with the left stick. No more red fullscreen error in browsers that cannot do fullscreen. And the slip ball behaves: centred in coordinated cruise, and on takeoff/climb she asks for right rudder against torque/P-factor — step on it and the ball centres. <b>v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -2350,6 +2402,36 @@ function headDrag(dx,dy){
   headYawT=clamp(headYawT+dx*0.0055,-HEAD_YAW_MAX,HEAD_YAW_MAX);
   headPitchT=clamp(headPitchT-dy*0.0045,HEAD_PITCH_MIN,HEAD_PITCH_MAX);
   paintHeadBtn();
+}
+/* v40 dash world-anchoring: pure parallax from head angles.
+   yaw + = looking right, so the dash (fixed ahead of the pilot)
+   moves LEFT on screen and foreshortens; pitch + = looking up, so
+   the dash drops DOWN out of the centre; looking down (pitch -)
+   brings it UP into view. Centred head = exact v39 layout. */
+function dashParallax(yaw,pitch,vw,vh){
+  var x=-Math.sin(yaw)*vw*0.55;
+  var y=Math.sin(pitch)*vh*0.45;
+  var ry=-yaw*26; /* deg: panel plane turns away as head turns */
+  var rx=pitch*16;
+  var sc=1-0.16*Math.min(1,Math.abs(yaw)/HEAD_YAW_MAX)-0.06*Math.min(1,Math.abs(pitch)/0.87);
+  var op=1-0.75*clamp((Math.abs(yaw)-1.55)/(HEAD_YAW_MAX-1.55),0,1);
+  return {x:x,y:y,ry:ry,rx:rx,sc:sc,op:op};
+}
+var dashParLast='';
+function applyDashParallax(){
+  var active=headLookActive();
+  var d=active?dashParallax(headYawS,headPitchS,window.innerWidth||360,window.innerHeight||640)
+              :{x:0,y:0,ry:0,rx:0,sc:1,op:1};
+  var key=[d.x.toFixed(1),d.y.toFixed(1),d.ry.toFixed(2),d.rx.toFixed(2),d.sc.toFixed(3),d.op.toFixed(3)].join(',');
+  if(key===dashParLast) return;
+  dashParLast=key;
+  var st=document.body.style;
+  st.setProperty('--dash-x',d.x.toFixed(1)+'px');
+  st.setProperty('--dash-y',d.y.toFixed(1)+'px');
+  st.setProperty('--dash-ry',d.ry.toFixed(2)+'deg');
+  st.setProperty('--dash-rx',d.rx.toFixed(2)+'deg');
+  st.setProperty('--dash-sc',d.sc.toFixed(3));
+  st.setProperty('--dash-op',d.op.toFixed(3));
 }
 /* FPV gimbal lock: false = gimbal stabilizes, horizon stays level (as before);
    true = camera hard-mounted to the airframe, horizon banks & pitches with the drone */
@@ -5250,6 +5332,7 @@ function cubFrame(dt){
 var lastFrameMs=(typeof performance!=='undefined'?performance.now():Date.now()), ringPulse=0, simTime=0, audioWatchT=0;
 function animate(){
   requestAnimationFrame(animate);
+  applyDashParallax(); /* v40: resets dash vars outside cockpit head-look */
   try{
     var nowMs=(typeof performance!=='undefined'?performance.now():Date.now());
     var dt=Math.min((nowMs-lastFrameMs)/1000,0.05); lastFrameMs=nowMs; if(!(dt>0)) dt=0.016;
@@ -5709,6 +5792,7 @@ function animate(){
              looks right), then pitch about the yawed body-right. */
           headYawS+=(headYawT-headYawS)*dampK(14,dt);
           headPitchS+=(headPitchT-headPitchS)*dampK(14,dt);
+          applyDashParallax(); /* v40: dash stays with the airplane, not the face */
           var bodyRight=new THREE.Vector3().crossVectors(noseDir,bodyUp).normalize();
           var qYaw=new THREE.Quaternion().setFromAxisAngle(bodyUp,-headYawS);
           var headDir=noseDir.clone().applyQuaternion(qYaw);
