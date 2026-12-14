@@ -760,7 +760,7 @@
       <div class="tele"><b id="hdg">000°</b><span>HEADING</span></div>
       <div class="tele"><b id="dist">0 ft</b><span>DIST · HOME</span></div>
       <div class="tele opt"><b id="vs">0 ft/s</b><span>VERT SPEED</span></div>
-      <div class="tele"><b id="ringsHud">0 / 16</b><span>RINGS</span><span class="ring-legend" title="Green ring = nearest, fly it next. Orange rings are all live too — fly any ring in any order. Grey ring with a check = already flown."><i class="rl-next"></i>NEXT<i class="rl-live"></i>LIVE<i class="rl-done"></i>✓</span></div>
+      <div class="tele"><b id="ringsHud">0 / 30</b><span>RINGS</span><span class="ring-legend" title="Green ring = nearest, fly it next. Orange rings are all live too — fly any ring in any order. Grey ring with a check = already flown."><i class="rl-next"></i>NEXT<i class="rl-live"></i>LIVE<i class="rl-done"></i>✓</span></div>
       <div class="tele batt-tele"><b id="battHud">100%</b><span>BATTERY</span><span class="mini-bar"><i id="battHudBar"></i></span></div>
       <div class="tele"><b id="hullHud">100%</b><span>HULL</span></div>
     </div>
@@ -920,7 +920,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v45</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v46</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -982,7 +982,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v45:</b> ring states you can read at a glance. The <b>nearest ring glows bright green</b> and pulses with a strong beacon — that is your next one. Every other unflown ring stays <b>orange with its beam and halo lit: still live, still collectible in any order</b>, just not the closest. A ring you have flown turns <b>dim grey with a teal ✓</b> over it, so done never looks live again. The RINGS readout up top carries the same legend (NEXT / LIVE / ✓), and the counter always matches the rings you can see. <b>v44:</b> the quadcopter's propellers turn the way a real DJI Mini 4 Pro's do. Viewed from above with the nose forward: front-right and rear-left spin counter-clockwise (those are DJI's marked props — silver mark on the hub, like the real ones), front-left and rear-right spin clockwise. The rear pair was swapped before. Blade pitch handedness matches each corner too, so the leading edge bites the air the right way, and at speed the blades fade into the blur disc like real props. <b>v43:</b> the Garmin shrinks the way you'd expect — tap it to enlarge, tap it again anywhere (screen, body or the GARMIN brand) and it goes back to dash size. Before, only a tap right on the brand shrank it, so tapping the screen did nothing. A ⤢ TAP / ⤡ TAP TO SHRINK badge on the map corner shows which way the next tap goes; the bezel keys still just work the unit and never change its size. <b>v42:</b> the dash is bolted to the airplane for real this time. Re-audited after you said it still seemed to move: the old math slid the panel only about a quarter as far as the world rotates, so it travelled with your face. Now it projects like a rigid part of the airframe — look left and the dash sweeps right and out of view at the same rate the scenery does (folded, even a 15° glance pushes it to the edge), look down and it rises to meet you, look up and it drops away. <b>v41:</b> one ball, one cork, and the dash matched to a real J-3. The panel was showing the slip ball and cork gauge twice; duplicates gone, strip carries just throttle % and fuel gallons. Layout now follows stock Cub photos: tach, airspeed, compass, altimeter, oil left-to-right on the black panel, ball dead centre, primer lower right, fuel shutoff lower left, SOLO FROM REAR SEAT ONLY and FASTEN SEAT BELTS placards, registration on the panel — and the cork wire where it really lives, rising through the fuel cap ahead of the windshield on the centreline. Instruments render sharper at full screen resolution with bigger numerals. <b>v40:</b> the dash stays with the airplane when you look around — turn your head left and the panel slides right and foreshortens like a real panel leaving your view, look down and it rises up to meet you, look up and it drops away. The Garmin rides with the dash (enlarge it and it stays put so you can work the keys), and the throttle/ball/fuel strip under the cluster is bare readouts now, no second panel backing underneath. <b>v39:</b> one clean dash in the Cub cockpit — the instrument cluster no longer sits over a second panel. The old 3D panel behind it is gone from the rear seat (still there from outside, through the windshield), the cluster itself is the dash now with a glareshield lip and panel screws, and the throttle/ball/fuel strip underneath matches it instead of floating as a separate pill. <b>v38:</b> a real throttle slider where you need it — in the hand-prop checklist (slide to CRACKED to start, FULL to clear a flood, IDLE to shut her down) and in the Cub OPTIONS panel in flight, synced with the left stick. No more red fullscreen error in browsers that cannot do fullscreen. And the slip ball behaves: centred in coordinated cruise, and on takeoff/climb she asks for right rudder against torque/P-factor — step on it and the ball centres. <b>v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v46:</b> no more dead rings. The 14 big orange hoops out in the west and far fields were scenery — no beacon, and flying through them scored nothing outside the Hoop Run challenge. They are real rings now: <b>all 30 rings</b> (16 course rings + 14 hoops) glow with beacons, the nearest pulses green, every orange one is live in any order, and <b>passing anywhere through the opening counts</b> — centre, edge, fast or slow, drone or Cub. If it looks like a ring, it counts. <b>v45:</b> ring states you can read at a glance. The <b>nearest ring glows bright green</b> and pulses with a strong beacon — that is your next one. Every other unflown ring stays <b>orange with its beam and halo lit: still live, still collectible in any order</b>, just not the closest. A ring you have flown turns <b>dim grey with a teal ✓</b> over it, so done never looks live again. The RINGS readout up top carries the same legend (NEXT / LIVE / ✓), and the counter always matches the rings you can see. <b>v44:</b> the quadcopter's propellers turn the way a real DJI Mini 4 Pro's do. Viewed from above with the nose forward: front-right and rear-left spin counter-clockwise (those are DJI's marked props — silver mark on the hub, like the real ones), front-left and rear-right spin clockwise. The rear pair was swapped before. Blade pitch handedness matches each corner too, so the leading edge bites the air the right way, and at speed the blades fade into the blur disc like real props. <b>v43:</b> the Garmin shrinks the way you'd expect — tap it to enlarge, tap it again anywhere (screen, body or the GARMIN brand) and it goes back to dash size. Before, only a tap right on the brand shrank it, so tapping the screen did nothing. A ⤢ TAP / ⤡ TAP TO SHRINK badge on the map corner shows which way the next tap goes; the bezel keys still just work the unit and never change its size. <b>v42:</b> the dash is bolted to the airplane for real this time. Re-audited after you said it still seemed to move: the old math slid the panel only about a quarter as far as the world rotates, so it travelled with your face. Now it projects like a rigid part of the airframe — look left and the dash sweeps right and out of view at the same rate the scenery does (folded, even a 15° glance pushes it to the edge), look down and it rises to meet you, look up and it drops away. <b>v41:</b> one ball, one cork, and the dash matched to a real J-3. The panel was showing the slip ball and cork gauge twice; duplicates gone, strip carries just throttle % and fuel gallons. Layout now follows stock Cub photos: tach, airspeed, compass, altimeter, oil left-to-right on the black panel, ball dead centre, primer lower right, fuel shutoff lower left, SOLO FROM REAR SEAT ONLY and FASTEN SEAT BELTS placards, registration on the panel — and the cork wire where it really lives, rising through the fuel cap ahead of the windshield on the centreline. Instruments render sharper at full screen resolution with bigger numerals. <b>v40:</b> the dash stays with the airplane when you look around — turn your head left and the panel slides right and foreshortens like a real panel leaving your view, look down and it rises up to meet you, look up and it drops away. The Garmin rides with the dash (enlarge it and it stays put so you can work the keys), and the throttle/ball/fuel strip under the cluster is bare readouts now, no second panel backing underneath. <b>v39:</b> one clean dash in the Cub cockpit — the instrument cluster no longer sits over a second panel. The old 3D panel behind it is gone from the rear seat (still there from outside, through the windshield), the cluster itself is the dash now with a glareshield lip and panel screws, and the throttle/ball/fuel strip underneath matches it instead of floating as a separate pill. <b>v38:</b> a real throttle slider where you need it — in the hand-prop checklist (slide to CRACKED to start, FULL to clear a flood, IDLE to shut her down) and in the Cub OPTIONS panel in flight, synced with the left stick. No more red fullscreen error in browsers that cannot do fullscreen. And the slip ball behaves: centred in coordinated cruise, and on takeoff/climb she asks for right rudder against torque/P-factor — step on it and the ball centres. <b>v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 30 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -994,7 +994,7 @@
         <div class="cg"><b>👁️ Clear-screen button</b><span>The small button on the right edge cycles the screen: everything visible → sticks only (menus &amp; HUD hidden) → clean screen. Clean mode hides the menus, buttons and the sticks themselves — but the telemetry, battery and radar stay up, and the sticks stay LIVE: their touch zones hold their usual spots, invisible, so you can keep flying by feel while still seeing speed, altitude and where home is. Tap it again to bring everything back exactly as it was. Keyboard: <kbd>H</kbd>.</span></div>
         <div class="cg"><b>⚙️ Stick settings</b><span>Want slide on the left stick and turn on the right? Tap ⚙️ Settings (top right) and pick Mode 3 — or Modes 1 &amp; 4, which move climb to the right stick. The labels under the sticks change to match.</span></div>
         <div class="cg"><b>🧭 Radar &amp; wind</b><span>The plate on the left edge is a north-up radar: you in the center (white wedge = your heading), H is home, the red square is the barn, and the teal rim pointer always aims home. Under it, the wind dial shows the real gusting wind — the label gives the direction it's blowing FROM (aviation style), the arrow points where the air is going, speed in mph. Wind matters in the Cub: crab into it or drift, headwinds shorten the roll, tailwinds stretch it, and she weathervanes on the ground — aileron into the wind while you taxi.</span></div>
-        <div class="cg"><b>🎯 Challenges (optional)</b><span>Eleven fun levels now — the original six (Ring Rush is now all 16 rings at once, any order — green ring is nearest, orange rings are live too, grey ✓ is done) plus Farm Tour, Pond Hopper, Livestock Loop, Hoop Run and Power Line Patrol across the far fields. Play one, quit anytime, or ignore them and stay in Free Fly.</span></div>
+        <div class="cg"><b>🎯 Challenges (optional)</b><span>Eleven fun levels now — the original six (Ring Rush is now all 30 rings at once, any order — green ring is nearest, orange rings are live too, grey ✓ is done) plus Farm Tour, Pond Hopper, Livestock Loop, Hoop Run and Power Line Patrol across the far fields. Play one, quit anytime, or ignore them and stay in Free Fly.</span></div>
         <div class="cg"><b>🐴 Horses &amp; obstacles</b><span>24 horses graze the paddocks near and far (tails swish, heads bob) alongside cows, sheep and chickens — they're solid, so don't clip them. Thread the striped pylons, hoops and arch gates, hop the hurdles, and mind the windmill blades and power poles.</span></div>
         <div class="cg"><b>💥 Crash damage is real</b><span>Hit a tree, the barn, a fence, a pole, a building, an animal or the ground hard and the HULL meter drops — the screen flashes, the camera shakes and smoke trails. A hurt drone flies weak and sputtery; wreck it completely and a fresh drone appears on the pad at full hull and full battery. Land on the pad to repair.</span></div>
         <div class="cg"><b>🎥 Free-look &amp; gimbal lock</b><span>In Chase or High cam, drag a finger on the open screen to orbit the camera around the drone; 🎥 Reset view (or <kbd>V</kbd>) snaps it back behind you. In FPV, the Gimbal button (or <kbd>G</kbd>) locks the camera rigidly to the drone — the horizon banks and pitches with it — or frees it back to the stabilized, level view. The button always shows FREE or 🔒 LOCKED.</span></div>
@@ -2048,14 +2048,15 @@ function makeCow(color,patched){
   solidColliders.push({x:128,z:-96,r:3.0,h:2.6});
 })();
 
+var WEST_HOOPS=[[-190,60,6],[-205,10,10],[-185,-35,4],[-215,-85,12]];
 /* ================= OBSTACLES — a proper course in the new fields ================= */
 (function obstacles(){
   var stripeA=new THREE.MeshStandardMaterial({color:0xff5533,roughness:.6}); var stripeB=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6});
   /* slalom pylons — tall striped poles with flags, north field */
   var pylonSpots=[[-60,-190,9],[-20,-215,12],[25,-195,8],[70,-220,13],[115,-200,10],[160,-225,12]];
   pylonSpots.forEach(function(ps,i){ var pg=new THREE.Group(); pg.position.set(ps[0],0,ps[1]); for(var seg=0;seg<6;seg++){ var s=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.36,ps[2]/6,10),seg%2?stripeB:stripeA); s.position.y=(seg+0.5)*ps[2]/6; s.castShadow=true; pg.add(s); } var flag=boxAt(pg,1.3,0.7,0.06,new THREE.MeshStandardMaterial({color:0xffb020,roughness:.8}),0.75,ps[2]-0.4,0); scene.add(pg); solidColliders.push({x:ps[0],z:ps[1],r:0.7,h:ps[2]}); });
-  /* fly-through hoops at mixed heights, west field */
-  [[-190,60,6],[-205,10,10],[-185,-35,4],[-215,-85,12]].forEach(function(hp){ var hoop=new THREE.Mesh(new THREE.TorusGeometry(3.2,0.28,10,28),new THREE.MeshStandardMaterial({color:0xffb020,roughness:.4,metalness:.3,emissive:0x332200})); hoop.position.set(hp[0],hp[2],hp[1]); hoop.lookAt(0,hp[2],0); hoop.castShadow=true; scene.add(hoop); var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,hp[2],6),new THREE.MeshStandardMaterial({color:0x555c5f})); pole.position.set(hp[0],hp[2]/2,hp[1]); scene.add(pole); });
+  /* west-field hoops are LIVE rings now (v46) — built by the ring builder
+     below with beacon+halo+collection, not dead scenery. See WEST_HOOPS. */
   /* arch gates — fly under or over, east field */
   [[195,30,0.4],[215,-45,-0.3],[180,105,0.9]].forEach(function(ap){ var ag=new THREE.Group(); ag.position.set(ap[0],0,ap[1]); ag.rotation.y=ap[2]; var mat=new THREE.MeshStandardMaterial({color:0x2dd4a7,roughness:.5}); [-4,4].forEach(function(px){ boxAt(ag,0.5,6.5,0.5,mat,px,3.25,0); }); boxAt(ag,9,0.6,0.6,mat,0,6.6,0); scene.add(ag); solidColliders.push({x:ap[0]-Math.sin(ap[2])*4,z:ap[1]-Math.cos(ap[2])*4,r:0.8,h:6.5}); solidColliders.push({x:ap[0]+Math.sin(ap[2])*4,z:ap[1]+Math.cos(ap[2])*4,r:0.8,h:6.5}); });
   /* hay-bale pyramids & low hurdles to hop */
@@ -2074,8 +2075,7 @@ var FAR_GATES=[[330,-300,0.5],[520,330,-0.4],[-480,-260,0.8],[-180,560,0.2],[600
   /* far slalom pylons */
   var pylonSpots2=[[300,-420,10],[345,-445,13],[395,-425,9],[450,-450,12],[-320,420,11],[-270,445,9],[-215,420,13]];
   pylonSpots2.forEach(function(ps){ var pg=new THREE.Group(); pg.position.set(ps[0],0,ps[1]); for(var seg=0;seg<6;seg++){ var s=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.36,ps[2]/6,10),seg%2?stripeA:new THREE.MeshStandardMaterial({color:0xc94f30,roughness:.65})); s.position.y=(seg+0.5)*ps[2]/6; s.castShadow=true; pg.add(s); } var flag=boxAt(pg,1.3,0.7,0.06,new THREE.MeshStandardMaterial({color:0xffb020,roughness:.8}),0.75,ps[2]-0.4,0); scene.add(pg); solidColliders.push({x:ps[0],z:ps[1],r:0.7,h:ps[2]}); });
-  /* far fly-through hoops */
-  FAR_HOOPS.forEach(function(hp){ var hoop=new THREE.Mesh(new THREE.TorusGeometry(3.2,0.28,10,28),new THREE.MeshStandardMaterial({color:0xd9a441,roughness:.45,metalness:.3,emissive:0x2a1d00})); hoop.position.set(hp[0],hp[2],hp[1]); hoop.lookAt(0,hp[2],0); hoop.castShadow=true; scene.add(hoop); var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,hp[2],6),new THREE.MeshStandardMaterial({color:0x555c5f})); pole.position.set(hp[0],hp[2]/2,hp[1]); scene.add(pole); });
+  /* far hoops are LIVE rings now (v46) — built by the ring builder below. */
   /* far arch gates */
   FAR_GATES.forEach(function(ap){ var ag=new THREE.Group(); ag.position.set(ap[0],0,ap[1]); ag.rotation.y=ap[2]; var mat=new THREE.MeshStandardMaterial({color:0x3aa88a,roughness:.55}); [-4,4].forEach(function(px){ boxAt(ag,0.5,6.5,0.5,mat,px,3.25,0); }); boxAt(ag,9,0.6,0.6,mat,0,6.6,0); scene.add(ag); solidColliders.push({x:ap[0]-Math.sin(ap[2])*4,z:ap[1]-Math.cos(ap[2])*4,r:0.8,h:6.5}); solidColliders.push({x:ap[0]+Math.sin(ap[2])*4,z:ap[1]+Math.cos(ap[2])*4,r:0.8,h:6.5}); });
   /* far hay pyramids */
@@ -2162,22 +2162,28 @@ for(var hc=0;hc<70;hc++){ var hcl=new THREE.Group(); for(var hp=0;hp<5;hp++){ va
 
 /* rings course — ALL rings are live at once: every unflown ring glows orange and
    can be flown in ANY order (the old course only lit one ring at a time and left
-   the rest grey and dead). Flown rings turn teal. 8 classic rings near home plus
-   8 more out in the far fields of the doubled board. */
+   the rest grey and dead). 16 course rings plus (v46) the 14 big hoops = 30. */
 var ringData=[
-  {x:0,z:-28,y:5},{x:20,z:-38,y:4},{x:BARN.x,z:BARN.z,y:3}, /* inside the barn — in one door, out the other */
+  {x:0,z:-28,y:5},{x:20,z:-38,y:4},{x:BARN.x,z:BARN.z,y:3,noPole:true}, /* inside the barn — in one door, out the other */
   {x:16,z:-66,y:7},{x:-14,z:-52,y:9},{x:-38,z:-6,y:5},
-  {x:POND.x,z:POND.z,y:4}, /* low over the pond */
+  {x:POND.x,z:POND.z,y:4,noPole:true}, /* low over the pond */
   {x:-16,z:52,y:8},
-  {x:178,z:-158,y:5}, /* over the second pond */
+  {x:178,z:-158,y:5,noPole:true}, /* over the second pond */
   {x:228,z:150,y:9},  /* out by the farmhouse */
   {x:-228,z:-170,y:12}, /* up by the windmill */
   {x:330,z:290,y:7},  /* far south-east herd */
   {x:-350,z:-290,y:8}, /* far north-west herd */
-  {x:POND3.x,z:POND3.z,y:5}, /* low over the far north-west pond */
-  {x:POND4.x,z:POND4.z,y:5}, /* low over the far south-east pond */
+  {x:POND3.x,z:POND3.z,y:5,noPole:true}, /* low over the far north-west pond */
+  {x:POND4.x,z:POND4.z,y:5,noPole:true}, /* low over the far south-east pond */
   {x:40,z:430,y:11}   /* high over the south fields */
 ];
+/* v46: the 14 big hoops join the live ring set (Theron's video: orange hoops
+   with no beacon scored nothing in Free Fly — they were scenery, collectible
+   only inside Hoop Run). Rule now: if it looks like a ring it is live,
+   beaconed and collectible, or it is not drawn. 16 + 14 = 30 rings. */
+WEST_HOOPS.concat(FAR_HOOPS).forEach(function(hp){
+  ringData.push({x:hp[0],z:hp[1],y:hp[2],r:3.2,hoop:true});
+});
 var rings=[], activeRing=0, ringsDone=0, score=0;
 var ringCollected=ringData.map(function(){ return false; });
 /* v45 ring states — unmistakable at a glance (Theron: orange rings read as
@@ -2185,8 +2191,8 @@ var ringCollected=ringData.map(function(){ return false; });
    beacon. LIVE = every other uncollected ring, orange beam+halo, collectible
    in ANY order (v24 promise kept). DONE = dim grey, no beam/halo, teal check. */
 var RING_STYLES={
-  next:{color:0x39ff6a,emissive:0x00c853,emissiveIntensity:1.9,opacity:1,beam:0x39ff6a,beamOpacity:0.38,halo:0xa7ffc4,haloOpacity:0.9},
-  live:{color:0xff7a1a,emissive:0xff5a00,emissiveIntensity:1.15,opacity:1,beam:0xff8c2e,beamOpacity:0.24,halo:0xffb020,haloOpacity:0.65},
+  next:{color:0x39ff6a,emissive:0x00c853,emissiveIntensity:1.9,opacity:1,beam:0x39ff6a,beamOpacity:0.46,halo:0xa7ffc4,haloOpacity:0.9},
+  live:{color:0xff7a1a,emissive:0xff5a00,emissiveIntensity:1.15,opacity:1,beam:0xff8c2e,beamOpacity:0.33,halo:0xffb020,haloOpacity:0.7},
   done:{color:0x6b7280,emissive:0x1f2937,emissiveIntensity:0.25,opacity:0.55,beam:0x000000,beamOpacity:0,halo:0x000000,haloOpacity:0}
 };
 var ringCheckTex=null;
@@ -2217,22 +2223,23 @@ function nearestRingIndex(){
 }
 ringData.forEach(function(d,idx){
   var mat=new THREE.MeshStandardMaterial({color:0xff7a1a,roughness:.4,metalness:.4,emissive:0xff5a00,emissiveIntensity:1.15,transparent:true,fog:false}); /* fog:false + strong emissive: far-field rings were washing out to grey in the fog and read as 'dead' */
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.22,12,36),mat);
+  var R=d.r||2.6, tube=R*0.085;
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(R,tube,12,36),mat);
   ring.position.set(d.x,d.y,d.z); ring.castShadow=true;
   /* face roughly toward pad/course */
   ring.lookAt(0, d.y, 0);
   /* beacon beam + halo so every live ring reads as LIVE from across the field */
-  var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,34,10,1,true),
-    new THREE.MeshBasicMaterial({color:0xff8c2e,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false,fog:false}));
-  beam.position.set(d.x,d.y+15,d.z); scene.add(beam);
-  var halo=new THREE.Mesh(new THREE.TorusGeometry(3.05,0.16,8,32),
+  var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,40,10,1,true),
+    new THREE.MeshBasicMaterial({color:0xff8c2e,transparent:true,opacity:0.33,side:THREE.DoubleSide,depthWrite:false,fog:false}));
+  beam.position.set(d.x,d.y+17,d.z); scene.add(beam);
+  var halo=new THREE.Mesh(new THREE.TorusGeometry(R+0.45,0.16,8,32),
     new THREE.MeshBasicMaterial({color:0xffb020,transparent:true,opacity:0.55,depthWrite:false,fog:false}));
   halo.position.copy(ring.position); halo.quaternion.copy(ring.quaternion); scene.add(halo);
   var nrm=new THREE.Vector3(-d.x,0,-d.z); if(nrm.lengthSq()<0.01) nrm.set(0,0,1); nrm.normalize();
   var check=makeRingCheck(); check.position.set(d.x,d.y+3.6,d.z); scene.add(check);
-  ring.userData={beam:beam,halo:halo,normal:nrm,check:check,state:'live'};
+  ring.userData={beam:beam,halo:halo,normal:nrm,check:check,state:'live',inner:R-tube,hoop:!!d.hoop};
   scene.add(ring); rings.push(ring);
-  if(idx!==2&&idx!==6&&idx!==8&&idx!==13&&idx!==14){ var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,d.y,6), new THREE.MeshStandardMaterial({color:0x555c5f,roughness:.7}));
+  if(!d.noPole){ var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,d.y,6), new THREE.MeshStandardMaterial({color:0x555c5f,roughness:.7}));
   pole.position.set(d.x,d.y/2,d.z); scene.add(pole); }
 });
 function paintRings(){
@@ -2295,9 +2302,7 @@ var ANIMAL_SPOTS=[ /* Livestock Loop: fly low & close to each group */
   {name:'the sheep flock',x:-22,z:208,y:3},{name:'the east horses',x:205,z:128,y:3},
   {name:'the far south-east horses',x:332,z:298,y:3},{name:'the far cattle',x:382,z:428,y:3}
 ];
-var HOOP_SPOTS=[ /* Hoop Run: the west hoops + the far hoops, any order */
-  {x:-190,z:60,y:6},{x:-205,z:10,y:10},{x:-185,z:-35,y:4},{x:-215,z:-85,y:12}
-].concat(FAR_HOOPS.map(function(hp){ return {x:hp[0],z:hp[1],y:hp[2]}; }));
+var HOOP_SPOTS=WEST_HOOPS.concat(FAR_HOOPS).map(function(hp){ return {x:hp[0],z:hp[1],y:hp[2]}; }); /* Hoop Run: the 14 hoops, any order */
 var POND_VISIT=ALL_PONDS.map(function(p){ return {x:p.x,z:p.z,rx:p.rx,rz:p.rz}; });
 var POWER_SPOTS=(function(){ var arr=[]; for(var i=0;i<6;i++) arr.push({x:-200+i*72,z:262}); for(var j=0;j<6;j++) arr.push({x:232+j*72,z:262}); for(var k=0;k<8;k++) arr.push({x:-420+k*84,z:-640}); return arr; })();
 
@@ -2783,7 +2788,7 @@ document.getElementById('uiCycleBtn').addEventListener('click',function(){ cycle
 
 /* ================= CHALLENGES ================= */
 var CHALLENGES=[
-  {id:'ring-rush', emoji:'🏁', name:'Ring Rush', desc:'All 16 rings are lit at once — fly them in ANY order, near home and out in the far fields. One dives through the barn, three skim the ponds. Pure speed run.', meta:'16 rings • 3 min', par:130, timeLimit:180, unit:'rings'},
+  {id:'ring-rush', emoji:'🏁', name:'Ring Rush', desc:'All 30 rings are lit at once — the 16 course rings plus the 14 big hoops, fly them in ANY order, near home and out in the far fields. One dives through the barn, three skim the ponds. Pure speed run.', meta:'30 rings • 5 min', par:260, timeLimit:300, unit:'rings'},
   {id:'barnstormer', emoji:'🏚️', name:'Barnstormer', desc:'Blast clean through the red barn 3 times, in one door and out the other. Walls don\'t count — thread the doors!', meta:'3 barn passes • 75 sec', par:55, timeLimit:75, unit:'passes'},
   {id:'pond-skim', emoji:'💦', name:'Pond Skimmer', desc:'Get low and brave over the pond — stay under 8 ft above the water and rack up 12 seconds of skimming. Don\'t ditch!', meta:'12 sec low • 90 sec', par:60, timeLimit:90, unit:'sec low'},
   {id:'hay-slalom', emoji:'🌾', name:'Hay Bale Slalom', desc:'Weave the glowing gates floating over 6 hay bales, in order. Tight turns win — Cine mode is your friend here.', meta:'6 gates • 90 sec', par:55, timeLimit:90, unit:'gates'},
@@ -2823,7 +2828,7 @@ function paintSlalom(){
   slalomGates.forEach(function(g,i){
     if(i<activeChallenge.count){ g.material.color.set(0x2dd4a7); g.material.emissive.set(0x0a3d2c); }
     else if(i===activeChallenge.count){ g.material.color.set(0xff7a1a); g.material.emissive.set(0x662b00); }
-    else { g.material.color.set(0x8a9296); g.material.emissive.set(0x000000); }
+    else { g.material.color.set(0xffb020); g.material.emissive.set(0x3a2400); } /* upcoming gates read live-orange, current pulses brighter */
   });
 }
 var objectiveDismissed=false;
@@ -3003,14 +3008,8 @@ function updateChallenge(dt){
     });
     if(!activeChallenge) return;
   }
-  if(def.id==='hoop-run'){
-    HOOP_SPOTS.forEach(function(sp,i){
-      if(!activeChallenge||ac.extra.visited[i]) return;
-      var hv=new THREE.Vector3(sp.x,sp.y,sp.z);
-      if(pos.distanceTo(hv)<3.6){ ac.extra.visited[i]=true; ac.count++; score+=100; document.getElementById('score').textContent=score; beep(880,0.12,0.12); if(ac.count>=ac.needed){ updateChallengeHud(); completeChallenge(); } else toast('⭕ Hoop '+ac.count+' / '+ac.needed+'! +100'); }
-    });
-    if(!activeChallenge) return;
-  }
+  /* hoop-run counting lives in checkRings (v46): hoops are live rings, so
+     threading the opening counts the same in challenge and Free Fly */
   if(def.id==='power-patrol'){
     var altFt3=Math.max(0,pos.y-0.42)*3.28084;
     POWER_SPOTS.forEach(function(sp,i){
@@ -5416,9 +5415,12 @@ function updateDetails(dt){
   if(hourSaveT>6){ hourSaveT=0; try{ localStorage.setItem('cubHours',String(cub.hours||0)); }catch(e){} }
 }
 
-/* rings check shared by drone + Cub: centre sphere OR plane-crossing through
-   the hoop (edge passes count now — the old centre-only test made several
-   rings feel dead even flown clean through near the rim) */
+/* rings check shared by drone + Cub (v46): segment-plane intersection —
+   crossing the ring's plane anywhere inside the visual opening (disc radius
+   = inner radius x pulse scale) counts, at any speed, no tunneling. The old
+   centre-sphere is gone: hovering beside a ring no longer collects it, and
+   threading the rim always does. Teleports (Places/RTH/reset) jump >50 m in
+   a frame and are skipped so the segment can't collect rings en route. */
 var prevPos=new THREE.Vector3(0,0.42,0);
 function checkRings(){
   paintRings(); /* nearest/next state follows the aircraft every frame */
@@ -5430,25 +5432,30 @@ function checkRings(){
       r.scale.setScalar(1.06+np*0.12);
       r.material.emissiveIntensity=1.5+np*1.1;
       if(r.userData.halo){ r.userData.halo.scale.setScalar(1.08+np*0.16); r.userData.halo.material.opacity=0.65+np*0.35; }
-      if(r.userData.beam) r.userData.beam.material.opacity=0.26+np*0.24;
+      if(r.userData.beam) r.userData.beam.material.opacity=0.34+np*0.26;
     } else {
       r.scale.setScalar(1+Math.sin(ringPulse*4+ri)*0.05);
       if(r.userData.halo) r.userData.halo.scale.setScalar(1+Math.sin(ringPulse*4+ri)*0.09);
     }
-    var hit=pos.distanceTo(r.position)<2.7;
-    if(!hit){
+    var hit=false;
+    if(prevPos.distanceTo(pos)<50){
       var n=r.userData.normal;
       var dPrev=(prevPos.x-r.position.x)*n.x+(prevPos.y-r.position.y)*n.y+(prevPos.z-r.position.z)*n.z;
       var dCurr=(pos.x-r.position.x)*n.x+(pos.y-r.position.y)*n.y+(pos.z-r.position.z)*n.z;
-      if((dPrev>0)!==(dCurr>0)&&Math.abs(dPrev-dCurr)>0.0001){
+      if((dPrev>=0)!==(dCurr>=0)&&Math.abs(dPrev-dCurr)>0.0001){
         var t=dPrev/(dPrev-dCurr);
         var ix=prevPos.x+(pos.x-prevPos.x)*t, iy=prevPos.y+(pos.y-prevPos.y)*t, iz=prevPos.z+(pos.z-prevPos.z)*t;
-        if(Math.hypot(ix-r.position.x,iy-r.position.y,iz-r.position.z)<2.75) hit=true;
+        if(Math.hypot(ix-r.position.x,iy-r.position.y,iz-r.position.z)<=r.userData.inner*r.scale.x) hit=true;
       }
     }
     if(hit){
       ringCollected[ri]=true; ringsDone++; activeRing=ringsDone; score+=100; paintRings(); beep(880,0.14,0.13); setTimeout(function(){beep(1174,0.2,0.12);},110);
-      if(activeChallenge && activeChallenge.def.id==='ring-rush'){
+      if(activeChallenge && activeChallenge.def.id==='hoop-run' && r.userData.hoop){
+        activeChallenge.count++;
+        if(activeChallenge.count>=activeChallenge.needed){ document.getElementById('score').textContent=score; completeChallenge(); }
+        else toast('⭕ Hoop '+activeChallenge.count+' / '+activeChallenge.needed+'! +100');
+      }
+      else if(activeChallenge && activeChallenge.def.id==='ring-rush'){
         activeChallenge.count=ringsDone;
         if(ringsDone>=rings.length){ document.getElementById('score').textContent=score; completeChallenge(); }
         else toast('🏁 Ring '+ringsDone+' / '+rings.length+'! 🟢 nearest next — keep racing!');
