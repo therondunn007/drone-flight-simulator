@@ -775,7 +775,8 @@
      other opens. */
   body.cub-mode .hud-top .modes{display:none !important;}
   body.cub-mode #rthBtn,body.cub-mode #gimbalBtn,body.cub-mode #challengeBtn{display:none !important;}
-  body:not(.cub-mode) #gpsBtn{display:none !important;}
+  body:not(.cub-mode) #gpsBtn,body:not(.cub-mode) #autoRudderBtn{display:none !important;}
+  #autoRudderBtn.on{background:#2dd4a7;color:#06281e;border-color:transparent;}
   body:not(.cub-mode) #cubCtlToggle,body:not(.cub-mode) #cubControls,
   body:not(.cub-mode) #cubPanel,body:not(.cub-mode) #cubHud,
   body:not(.cub-mode) #cubStart,body:not(.cub-mode) #gpsUnit,
@@ -939,6 +940,7 @@
       <button class="btn" id="worldBtn" type="button" title="Switch world: Tennessee ⇄ Fantasy (same home strip)">🌍 Tennessee</button>
       <button class="btn" id="aircraftBtn" type="button">🚁 Drone</button>
       <button class="btn" id="gpsBtn" type="button">🛰️ GPS</button>
+      <button class="btn" id="autoRudderBtn" type="button" aria-pressed="false" title="Auto rudder: she coordinates her own turns and keeps the ball centred. Your rudder pedals still override it. Tap again for full manual rudder.">🧭 Auto rudder: OFF</button>
       <button class="btn" id="settingsBtn" type="button">⚙️ Settings</button>
       <button class="btn primary" id="takeoffBtn" type="button">⬆ Take off</button>
       <button class="btn" id="rthBtn" type="button">⌂ RTH</button>
@@ -1091,7 +1093,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v51</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v52</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1156,6 +1158,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
+        <div class="wn-item"><span class="wn-ver">v52</span><p>the Cub's outside was remodeled from <b>actual J-3 photos</b> — true lightning-bolt stripe, Piper bear on the tail, framed greenhouse windows, rounded rudder, faired struts and gear. New <b>🧭 Auto rudder</b> toggle in the ☰ Menu (Cub only): she coordinates her own turns and keeps the ball centred so you can just fly the stick — your rudder still overrides it, tap again for full manual. The country feels alive: <b>chimney smoke drifting with the wind, hawks circling thermals, pond ripples and fish jumps, waving flags, and a pickup driving the farm track</b> — clouds now drift with the real wind too. And the <b>landscape flicker is fixed</b>: the pond surface no longer bobs/pulses, ground layers no longer fight for depth, and the shadow camera glides instead of stepping.</p></div>
         <div class="wn-item"><span class="wn-ver">v51</span><p>the start screen is cleaned up — all the version notes that used to stack up in one long paragraph now live behind the <b>🆕 What's New</b> button in their own scrollable menu, newest first. The start card itself just says hello and gets you flying.</p></div>
         <div class="wn-item"><span class="wn-ver">v50</span><p>the Cub throttle moved off the left stick. There is now a <b>vertical throttle lever between the sticks</b> — drag it <b>all the way up for 100%, all the way down for 0%</b>, and it stays where you put it, with idle/cracked/full detents and a % readout. The left stick is <b>rudder only</b> now (sideways; up-down does nothing), the right stick still flies her, and the lever works at the same time as either stick. The checklist and OPTIONS sliders and W/S keys all stay in sync with it.</p></div>
         <div class="wn-item"><span class="wn-ver">v49</span><p>landscape checked end to end, folded and unfolded. Sideways on the cover screen the enlarged Garmin now fits the whole screen with its bezel keys in a side column (they used to clip off the bottom), the small Garmin no longer rides over the eye button, the radar parks clear of the stick and the dash, the Cub OPTIONS grid stays above the left stick, and the open menu clears both sticks. Unfolded sideways gets the big sticks it was missing. And the 🔄 Landscape button no longer errors: in the app it rotates natively, in a browser that can lock orientation it locks, and everywhere else it simply asks you to turn the phone — the layout adapts either way.</p></div>
@@ -1195,7 +1198,7 @@
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v51</span>
+        <span class="wn-pill">v52</span>
       </div>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -1923,11 +1926,11 @@ var track2=new THREE.Mesh(new THREE.PlaneGeometry(4,44), new THREE.MeshStandardM
 
 /* ---- pond / lake ---- */
 (function buildPond(){
-  var shore=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0xc2b088,roughness:1}));
+  var shore=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0xc2b088,roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
   shore.rotation.x=-Math.PI/2; shore.scale.set(POND.rx+3.5,POND.rz+3,1); shore.position.set(POND.x,0.03,POND.z); shore.receiveShadow=true; scene.add(shore);
-  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.03,metalness:0.42,transparent:true,opacity:0.94}));
+  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.08,metalness:0.25,transparent:true,opacity:0.96,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
   water.rotation.x=-Math.PI/2; water.scale.set(POND.rx,POND.rz,1); water.position.set(POND.x,0.07,POND.z); water.receiveShadow=true; scene.add(water); pondWater=water;
-  var deep=new THREE.Mesh(new THREE.CircleGeometry(1,28), new THREE.MeshStandardMaterial({color:0x2b6ea3,roughness:0.2,transparent:true,opacity:0.85}));
+  var deep=new THREE.Mesh(new THREE.CircleGeometry(1,28), new THREE.MeshStandardMaterial({color:0x2b6ea3,roughness:0.2,transparent:true,opacity:0.85,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
   deep.rotation.x=-Math.PI/2; deep.scale.set(POND.rx*0.55,POND.rz*0.55,1); deep.position.set(POND.x-2,0.085,POND.z+1); scene.add(deep);
   /* lily pads */
   for(var lp=0;lp<7;lp++){ var lily=new THREE.Mesh(new THREE.CircleGeometry(0.55+Math.random()*0.5,10), new THREE.MeshStandardMaterial({color:0x3e8e41,roughness:0.9})); lily.rotation.x=-Math.PI/2; var la=Math.random()*Math.PI*2, lr=Math.random()*0.6; lily.position.set(POND.x+Math.cos(la)*POND.rx*lr,0.1,POND.z+Math.sin(la)*POND.rz*lr); scene.add(lily); }
@@ -1944,7 +1947,7 @@ var track2=new THREE.Mesh(new THREE.PlaneGeometry(4,44), new THREE.MeshStandardM
   for(var dp=0;dp<4;dp++){ var post=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.8,6),dockMat); post.position.set(POND.x+POND.rx-2.5+(dp%2)*4.4,0.05,POND.z+3.1+Math.floor(dp/2)*1.8); scene.add(post); }
 })();
 /* runway / pad */
-var pad=new THREE.Mesh(new THREE.CircleGeometry(4.2,32), new THREE.MeshStandardMaterial({color:0x2e3436,roughness:.85})); pad.rotation.x=-Math.PI/2; pad.position.y=0.03; pad.receiveShadow=true; scene.add(pad);
+var pad=new THREE.Mesh(new THREE.CircleGeometry(4.2,32), new THREE.MeshStandardMaterial({color:0x2e3436,roughness:.85,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})); pad.rotation.x=-Math.PI/2; pad.position.y=0.03; pad.receiveShadow=true; scene.add(pad);
 var padRing=new THREE.Mesh(new THREE.RingGeometry(3.4,3.85,32), new THREE.MeshBasicMaterial({color:0xff7a1a,side:THREE.DoubleSide})); padRing.rotation.x=-Math.PI/2; padRing.position.y=0.045; scene.add(padRing);
 var hBar1=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.55), new THREE.MeshBasicMaterial({color:0xffffff})); hBar1.rotation.x=-Math.PI/2; hBar1.position.y=0.05; scene.add(hBar1);
 var hBar2=hBar1.clone(); hBar2.rotation.z=Math.PI/2; scene.add(hBar2); hBar2.position.y=0.05;
@@ -1956,7 +1959,7 @@ var windsock=null; /* {group, cone} — updated in the main loop from windX/wind
 (function buildStrip(){
   var g=new THREE.Group(); g.position.set(STRIP.x,0,STRIP.z); scene.add(g);
   function flat(w,d,color,y,x,z,op){
-    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:color,roughness:1,transparent:op!==undefined,opacity:op===undefined?1:op}));
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:color,roughness:1,transparent:op!==undefined,opacity:op===undefined?1:op,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})); /* v52: strip layers win depth cleanly, no z-fight flicker */
     m.rotation.x=-Math.PI/2; m.position.set(x||0,y,z||0); m.receiveShadow=true; g.add(m); return m;
   }
   flat(STRIP.len+80,STRIP.wid+34,0x5f8f45,0.018,0,0);              /* mowed surround */
@@ -2153,15 +2156,15 @@ var fenceSegs=[]; /* {x1,z1,x2,z2} — fences are solid: flying into one hurts (
 
 /* ---- SECOND POND in the expanded field ---- */
 (function buildPond2(){
-  var shore=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0xc2b088,roughness:1})); shore.rotation.x=-Math.PI/2; shore.scale.set(POND2.rx+3.5,POND2.rz+3,1); shore.position.set(POND2.x,0.03,POND2.z); shore.receiveShadow=true; scene.add(shore);
-  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.03,metalness:0.42,transparent:true,opacity:0.94})); water.rotation.x=-Math.PI/2; water.scale.set(POND2.rx,POND2.rz,1); water.position.set(POND2.x,0.07,POND2.z); scene.add(water);
+  var shore=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0xc2b088,roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})); shore.rotation.x=-Math.PI/2; shore.scale.set(POND2.rx+3.5,POND2.rz+3,1); shore.position.set(POND2.x,0.03,POND2.z); shore.receiveShadow=true; scene.add(shore);
+  var water=new THREE.Mesh(new THREE.CircleGeometry(1,36), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.08,metalness:0.25,transparent:true,opacity:0.96,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); water.rotation.x=-Math.PI/2; water.scale.set(POND2.rx,POND2.rz,1); water.position.set(POND2.x,0.07,POND2.z); scene.add(water);
   for(var rk=0;rk<16;rk++){ var ra=rk/16*Math.PI*2; var rock=new THREE.Mesh(new THREE.DodecahedronGeometry(0.4+Math.random()*0.4), new THREE.MeshStandardMaterial({color:0x8d9291,roughness:1,flatShading:true})); rock.position.set(POND2.x+Math.cos(ra)*(POND2.rx+1.5),0.22,POND2.z+Math.sin(ra)*(POND2.rz+1.3)); rock.castShadow=true; scene.add(rock); }
 })();
 
 /* ---- THIRD & FOURTH PONDS in the far fields of the doubled-again board ---- */
 [POND3,POND4].forEach(function(PD){
-  var shore=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0xb3a37f,roughness:1})); shore.rotation.x=-Math.PI/2; shore.scale.set(PD.rx+4,PD.rz+3.4,1); shore.position.set(PD.x,0.03,PD.z); shore.receiveShadow=true; scene.add(shore);
-  var water=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.03,metalness:0.42,transparent:true,opacity:0.94})); water.rotation.x=-Math.PI/2; water.scale.set(PD.rx,PD.rz,1); water.position.set(PD.x,0.07,PD.z); water.receiveShadow=true; scene.add(water);
+  var shore=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0xb3a37f,roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})); shore.rotation.x=-Math.PI/2; shore.scale.set(PD.rx+4,PD.rz+3.4,1); shore.position.set(PD.x,0.03,PD.z); shore.receiveShadow=true; scene.add(shore);
+  var water=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0x3d6d8c,roughness:0.08,metalness:0.25,transparent:true,opacity:0.96,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); water.rotation.x=-Math.PI/2; water.scale.set(PD.rx,PD.rz,1); water.position.set(PD.x,0.07,PD.z); water.receiveShadow=true; scene.add(water);
   var deep=new THREE.Mesh(new THREE.CircleGeometry(1,30), new THREE.MeshStandardMaterial({color:0x2e5468,roughness:0.18,transparent:true,opacity:0.85})); deep.rotation.x=-Math.PI/2; deep.scale.set(PD.rx*0.55,PD.rz*0.55,1); deep.position.set(PD.x-3,0.085,PD.z+2); scene.add(deep);
   var rockMat2=new THREE.MeshStandardMaterial({color:0x878d8a,roughness:1,flatShading:true});
   var reedMat2=new THREE.MeshStandardMaterial({color:0x55793d,roughness:1});
@@ -3298,6 +3301,18 @@ paintWorldUI();
 document.getElementById('placesCloseBtn').addEventListener('click',closePlaces);
 document.getElementById('placesPanel').addEventListener('click',function(e){ if(e.target===this) closePlaces(); });
 document.getElementById('aircraftBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); setMenuOpen(false,true); setAircraft(aircraft==='cub'?'drone':'cub'); });
+/* v52 auto rudder (Theron): menu toggle, Cub only, persists per device.
+   Default OFF — realism preserved until he asks for easy. */
+var autoRudder=false; try{ autoRudder=localStorage.getItem('cubAutoRudder')==='1'; }catch(e){}
+function paintAutoRudder(){ var b=document.getElementById('autoRudderBtn'); if(!b) return;
+  b.textContent='🧭 Auto rudder: '+(autoRudder?'ON':'OFF');
+  b.classList.toggle('on',autoRudder); b.setAttribute('aria-pressed',autoRudder?'true':'false'); }
+document.getElementById('autoRudderBtn').addEventListener('click',function(){ initAudio();
+  autoRudder=!autoRudder;
+  try{ localStorage.setItem('cubAutoRudder',autoRudder?'1':'0'); }catch(e){}
+  paintAutoRudder();
+  toast(autoRudder?'🧭 Auto rudder ON — she coordinates her own turns, ball centred. Your pedals still override.':'🧭 Auto rudder OFF — full manual rudder, coordinate her yourself',3200); });
+paintAutoRudder();
 document.getElementById('gpsBtn').addEventListener('click',function(){
   initAudio(); gpsOn=!gpsOn;
   var u=document.getElementById('gpsUnit');
@@ -4062,12 +4077,37 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
     trim(new THREE.BoxGeometry(1.02,0.07,0.09),yellowTop,0,0.99,0.22);              /* rear header */
     trim(new THREE.BoxGeometry(0.8,0.3,0.05),wallMat,0,0.3,0.42);                   /* rear bulkhead low */
   })();
-  /* bold black lightning stripe, nose to tail, both sides */
-  [-1,1].forEach(function(side){
-    var s1=part(new THREE.BoxGeometry(0.04,0.22,2.9),black,side*0.4,-0.04,-1.15); s1.rotation.x=0.09;
-    var s2=part(new THREE.BoxGeometry(0.04,0.18,2.7),black,side*0.29,0.14,1.75); s2.rotation.x=-0.17;
-    var s3=part(new THREE.BoxGeometry(0.04,0.3,0.7),black,side*0.16,0.3,3.0); s3.rotation.x=-0.3;
-  });
+  /* v52 photo pass: the real J-3 lightning bolt — a black zigzag that
+     runs level along the cabin, kicks down behind the door, then sweeps
+     up the rear fuselage into the fin. Drawn as one canvas decal per
+     side so the bolt has its true sharp kink (photos: AOPA/Smithsonian
+     J-3s), hugging the taper in three angled segments. */
+  (function(){
+    var cv=document.createElement('canvas'); cv.width=1024; cv.height=128;
+    var cx=cv.getContext('2d'); cx.clearRect(0,0,1024,128); cx.fillStyle='#141414';
+    cx.beginPath();
+    cx.moveTo(0,44); cx.lineTo(430,44); cx.lineTo(505,96); cx.lineTo(560,96);
+    cx.lineTo(700,40); cx.lineTo(1024,6); cx.lineTo(1024,34); cx.lineTo(715,72);
+    cx.lineTo(585,122); cx.lineTo(520,122); cx.lineTo(445,74); cx.lineTo(0,74);
+    cx.closePath(); cx.fill();
+    var tex=new THREE.CanvasTexture(cv); tex.anisotropy=8;
+    if('colorSpace' in tex&&THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
+    [-1,1].forEach(function(side){
+      var seg=[[0.415,-0.02,-1.55,2.5],[0.345,0.06,0.75,2.2],[0.21,0.26,2.55,1.7]];
+      seg.forEach(function(sg,i){
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(sg[3],0.34),
+          new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,
+            polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+        m.material.map=tex.clone(); m.material.map.needsUpdate=true;
+        m.material.map.repeat.set(sg[3]/6.4,1);
+        m.material.map.offset.set([0,0.39,0.73][i],0);
+        m.material.map.wrapS=THREE.ClampToEdgeWrapping;
+        m.position.set(side*sg[0],sg[1],sg[2]); m.rotation.y=side*Math.PI/2;
+        if(side<0) m.scale.x=-1;
+        m.renderOrder=2; inner.add(m);
+      });
+    });
+  })();
   /* high wing with dihedral, rounded leading edge, centre section, tips */
   cubCockpitHide.push(part(new THREE.BoxGeometry(1.05,0.15,1.66),yellowTop,0,0.99,-0.62)); /* centre section */
   [-1,1].forEach(function(side){
@@ -4214,6 +4254,49 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
     var ss2=part(new THREE.CylinderGeometry(0.012,0.012,0.5,5),steel,side*0.14,-0.42,3.45);
     ss2.rotation.z=side*0.55; ss2.rotation.x=0.4;
   });
+  /* v52 photo details: Piper bear logo on both fin sides (the little
+     black bear every factory J-3 wore), window frames dividing the
+     greenhouse into real panes, faired lift struts, gear leg fairings,
+     black wing-walk root strips. */
+  (function(){
+    var cv=document.createElement('canvas'); cv.width=256; cv.height=256;
+    var cx=cv.getContext('2d'); cx.clearRect(0,0,256,256); cx.fillStyle='#141414';
+    /* simple standing-bear silhouette, profile */
+    cx.beginPath();
+    cx.ellipse(128,140,62,74,0,0,7); cx.fill();
+    cx.beginPath(); cx.arc(128,58,36,0,7); cx.fill();
+    cx.beginPath(); cx.arc(100,32,13,0,7); cx.arc(156,32,13,0,7); cx.fill();
+    cx.beginPath(); cx.ellipse(128,76,20,14,0,0,7); cx.fill();
+    cx.fillRect(82,196,26,44); cx.fillRect(148,196,26,44);
+    cx.beginPath(); cx.ellipse(66,150,16,44,0.35,0,7); cx.fill();
+    cx.beginPath(); cx.ellipse(190,150,16,44,-0.35,0,7); cx.fill();
+    var tex=new THREE.CanvasTexture(cv); tex.anisotropy=8;
+    if('colorSpace' in tex&&THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
+    [-1,1].forEach(function(side){
+      var m=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.42),
+        new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,
+          polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+      m.position.set(side*0.055,1.02,3.05); m.rotation.y=side*Math.PI/2;
+      if(side<0) m.scale.x=-1;
+      m.renderOrder=2; inner.add(m);
+    });
+  })();
+  [-1,1].forEach(function(side){
+    /* window pane frames: verticals + sill/header rails on the glass band */
+    [-1.38,-0.95,-0.15,0.28].forEach(function(pz){
+      part(new THREE.BoxGeometry(0.03,0.5,0.045),black,side*0.47,0.64,pz); });
+    part(new THREE.BoxGeometry(0.03,0.045,1.72),black,side*0.47,0.88,-0.55);
+    part(new THREE.BoxGeometry(0.03,0.045,1.72),black,side*0.47,0.4,-0.55);
+    /* faired gear legs (streamlined cuffs, as in photos) */
+    var cuff=part(new THREE.BoxGeometry(0.13,1.05,0.3),yellowTop,side*0.72,-0.95,-1.42);
+    cuff.rotation.z=side*0.4;
+    /* black wing-walk strip at the root */
+    var walk=part(new THREE.BoxGeometry(0.55,0.02,0.7),black,side*0.78,1.08,-0.25);
+    walk.rotation.z=side*0.038;
+  });
+  /* rounded rudder trailing edge cap */
+  var rudCap=part(new THREE.SphereGeometry(0.34,10,8),yellow,0,0.42,0.62,cubRudderMesh);
+  rudCap.scale.set(0.13,1.5,0.9);
   /* trim tab outline on the elevator + rudder horn */
   part(new THREE.BoxGeometry(0.9,0.02,0.3),yellowDark,-0.8,0.045,0.34,cubElevMesh);
   part(new THREE.BoxGeometry(0.16,0.05,0.1),steel,0,0.1,-0.05,cubRudderMesh);
@@ -4464,6 +4547,20 @@ function cubStep(dt,inp){
      left and it could never be centred — exactly what Theron reported. */
   var pFacBall=effPower*clamp(1-iasMph/72,0,1);
   var slip=effPower*clamp(1-V/28,0,1); /* prop slipstream over the wing root */
+  /* v52 auto rudder: solve the rudder that zeroes sideslip in the beta
+     model below (betaTarget = rud*0.20 - sin(phi)*0.11 - ail*0.05
+     - pFacBall*0.17), so turns stay coordinated and the ball centred
+     through bank, aileron entry and climb power. Airborne only (ground
+     steering/takeoff swing stay manual), never in a spin (PARE is
+     yours), and manual pedal input blends over the top — push rudder
+     and she slips/skids exactly as commanded. */
+  cub.autoRud=0;
+  if(typeof autoRudder!=='undefined'&&autoRudder&&!cub.onGround&&cub.spin<0.05){
+    var autoNeed=clamp((Math.sin(cub.phi)*0.11+ailIn*0.05+pFacBall*0.17)/0.20,-1,1);
+    cub.autoRud=autoNeed;
+    rudIn=clamp(autoNeed+rudIn*(1-Math.abs(autoNeed)*0.55),-1,1);
+    cub.rudEff=rudIn;
+  } else cub.rudEff=rudIn;
   var alphaStall=15+3.0*slip;          /* power-on stall breaks later and slower */
   var CL, stalled=false;
   if(alphaDeg>alphaStall){ CL=Math.max(0.65,0.25+0.105*alphaStall-(alphaDeg-alphaStall)*0.07); stalled=!cub.onGround; }
@@ -4824,7 +4921,7 @@ function cubStep(dt,inp){
      Inputs: elev>0 = stick pulled back, ail>0 = stick right, rud>0 = right rudder.
      Pull -> elevator TE up; stick right -> right aileron TE up, left TE down;
      right rudder -> rudder TE right. */
-  if(cubRudderMesh) cubRudderMesh.rotation.y=inp.rud*0.45;
+  if(cubRudderMesh) cubRudderMesh.rotation.y=((typeof autoRudder!=='undefined'&&autoRudder&&cub.rudEff!==undefined)?cub.rudEff:inp.rud)*0.45; /* v52: surface shows auto-rudder deflection too */
   if(cubElevMesh) cubElevMesh.rotation.x=-inp.elev*0.4;
   if(cubAilL) cubAilL.rotation.x=inp.ail*0.4;
   if(cubAilR) cubAilR.rotation.x=-inp.ail*0.4;
@@ -5695,6 +5792,124 @@ var birds=[], birdState={mode:'ground',t:0};
     scene.add(b); birds.push(b);
   }
 })();
+/* ===== v52 LIFE PACK (Theron: scenery more realistic + fun little
+   interactive elements like the wind-blown birds/clouds) =====
+   Perf-safe: ~40 small meshes, one particle pool reused. Everything
+   answers the same windX/windZ the windsock flies. */
+var lifeT=0, smokeAcc=0, fishT=4;
+var hawks=[];
+(function makeHawks(){ /* thermal hawks: flat wings, slow circles, drift downwind then reset upwind */
+  var mat=new THREE.MeshBasicMaterial({color:0x3a2c20,side:THREE.DoubleSide});
+  for(var i=0;i<5;i++){
+    var h=new THREE.Group();
+    var bd=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.85,6),mat); bd.rotation.x=Math.PI/2; h.add(bd);
+    [-1,1].forEach(function(side){
+      var w=new THREE.Mesh(new THREE.PlaneGeometry(1.35,0.34),mat);
+      w.position.x=side*0.72; w.rotation.z=side*0.13; /* shallow dihedral, soaring */
+      w.rotation.x=-Math.PI/2+0.12; h.add(w);
+    });
+    var tail=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.34),mat);
+    tail.position.z=0.52; tail.rotation.x=-Math.PI/2; h.add(tail);
+    h.userData={cx:-260+i*150,cz:-340+(i%3)*230,r:34+i*9,alt:85+i*22,ph:i*1.37,sp:0.11+ (i%3)*0.02};
+    scene.add(h); hawks.push(h);
+  }
+})();
+var ripples=[];
+(function makeRipples(){ /* pond ripples: smooth expanding rings, fish-jump splashes */
+  ALL_PONDS.forEach(function(pd,pi){
+    for(var i=0;i<3;i++){
+      var r=new THREE.Mesh(new THREE.RingGeometry(0.92,1,26),
+        new THREE.MeshBasicMaterial({color:0xdff2ff,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+      r.rotation.x=-Math.PI/2;
+      r.position.set(pd.x+(Math.random()-0.5)*pd.rx,pd===POND?0.1:0.1,pd.z+(Math.random()-0.5)*pd.rz);
+      r.renderOrder=3; r.userData={pd:pd,ph:Math.random(),sp:0.16+Math.random()*0.1};
+      scene.add(r); ripples.push(r);
+    }
+  });
+})();
+var flags=[];
+(function makeFlags(){ /* waving flags at strip + barn, stream with the wind */
+  [[STRIP.x-STRIP.len/2+18,STRIP.z-16,0xff7a1a],[BARN.x+16,BARN.z+14,0x2e6ea8],[228+9,168+8,0xc94f30]].forEach(function(fp){
+    var g=new THREE.Group(); g.position.set(fp[0],0,fp[1]); scene.add(g);
+    var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,6.4,7),
+      new THREE.MeshStandardMaterial({color:0xd8d8d8,roughness:0.4,metalness:0.6}));
+    pole.position.y=3.2; pole.castShadow=true; g.add(pole);
+    var segs=[];
+    for(var i=0;i<4;i++){
+      var seg=new THREE.Mesh(new THREE.PlaneGeometry(0.55,0.85),
+        new THREE.MeshStandardMaterial({color:fp[2],roughness:0.85,side:THREE.DoubleSide}));
+      seg.position.set(0.28+i*0.55,5.9,0); g.add(seg); segs.push(seg);
+    }
+    flags.push({g:g,segs:segs,ph:Math.random()*6.28});
+  });
+})();
+var farmTruck=null;
+(function makeFarmTruck(){ /* pickup driving the farm track loop, dust behind */
+  var g=new THREE.Group(); scene.add(g);
+  var red=new THREE.MeshStandardMaterial({color:0xa83a2e,roughness:0.45,metalness:0.3});
+  var tyreM=new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:1});
+  function bx(w,h,d,mat,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.castShadow=true; g.add(m); return m; }
+  bx(1.9,0.85,4.6,red,0,0.95,0); bx(1.8,0.85,2.0,new THREE.MeshStandardMaterial({color:0x2f3a42,roughness:0.25,metalness:0.3}),0,1.78,-0.4);
+  bx(1.86,0.7,1.7,red,0,1.35,1.55);
+  [[-1,-1.5],[1,-1.5],[-1,1.5],[1,1.5]].forEach(function(wp){
+    var w=new THREE.Mesh(new THREE.CylinderGeometry(0.48,0.48,0.3,12),tyreM);
+    w.rotation.z=Math.PI/2; w.position.set(wp[0],0.48,wp[1]); g.add(w); });
+  [-0.6,0.6].forEach(function(hx){
+    var hl=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,7),
+      new THREE.MeshBasicMaterial({color:0xfff2b0}));
+    hl.position.set(hx,1.0,-2.32); g.add(hl); });
+  farmTruck={g:g,t:Math.random()};
+})();
+function updateLife(dt){
+  lifeT+=dt;
+  /* chimney smoke from the farmhouse, bent by the wind */
+  smokeAcc+=dt*7;
+  while(smokeAcc>1){ smokeAcc-=1;
+    spawnP(232.5+(Math.random()-0.5)*0.4,8.4,164.5+(Math.random()-0.5)*0.4,
+      windX*0.75+(Math.random()-0.5)*0.3,1.5+Math.random()*0.7,windZ*0.75+(Math.random()-0.5)*0.3,
+      3.2+Math.random()*2.2,0.82,0.84,0.86);
+  }
+  hawks.forEach(function(h){
+    var u=h.userData; u.cx+=windX*dt*0.55; u.cz+=windZ*dt*0.55;
+    if(u.cx>900)u.cx=-900; if(u.cx<-900)u.cx=900; if(u.cz>900)u.cz=-900; if(u.cz<-900)u.cz=900;
+    var a=lifeT*u.sp+u.ph;
+    h.position.set(u.cx+Math.cos(a)*u.r,u.alt+Math.sin(lifeT*0.24+u.ph)*4,u.cz+Math.sin(a)*u.r);
+    h.rotation.set(0,-a,0.32); /* banked into the circle */
+  });
+  ripples.forEach(function(r){
+    var u=r.userData; u.ph+=dt*u.sp; if(u.ph>1){ u.ph=0;
+      r.position.x=u.pd.x+(Math.random()-0.5)*u.pd.rx*1.2;
+      r.position.z=u.pd.z+(Math.random()-0.5)*u.pd.rz*1.2; }
+    var sc=0.6+u.ph*3.4; r.scale.set(sc,sc,1);
+    r.material.opacity=0.34*(1-u.ph)*Math.min(1,u.ph*6);
+  });
+  fishT-=dt;
+  if(fishT<0){ fishT=3+Math.random()*6;
+    var pd=ALL_PONDS[(Math.random()*ALL_PONDS.length)|0];
+    var fx=pd.x+(Math.random()-0.5)*pd.rx, fz=pd.z+(Math.random()-0.5)*pd.rz;
+    for(var i=0;i<9;i++) spawnP(fx,0.18,fz,(Math.random()-0.5)*1.6,1.2+Math.random()*1.4,(Math.random()-0.5)*1.6,
+      0.55+Math.random()*0.3,0.75,0.88,0.95);
+  }
+  flags.forEach(function(f){
+    f.g.rotation.y=Math.atan2(-windZ,windX);
+    var mag=clamp(Math.hypot(windX,windZ)/4,0.25,1.4);
+    f.segs.forEach(function(seg,i){
+      seg.rotation.y=Math.sin(lifeT*(4+mag*3)+f.ph-i*0.85)*0.38*mag;
+      seg.position.y=5.9-Math.max(0,0.55-mag*0.4)*i*0.32; /* droop when calm */
+    });
+  });
+  if(farmTruck){
+    farmTruck.t=(farmTruck.t+dt*0.008)%1;
+    var tt=farmTruck.t*Math.PI*2;
+    var tx=Math.cos(tt)*300, tz=210+Math.sin(tt)*150;
+    var nx=Math.cos(tt+0.01)*300, nz=210+Math.sin(tt+0.01)*150;
+    farmTruck.g.position.set(tx,groundYAt(tx,tz),tz);
+    farmTruck.g.rotation.y=Math.atan2(-(nx-tx),-(nz-tz));
+    if(Math.random()<dt*9) spawnP(tx,groundYAt(tx,tz)+0.35,tz,
+      (Math.random()-0.5)*0.8,0.5+Math.random()*0.6,(Math.random()-0.5)*0.8,
+      0.9+Math.random()*0.7,0.72,0.64,0.48);
+  }
+}
 var detailT=0, dustAcc=0, hourSaveT=0;
 function updateDetails(dt){
   for(var i=0;i<PMAX;i++){ if(pLife[i]<=0) continue; pLife[i]-=dt;
@@ -5748,6 +5963,7 @@ function updateDetails(dt){
       u.wl.rotation.z=0.9; u.wr.rotation.z=-0.9;
     }
   });
+  updateLife(dt);
   hourSaveT+=dt;
   if(hourSaveT>6){ hourSaveT=0; try{ localStorage.setItem('cubHours',String(cub.hours||0)); }catch(e){} }
 }
@@ -6205,7 +6421,7 @@ function animate(){
     }
 
     /* clouds drift + pond shimmer */
-    clouds.forEach(function(cl,i){ cl.position.x+=dt*(0.6+i*0.07); var lim=(cl.position.y>200)?92000:920; if(cl.position.x>lim) cl.position.x=-lim; });
+    clouds.forEach(function(cl,i){ var cs=(cl.position.y>200)?6:0.55; cl.position.x+=(windX*cs+0.25)*dt; cl.position.z+=windZ*cs*dt; var lim=(cl.position.y>200)?92000:920; if(cl.position.x>lim)cl.position.x=-lim; if(cl.position.x<-lim)cl.position.x=lim; if(cl.position.z>lim)cl.position.z=-lim; if(cl.position.z<-lim)cl.position.z=lim; }); /* v52: clouds ride the real wind vector */
     /* farm life animation — swishing tails, grazing heads, spinning windmill */
     horseParts.forEach(function(hp,i){ if(hp.tail) hp.tail.rotation.z=Math.sin(simTime*2.2+hp.phase)*0.28;
       var lookUp=0; /* horses look up at a low pass */
@@ -6215,13 +6431,15 @@ function animate(){
         else { hp.head.rotation.x=hp.neckBase-hp.lookSm*0.4; hp.head.rotation.y=Math.sin(simTime*0.5+hp.phase)*0.12; } } });
     updateDetails(dt);
     if(windmillRotor) windmillRotor.rotation.z+=dt*1.4;
-    if(pondWater){ pondWater.position.y=0.07+Math.sin(ringPulse*1.4)*0.015; pondWater.material.opacity=0.9+Math.sin(ringPulse*2.2)*0.05; }
+    /* v52 flicker fix: pond surface used to bob ±1.5cm and pulse opacity every frame — visible shimmer/flicker. Water sits still now. */
     sun.position.set(pos.x+40,pos.y+60,pos.z+25); sun.target.position.copy(pos);
     /* v30: shadow camera tightens near the ground so the Cub's wheels and
        gear cast a crisp, dark shadow that anchors her to the strip;
        it widens with altitude for scenery shadows from cruise. */
-    var shRad=clamp(26+Math.max(0,pos.y-curGroundY)*0.55,26,85);
-    if(Math.abs(sun.shadow.camera.right-shRad)/shRad>0.12){
+    var shRadT=clamp(26+Math.max(0,pos.y-curGroundY)*0.55,26,85);
+    window.__shRad=(window.__shRad===undefined)?shRadT:window.__shRad+(shRadT-window.__shRad)*Math.min(1,dt*1.5); /* v52: glide — stepped shadow radius popped/flickered scenery shadows */
+    var shRad=window.__shRad;
+    if(Math.abs(sun.shadow.camera.right-shRad)>0.02){
       sun.shadow.camera.left=-shRad; sun.shadow.camera.right=shRad;
       sun.shadow.camera.top=shRad; sun.shadow.camera.bottom=-shRad;
       sun.shadow.camera.updateProjectionMatrix();
@@ -6240,7 +6458,8 @@ function animate(){
        active view so the aircraft can never be near-clipped, while
        still stretching with altitude for depth precision. */
     var camDistNow=(aircraft==='cub'&&cub.outside)?8.6:(camMode===1?0.6:(aircraft==='cub'?(camMode===2?42:24):(camMode===2?15.5:9.2)));
-    var wantNear=clamp(Math.min(altForFog*0.02,camDistNow*0.22),0.08,9.5), wantFar=fogFar*1.6+2000;
+    var nearFloor=(aircraft==='cub'&&!cub.outside&&camMode===1)?0.08:0.55; /* v52: chase/outside never need a 8cm near plane — it starved depth precision and coplanar ground layers z-fought (pond/landscape flicker) */
+    var wantNear=clamp(Math.min(Math.max(altForFog*0.02,nearFloor),camDistNow*0.22),0.08,9.5), wantFar=fogFar*1.18+1200;
     if(Math.abs(camera.near-wantNear)/wantNear>0.35||Math.abs(camera.far-wantFar)/wantFar>0.35){
       camera.near=wantNear; camera.far=wantFar; camera.updateProjectionMatrix();
     }
