@@ -627,6 +627,30 @@
   @media (orientation:landscape) and (max-height:500px){
     #cubPanel{width:min(60vw,540px);}
   }
+
+  /* ================= v38 THROTTLE SLIDER + FULLSCREEN GUARD =================
+     Theron (unfolded screenshots): at the nose the sticks are hidden, so
+     the old tap-to-crack throttle button gave NO way to reach FULL —
+     a flooded engine could not be cleared. Step 3 is now a real slider
+     (IDLE / CRACKED / FULL detents + fine adjust), and the OPTIONS panel
+     carries the same slider in flight, both synced with cub.thr and the
+     left stick. Fullscreen requests that the browser refuses (in-app
+     browsers) no longer surface as the red error banner. */
+  #cubThrottleStep{grid-column:1/-1;display:block;width:100%;margin-top:0;border-radius:11px;border:1.5px solid rgba(245,197,24,.55);background:rgba(245,197,24,.10);color:#ffe9a8;font-weight:900;font-size:13px;line-height:1.25;padding:7px 10px 5px;text-align:center;}
+  #cubThrottleStep.done{background:rgba(47,191,113,.25);border-color:rgba(47,191,113,.85);color:#b9ffd6;}
+  #cubThrottleStep.next{border-color:#fff2b0;box-shadow:0 0 0 2px rgba(245,197,24,.55),0 0 14px rgba(245,197,24,.45);}
+  #cubThrottleStep .st{display:block;font-size:15px;letter-spacing:.04em;margin-top:2px;}
+  .thr-slider{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;touch-action:none;margin:2px 0 0;}
+  .thr-slider::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#2dd4a7 0,#f5c518 12%,#e2574c 100%);border:1px solid rgba(255,255,255,.35);}
+  .thr-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff7dd;border:3px solid #17130a;box-shadow:0 2px 8px rgba(0,0,0,.55);}
+  .thr-slider::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#2dd4a7 0,#f5c518 12%,#e2574c 100%);border:1px solid rgba(255,255,255,.35);}
+  .thr-slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff7dd;border:3px solid #17130a;box-shadow:0 2px 8px rgba(0,0,0,.55);}
+  .thr-detents{display:flex;justify-content:space-between;font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--muted);padding:0 2px;}
+  .thr-detents b{color:#ffe9a8;}
+  #cubThrCtl{display:flex;flex-direction:column;gap:2px;min-width:150px;padding:6px 8px 4px;border-radius:11px;border:1.5px solid rgba(245,197,24,.55);background:rgba(245,197,24,.10);color:#ffe9a8;font-weight:900;font-size:12px;text-align:center;}
+  #cubThrCtl .thr-slider{height:30px;}
+  body.gps-big.cub-ctl-open.cub-mode #cubThrCtl{min-width:104px;font-size:10px;}
+  @media (orientation:landscape) and (max-height:500px){ #cubThrCtl{grid-column:1/-1;} }
 </style>
 </head>
 <body>
@@ -725,7 +749,8 @@
 
   <button id="cubCtlToggle" type="button" aria-expanded="false" aria-controls="cubControls" aria-label="Cub options menu — brakes, trim, carb heat, mags, door, Kollsman. Tap to open" title="Cub options: tap to open / close">🛩️<small>OPTIONS</small></button>
 
-  <div id="cubControls" aria-label="Cub options: view, heel brakes, trim crank, carb heat, mags, door, Kollsman">
+  <div id="cubControls" aria-label="Cub options: throttle, view, heel brakes, trim crank, carb heat, mags, door, Kollsman">
+    <div id="cubThrCtl">🎚️ THROTTLE <span id="cubThrCtlPct">0%</span><input class="thr-slider" id="cubThrSlider2" type="range" min="0" max="100" step="1" value="0" aria-label="Throttle slider"><div class="thr-detents"><span>IDLE</span><b>CRACKED</b><span>FULL</span></div></div>
     <button id="cubCamBtn" type="button">📷 CHASE<small>COCKPIT ⇄ CHASE</small></button>
     <button id="cubBrakeBtn" type="button" aria-pressed="false">🛑 BRAKE<small>TAP = SET · HOLD = BRAKE</small></button>
     <button id="cubTrimUpBtn" type="button">↟ TRIM +<small>NOSE-UP CRANK</small></button>
@@ -742,7 +767,7 @@
     <div id="cubStartSteps">
       <button id="cubFuelBtn" type="button">1 · ⛽ FUEL VALVE<span class="st">OFF — tap for ON</span></button>
       <button id="cubPrimeBtn" type="button">2 · 💧 PRIMER — tap to pump<span class="st">0 pumps (cold: 2–3)</span></button>
-      <button id="cubThrottleStep" type="button">3 · 🎚️ THROTTLE — tap to crack it<span class="st">IDLE</span></button>
+      <div id="cubThrottleStep">3 · 🎚️ THROTTLE — slide it<span class="st" id="cubThrState">IDLE · 0%</span><input class="thr-slider" id="cubThrSlider" type="range" min="0" max="100" step="1" value="0" aria-label="Throttle: idle, cracked for starting, full to clear a flooded engine"><div class="thr-detents"><span>IDLE</span><b>CRACKED</b><span>FULL</span></div></div>
       <button id="cubMagsBtn" type="button">4 · 🧲 MAG SWITCH — tap to turn<span class="st">OFF</span></button>
     </div>
     <button id="cubSwingBtn" class="swing" type="button">5 · 🌀 SWING THE PROP!</button>
@@ -802,7 +827,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v37</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v38</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -864,7 +889,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v38:</b> a real throttle slider where you need it — in the hand-prop checklist (slide to CRACKED to start, FULL to clear a flood, IDLE to shut her down) and in the Cub OPTIONS panel in flight, synced with the left stick. No more red fullscreen error in browsers that cannot do fullscreen. And the slip ball behaves: centred in coordinated cruise, and on takeoff/climb she asks for right rudder against torque/P-factor — step on it and the ball centres. <b>v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -909,7 +934,12 @@
 var errBox=document.getElementById('err');
 function showErr(m){ errBox.style.display='block'; errBox.textContent='Something went wrong:\n'+m; }
 window.onerror=function(msg,src,line){ showErr(msg+' (line '+line+')'); };
-window.addEventListener('unhandledrejection',function(e){ showErr(String(e.reason&&e.reason.message||e.reason)); });
+window.addEventListener('unhandledrejection',function(e){
+  var m=String(e.reason&&e.reason.message||e.reason);
+  /* v38: a refused fullscreen/orientation request is not an error —
+     in-app browsers reject it and it used to paint the red banner */
+  if(/fullscreen|full-screen|orientation/i.test(m)){ if(e.preventDefault) e.preventDefault(); return; }
+  showErr(m); });
 
 var started=false, soundOn=true, audioCtx=null, humOsc=null, humOsc2=null, humGain=null, humFilter=null, humOsc2Gain=null, noiseGain=null, noiseFilter=null;
 /* ---------- audio unlock ----------
@@ -2950,7 +2980,7 @@ function toggleCarbHeat(){
     cub.primerPumps++; cub.primed=cub.primerPumps>0;
     var limit=cub.warm>0?1:3;
     if(cub.primerPumps>limit){ cub.flooded=true; if(window.spawnPrimerDrip) spawnPrimerDrip();
-      toast('💧 Flooded her! Too much prime. Clear it: throttle FULL, mags OFF, swipe the prop twice — then retry',4200); beep(330,0.22,0.1); }
+      toast('💧 Flooded her! Too much prime. Clear it: slide throttle to FULL, mags OFF, swipe the prop twice — then retry',4200); beep(330,0.22,0.1); }
     else toast('💧 Primer pump '+cub.primerPumps+(cub.warm>0?' — she\'s warm, that\'s plenty':' of 2–3 cold'),1600);
     paintCubStart(); beep(720,0.07,0.07); });
   var gb=document.getElementById('cubMagsBtn');
@@ -2958,10 +2988,18 @@ function toggleCarbHeat(){
     var order=['OFF','L','R','BOTH']; cub.mags=order[(order.indexOf(cub.mags)+1)%4];
     paintCubControls(); paintCubStart();
     toast(cub.mags==='BOTH'?'🧲 Mags BOTH — “contact!” Clear prop!':'🧲 Mag switch: '+cub.mags+(cub.mags==='OFF'?'':' — keep tapping to BOTH')); beep(880,0.1,0.08); });
-  var thb=document.getElementById('cubThrottleStep');
-  if(thb) thb.addEventListener('click',function(){ initAudio();
-    cub.thr=(cub.thr>=0.03&&cub.thr<=0.32)?0:0.12; paintCubStart();
-    toast(cub.thr>0?'🎚️ Throttle cracked — just off idle, ready to start':'🎚️ Throttle back to idle'); beep(660,0.08,0.07); });
+  /* v38: real throttle sliders (checklist + OPTIONS), detent snap at
+     IDLE / CRACKED (12%) / FULL, fine adjust everywhere else */
+  ['cubThrSlider','cubThrSlider2'].forEach(function(id){
+    var sl=document.getElementById(id); if(!sl) return;
+    sl.addEventListener('input',function(){ initAudio();
+      setCubThrottle(snapThrottleDetent(parseFloat(sl.value)/100));
+      paintCubStart(); });
+    sl.addEventListener('change',function(){
+      toast(cub.thr>=0.97?'🎚️ Throttle FULL':(cub.thr>=0.03&&cub.thr<=0.32?'🎚️ Throttle cracked — just off idle, ready to start':(cub.thr<0.03?'🎚️ Throttle idle':'🎚️ Throttle '+Math.round(cub.thr*100)+'%')),1800);
+      beep(660,0.08,0.07); });
+    ['pointerdown','touchstart'].forEach(function(ev){ sl.addEventListener(ev,function(e){ e.stopPropagation(); },{passive:true}); });
+  });
   var sk=document.getElementById('cubSkipRunBtn');
   if(sk) sk.addEventListener('click',function(){ initAudio(); cub.fuelOn=true; cub.flooded=false; cub.mags='BOTH';
     cub.engineOn=true; cub.startT=0.8; cub.rpm=Math.max(cub.rpm,600); cub.thr=Math.min(Math.max(cub.thr,0.08),0.2);
@@ -2992,6 +3030,31 @@ function toggleCarbHeat(){
 })();
 var cubQuickStart=false;
 try{ cubQuickStart=localStorage.getItem('cubQuickStart')==='1'; }catch(e){}
+function snapThrottleDetent(v){
+  if(v<0.035) return 0;                 /* IDLE detent */
+  if(Math.abs(v-0.12)<0.045) return 0.12; /* CRACKED detent */
+  if(v>0.965) return 1;                 /* FULL detent */
+  return clamp(v,0,1);
+}
+function throttleLabel(v){
+  return v>=0.97?'FULL':(v>=0.03&&v<=0.32?'CRACKED ✓':(v<0.03?'IDLE':(v>0.32?'TOO MUCH — she\'ll surge!':'PART')));
+}
+function setCubThrottle(v){
+  cub.thr=clamp(v,0,1); syncCubThrottleUI();
+}
+function syncCubThrottleUI(){
+  if(typeof cub==='undefined'||!cub) return;
+  var pct=Math.round(cub.thr*100);
+  ['cubThrSlider','cubThrSlider2'].forEach(function(id){
+    var sl=document.getElementById(id);
+    if(sl&&document.activeElement!==sl) sl.value=pct;
+    else if(sl&&Math.abs(parseFloat(sl.value)-pct)>1) sl.value=pct;
+  });
+  var st=document.getElementById('cubThrState');
+  if(st) st.textContent=throttleLabel(cub.thr)+' · '+pct+'%';
+  var pc=document.getElementById('cubThrCtlPct');
+  if(pc) pc.textContent=pct+'%';
+}
 function paintCubStart(){
   var panel=document.getElementById('cubStart'); if(!panel) return;
   var show=(typeof aircraft!=='undefined'&&aircraft==='cub'&&typeof cub!=='undefined'&&cub&&cub.outside);
@@ -3011,7 +3074,7 @@ function paintCubStart(){
   if(skip) skip.checked=cubQuickStart;
   var cracked=cub.thr>=0.03&&cub.thr<=0.32;
   var primeOk=cub.warm>0?cub.primerPumps<=1:(cub.primerPumps>=2&&cub.primerPumps<=3);
-  var stepState=[['cubFuelBtn',cub.fuelOn],['cubPrimeBtn',primeOk&&!cub.flooded],['cubThrottleStep',cracked],['cubMagsBtn',cub.mags==='BOTH']];
+  var stepState=[['cubFuelBtn',cub.fuelOn],['cubPrimeBtn',primeOk&&!cub.flooded],['cubThrottleStep',cub.flooded?cub.thr>0.8:cracked],['cubMagsBtn',cub.mags==='BOTH']];
   var nextIdx=stepState.findIndex(function(t){ return !t[1]; });
   stepState.forEach(function(t,i){
     var b=document.getElementById(t[0]); if(!b) return;
@@ -3023,12 +3086,11 @@ function paintCubStart(){
   var pb=document.getElementById('cubPrimeBtn');
   if(pb) pb.innerHTML=cub.flooded?'2 · 💧 FLOODED<span class="st">clear: full thr, mags OFF, 2 swipes</span>':
     '2 · 💧 PRIMER — tap to pump<span class="st">'+cub.primerPumps+' pump'+(cub.primerPumps===1?'':'s')+(primeOk&&!cub.flooded?' ✓':(cub.warm>0?' (warm: none needed)':' (cold: 2–3)'))+'</span>';
-  var tb=document.getElementById('cubThrottleStep');
-  if(tb) tb.innerHTML='3 · 🎚️ THROTTLE — tap to crack it<span class="st">'+(cracked?'CRACKED ✓':(cub.thr>0.32?'TOO MUCH — she\'ll surge!':'IDLE'))+'</span>';
+  syncCubThrottleUI();
   var gb=document.getElementById('cubMagsBtn');
   if(gb) gb.innerHTML='4 · 🧲 MAG SWITCH — tap to turn<span class="st">'+cub.mags+(cub.mags==='BOTH'?' ✓ “contact!”':'')+'</span>';
   var hint=document.getElementById('cubStartHint');
-  if(hint) hint.textContent=cub.flooded?'She\'s flooded. Throttle full, mags OFF, swipe the prop twice to clear her, then start again.':
+  if(hint) hint.textContent=cub.flooded?'She\'s flooded. Slide the throttle to FULL, mags OFF, swipe the prop twice to clear her, then start again.':
     'No starter, no battery, no electrics — she starts by hand, like 1946. Hold the heel brakes, then swipe down across the prop.';
   var sb=document.getElementById('cubSwingBtn');
   if(sb){ sb.style.display=cub.engineOn?'none':'block';
@@ -3044,9 +3106,9 @@ function swingProp(){
     if(cub.thr>0.8&&cub.mags==='OFF'){
       cub.clearSwings++; cub.rpm=Math.max(cub.rpm,240);
       if(cub.clearSwings>=2){ cub.flooded=false; cub.primerPumps=0; cub.primed=false; cub.clearSwings=0;
-        toast('💧 Cleared. Throttle back to cracked, mags BOTH, swing her again',3400); }
+        toast('💧 Cleared. Slide throttle back to CRACKED, mags BOTH, swing her again',3400); }
       else toast('🌀 Dead swing '+cub.clearSwings+' — one more to clear the flood',2200);
-    } else toast('💧 She\'s flooded — throttle FULL, mags OFF, then swipe the prop twice to clear her',3600);
+    } else toast(cub.thr<=0.8?'💧 She\'s flooded — slide the throttle slider to FULL first, mags OFF, then swipe twice':'💧 Throttle is FULL — now mags OFF, then swipe the prop twice to clear her',3600);
     paintCubStart(); return;
   }
   if(!cubQuickStart){
@@ -3054,7 +3116,7 @@ function swingProp(){
     if(cub.warm<=0&&cub.primerPumps<2){ cub.rpm=Math.max(cub.rpm,220);
       toast('🌀 She coughs and dies — cold engine needs 2–3 primer pumps',3000); beep(220,0.2,0.1); return; }
     if(cub.thr<0.03){ cub.rpm=Math.max(cub.rpm,240);
-      toast('🌀 She coughs and dies — crack the throttle just off idle first',3000); beep(220,0.2,0.1); return; }
+      toast('🌀 She coughs and dies — slide the throttle to CRACKED, just off idle, first',3000); beep(220,0.2,0.1); return; }
   }
   if(cub.mags==='OFF'){ cub.rpm=Math.max(cub.rpm,260);
     toast('🌀 Turns over dead — mags are OFF. Mags BOTH, “contact!”, then swing',3200); beep(196,0.18,0.09); return; }
@@ -3088,7 +3150,10 @@ var orientMode='auto'; /* auto | landscape | portrait */
 function isFullscreen(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
 function updateViewButtons(){
   var fs=document.getElementById('fsBtn'), or=document.getElementById('orientBtn');
-  if(fs){ fs.textContent=isFullscreen()?'⛶ Exit full screen':'⛶ Full screen'; fs.classList.toggle('active-view',isFullscreen()); }
+  if(fs){ fs.textContent=isFullscreen()?'⛶ Exit full screen':'⛶ Full screen'; fs.classList.toggle('active-view',isFullscreen());
+    fs.style.display=(typeof fsSupported==='function'&&!fsSupported())?'none':''; }
+  var rh=document.getElementById('rotateHint');
+  if(rh&&typeof fsSupported==='function'&&!fsSupported()) rh.textContent='🔄 Rotate to landscape to fly sideways';
   if(or){ var land=innerWidth>=innerHeight; or.textContent=land?'🔄 Portrait':'🔄 Landscape'; or.classList.toggle('active-view',orientMode!=='auto'); }
 }
 function syncDisplay(){
@@ -3145,18 +3210,33 @@ function layoutHud(){
 /* button labels change length as you fly (Full screen ↔ Exit, Sound on/off),
    which can re-wrap the cluster — re-measure after any tap */
 document.addEventListener('click',function(){ setTimeout(layoutHud,60); });
-function enterFullscreen(){
+function fsSupported(){
   var el=document.getElementById('app');
+  return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(el&&(el.requestFullscreen||el.webkitRequestFullscreen));
+}
+var fsRefused=false;
+function enterFullscreen(){
+  /* v38: never rejects. Unsupported/refused fullscreen (in-app
+     browsers, iframes) is a graceful no-op, not a red error banner. */
+  var el=document.getElementById('app');
+  if(!fsSupported()){ fsRefused=true; updateViewButtons(); return Promise.resolve(false); }
   try{
-    if(el.requestFullscreen) return el.requestFullscreen({navigationUI:'hide'}).catch(function(){ return el.requestFullscreen(); });
-    if(el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); return Promise.resolve(); }
-  }catch(e){}
-  return Promise.resolve();
+    var p;
+    if(el.requestFullscreen){ try{ p=el.requestFullscreen({navigationUI:'hide'}); }catch(e){ p=el.requestFullscreen(); } }
+    else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); return Promise.resolve(true); }
+    if(p&&p.catch) return p.then(function(){ return true; }).catch(function(){
+      return Promise.resolve(el.requestFullscreen()).then(function(){ return true; })
+        .catch(function(){ fsRefused=true; updateViewButtons(); return false; });
+    });
+    return Promise.resolve(true);
+  }catch(e){ fsRefused=true; updateViewButtons(); return Promise.resolve(false); }
 }
 function toggleFullscreen(){
   initAudio();
   if(isFullscreen()){ if(document.exitFullscreen) document.exitFullscreen(); }
-  else { enterFullscreen(); toast('⛶ Full screen — tap 🔄 to switch portrait / landscape'); }
+  else if(!fsSupported()||fsRefused){ toast('⛶ Full screen is not available in this browser — the sim still fills the window',2800); }
+  else { enterFullscreen().then(function(ok){
+    toast(ok?'⛶ Full screen — tap 🔄 to switch portrait / landscape':'⛶ Full screen is not available in this browser — the sim still fills the window',2800); }); }
   setTimeout(syncDisplay,350);
 }
 function lockOrientation(mode){
@@ -3170,7 +3250,7 @@ function toggleOrientation(){
   initAudio();
   var want=(innerWidth>=innerHeight)?'portrait':'landscape';
   orientMode=want;
-  if(!isFullscreen()){
+  if(!isFullscreen()&&fsSupported()&&!fsRefused){
     toast('⛶ Going full screen, then switching to '+want+'…');
     enterFullscreen().then(function(){ setTimeout(function(){ lockOrientation(want); },250); });
   } else lockOrientation(want);
@@ -3799,6 +3879,14 @@ function cubStep(dt,inp){
   /* left-turning tendencies: P-factor + torque + slipstream, worst at
      high power / low speed (takeoff and climb) */
   var pFac=effPower*clamp(1-iasMph/95,0,1);
+  /* v38 ball/rudder: left-turning tendency that matters for the BALL
+     is a high-power/low-speed effect (P-factor + slipstream). At cruise
+     power/speed it is nearly trimmed out — ball centred feet-neutral.
+     On takeoff/climb it yaws her nose LEFT (a left skid: ball displaced
+     RIGHT) until the pilot steps on RIGHT rudder. The old model had the
+     pFac beta sign backwards, so right rudder pushed the ball further
+     left and it could never be centred — exactly what Theron reported. */
+  var pFacBall=effPower*clamp(1-iasMph/72,0,1);
   var slip=effPower*clamp(1-V/28,0,1); /* prop slipstream over the wing root */
   var alphaStall=15+3.0*slip;          /* power-on stall breaks later and slower */
   var CL, stalled=false;
@@ -3863,7 +3951,7 @@ function cubStep(dt,inp){
     if(windMagC>0.4){ var intoYaw=Math.atan2(windX,windZ); /* yaw whose nose points INTO the wind */
       wvErr=((intoYaw-yaw+Math.PI*3)%(Math.PI*2))-Math.PI; }
     var wvGain=0.20*clamp(windMagC/5,0,1.4)*(1-tailUp*0.45)*(1-0.55*(cub.ailIntoWind||0))*clamp(cub.gs/2.5,0,1); /* v32: no weathervaning parked */
-    cub.yawRate+=(-rudIn*steerAuth*1.6 + pFac*0.11*clamp(V/9,0,1) + cub.yawRate*loopGain - cub.yawRate*1.4 + wvErr*wvGain)*dt; /* P-factor pulls her left; wind weathervanes her */
+    cub.yawRate+=(-rudIn*steerAuth*1.08 + pFac*0.12*clamp(V/9,0,1) + cub.yawRate*loopGain - cub.yawRate*1.4 + wvErr*wvGain)*dt; /* P-factor pulls her left; wind weathervanes her */
     cub.yawRate=clamp(cub.yawRate,-1.1,1.1);
     yaw+=cub.yawRate*dt;
     if(Math.abs(cub.yawRate)>0.55&&cub.gs>6) toast('⚠️ Ground loop! Opposite rudder — dance on the pedals',1400);
@@ -3919,7 +4007,13 @@ function cubStep(dt,inp){
     var turbPitch=(Math.sin(cub.turbT*2.3+0.9)+0.6*Math.sin(cub.turbT*4.7+2.4))*0.06*turbAmp;
     /* pitch: elevator + trim-crank stability + stall nose-drop.
        Hands-off she hunts in a gentle phugoid around trim speed. */
-    var trimAlpha=0.085+cub.trim*0.055;
+    /* v38 power/pitch coupling (Theron): adding power at constant stick
+       pitches her up a little and she climbs; reducing power the nose
+       drops and she descends — slipstream over the tail + thrust-line
+       moment, settling at trimmed speed (phugoid damped by thetaRate
+       damping + alpha stability). Trim crank re-trims around it. */
+    var trimAlpha=0.085+cub.trim*0.055
+      +0.022*(effPower-0.55)*clamp(1.15-iasMph/120,0.35,1);
     cub.thetaRate=cub.thetaRate||0;
     var mush=(iasMph<58)?clamp(1-Math.max(0,Math.abs(alphaDeg)-12)*0.05,0.65,1):1; /* controls go mushy slow + high alpha, near the stall — feel, not a horn */
     var cosPhi=Math.cos(cub.phi);
@@ -3937,20 +4031,25 @@ function cubStep(dt,inp){
     /* roll: ailerons vs spiral stability, torque roll, wing drop in the
        stall if uncoordinated (the dropped wing is the stalled one) */
     var rollMax=clamp(0.34+0.40*auth,0.38,1.02); /* rad/s: ~58 deg/s full aileron at cruise, ~42 at 55 mph — a Cub, not a Pitts */
-    var phiDotTarget=ailIn*rollMax - Math.sin(cub.phi)*0.30*(1-Math.abs(ailIn)*0.75) - pFac*0.14 + turbRoll; /* v31: roll through 360; dihedral stability is sin(phi) — level is stable, inverted is not */
+    var phiDotTarget=ailIn*rollMax - Math.sin(cub.phi)*0.30*(1-Math.abs(ailIn)*0.75) - pFacBall*0.10 + turbRoll; /* v31: roll through 360; dihedral stability is sin(phi) — level is stable, inverted is not */
     if(stalled&&cub.spin<0.3&&Math.abs(phiW)<1.25) phiDotTarget+=cub.beta*2.4+(ailIn*0.20); /* wing drop in the stall */
     cub.phiRate+=(phiDotTarget-cub.phiRate)*(1-Math.exp(-dt/0.30)); /* roll inertia + damping: rate builds over ~half a second */
     cub.phi=cub.phi+cub.phiRate*dt;
     /* heading: coordinated turn + rudder + adverse yaw + P-factor/slipstream */
     var turnRate=-1.7*g*Math.sin(cub.phi)*Math.cos(cub.phi)/Math.max(V,11); /* v31: smooth through knife-edge/inverted (tan(phi) blew up at 90) */
     var authRud=clamp(auth+slip*0.9,0.12,1.7); /* propwash keeps the rudder alive slow — hammerhead pivot */
-    var yawRateNow=turnRate - rudIn*0.13*authRud + ailIn*0.05*auth + pFac*0.055; /* adverse yaw: aileron drag yaws her nose out of the turn — lead with rudder */
+    var yawRateNow=turnRate - rudIn*0.16*authRud + ailIn*0.035*auth + pFacBall*0.06; /* adverse yaw: aileron drag yaws her nose out of the turn — lead with rudder */
     if(V<19&&Math.abs(Math.sin(cub.gamma))>0.82&&Math.abs(inp.rud)>0.3){ /* hammerhead-ish: vertical, kick rudder, nose falls through */
       yawRateNow+=-rudIn*0.85; cub.thetaRate+=(Math.sin(cub.gamma)>0?-1:1)*rudIn*0.4*dt*8;
     }
     /* sideslip: rudder vs bank mismatch = slip/skid; adverse yaw and
        slipstream feed it — centre the ball with rudder */
-    var betaTarget=rudIn*0.15-Math.sin(cub.phi)*0.26+ailIn*0.06+pFac*0.05;
+    var betaTarget=rudIn*0.20-Math.sin(cub.phi)*0.11-ailIn*0.05-pFacBall*0.17;
+    /* beta>0 = left slip / right skid, ball LEFT, yarn streams right.
+       Right rudder alone skids her right (ball left, +beta); P-factor
+       skids her left (ball right, -beta) — right rudder cancels it.
+       Bank slips her toward the low wing; adverse yaw (aileron entry,
+       nose out) skids her opposite the aileron. Step on the ball. */
     if(cub.spin>0){
       /* developed-spin kinematics: steep nose-down, rotation ~180°/s,
          airspeed stays low, altitude unwinds — not a spiral dive */
@@ -4166,7 +4265,7 @@ function cubStep(dt,inp){
     if(noiseFilter) noiseFilter.frequency.setTargetAtTime(cub.doorOpen?1050:600,audioCtx.currentTime,0.15);
   }
   /* Cub HUD */
-  var thrEl=document.getElementById('cubThr'); if(thrEl) thrEl.textContent=Math.round(cub.thr*100)+'%';
+  var thrEl=document.getElementById('cubThr'); if(thrEl) thrEl.textContent=Math.round(cub.thr*100)+'%'; if(typeof syncCubThrottleUI==='function') syncCubThrottleUI();
   var ballEl=document.getElementById('cubBall');
   if(ballEl) ballEl.style.transform='translateX('+clamp(-cub.beta*130,-34,34).toFixed(0)+'px)';
   var fuelEl=document.getElementById('cubFuel'); if(fuelEl) fuelEl.textContent=cub.fuel.toFixed(1)+' gal';
