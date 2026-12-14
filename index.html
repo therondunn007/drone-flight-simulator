@@ -1093,7 +1093,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v52</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v53</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1158,6 +1158,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
+        <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
         <div class="wn-item"><span class="wn-ver">v52</span><p>the Cub's outside was remodeled from <b>actual J-3 photos</b> — true lightning-bolt stripe, Piper bear on the tail, framed greenhouse windows, rounded rudder, faired struts and gear. New <b>🧭 Auto rudder</b> toggle in the ☰ Menu (Cub only): she coordinates her own turns and keeps the ball centred so you can just fly the stick — your rudder still overrides it, tap again for full manual. The country feels alive: <b>chimney smoke drifting with the wind, hawks circling thermals, pond ripples and fish jumps, waving flags, and a pickup driving the farm track</b> — clouds now drift with the real wind too. And the <b>landscape flicker is fixed</b>: the pond surface no longer bobs/pulses, ground layers no longer fight for depth, and the shadow camera glides instead of stepping.</p></div>
         <div class="wn-item"><span class="wn-ver">v51</span><p>the start screen is cleaned up — all the version notes that used to stack up in one long paragraph now live behind the <b>🆕 What's New</b> button in their own scrollable menu, newest first. The start card itself just says hello and gets you flying.</p></div>
         <div class="wn-item"><span class="wn-ver">v50</span><p>the Cub throttle moved off the left stick. There is now a <b>vertical throttle lever between the sticks</b> — drag it <b>all the way up for 100%, all the way down for 0%</b>, and it stays where you put it, with idle/cracked/full detents and a % readout. The left stick is <b>rudder only</b> now (sideways; up-down does nothing), the right stick still flies her, and the lever works at the same time as either stick. The checklist and OPTIONS sliders and W/S keys all stay in sync with it.</p></div>
@@ -1198,7 +1199,7 @@
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v52</span>
+        <span class="wn-pill">v53</span>
       </div>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -4442,12 +4443,12 @@ function cubStep(dt,inp){
   /* tolerate older saved/test state */
   if(cub.rpm===undefined){ cub.rpm=600; cub.power=0; cub.trim=0; cub.carbHeat=false; cub.carbIce=0; cub.iceWarnT=0; cub.brakeBtn=false; cub.spin=0; cub.spinDir=1; cub.spinTurns=0; cub.spinWarnT=0; cub.load=1; cub.spiral=false; cub.engineOn=true; cub.mags='BOTH'; cub.doorOpen=false; cub.gearFlex=0; cub.gearVel=0; cub.startT=0; }
   cub.thr=clamp(cub.thr+inp.thrRate*dt*0.38,0,1); /* quadrant travel ~2.6 s idle->full */
-  var cubShapeAxis=function(v,expo){ var a=Math.min(1,Math.abs(v)); if(a<0.04) return 0;
-    var t=(a-0.04)/0.96; return (v<0?-1:1)*Math.pow(t,expo); };
+  var cubShapeAxis=function(v,expo){ var a=Math.min(1,Math.abs(v)); if(a<0.06) return 0;
+    var t=(a-0.06)/0.94; return (v<0?-1:1)*Math.pow(t,expo); };
   if(cub.ailS===undefined){ cub.ailS=0; cub.elevS=0; cub.rudS=0; cub.phiRate=0; }
-  cub.ailS+=(cubShapeAxis(inp.ail,1.35)-cub.ailS)*(1-Math.exp(-dt/0.14));
-  cub.elevS+=(cubShapeAxis(inp.elev,1.5)-cub.elevS)*(1-Math.exp(-dt/0.12));
-  cub.rudS+=(cubShapeAxis(inp.rud,1.3)-cub.rudS)*(1-Math.exp(-dt/0.12));
+  cub.ailS+=(cubShapeAxis(inp.ail,1.60)-cub.ailS)*(1-Math.exp(-dt/0.20)); /* v53: lazy rubber-band ailerons */
+  cub.elevS+=(cubShapeAxis(inp.elev,1.75)-cub.elevS)*(1-Math.exp(-dt/0.16)); /* v53: long-travel elevator, soft centre */
+  cub.rudS+=(cubShapeAxis(inp.rud,1.45)-cub.rudS)*(1-Math.exp(-dt/0.15)); /* v53: cable-friction rudder */
   var ailIn=cub.ailS, elevIn=cub.elevS, rudIn=cub.rudS;
   if(cub.engineOn) cub.warm=600; else if(cub.warm>0) cub.warm=Math.max(0,cub.warm-dt);
   var altM=Math.max(0,pos.y);
@@ -4548,7 +4549,7 @@ function cubStep(dt,inp){
   var pFacBall=effPower*clamp(1-iasMph/72,0,1);
   var slip=effPower*clamp(1-V/28,0,1); /* prop slipstream over the wing root */
   /* v52 auto rudder: solve the rudder that zeroes sideslip in the beta
-     model below (betaTarget = rud*0.20 - sin(phi)*0.11 - ail*0.05
+     model below (betaTarget = rud*0.17 - sin(phi)*0.11 - ail*0.05
      - pFacBall*0.17), so turns stay coordinated and the ball centred
      through bank, aileron entry and climb power. Airborne only (ground
      steering/takeoff swing stay manual), never in a spin (PARE is
@@ -4556,7 +4557,7 @@ function cubStep(dt,inp){
      and she slips/skids exactly as commanded. */
   cub.autoRud=0;
   if(typeof autoRudder!=='undefined'&&autoRudder&&!cub.onGround&&cub.spin<0.05){
-    var autoNeed=clamp((Math.sin(cub.phi)*0.11+ailIn*0.05+pFacBall*0.17)/0.20,-1,1);
+    var autoNeed=clamp((Math.sin(cub.phi)*0.11+ailIn*0.05+pFacBall*0.17)/0.17,-1,1); /* v53 beta coeff */
     cub.autoRud=autoNeed;
     rudIn=clamp(autoNeed+rudIn*(1-Math.abs(autoNeed)*0.55),-1,1);
     cub.rudEff=rudIn;
@@ -4693,31 +4694,31 @@ function cubStep(dt,inp){
     /* elevator fades as alpha runs past the stall — separated flow over
        the tail; she will not pitch to 60 degrees alpha on stick alone */
     var elevFade=clamp(1-Math.max(0,Math.abs(alphaDeg)-14.5)/9,0.22,1);
-    var thetaAcc=(elevIn*mush*elevFade*0.95*clamp(auth,0.45,1.7)
+    var thetaAcc=(elevIn*mush*elevFade*0.72*clamp(auth,0.45,1.7) /* v53 gentler pitch */
       +(trimAlpha-alphaEff)*(Math.abs(inp.elev)<0.06?0.9:0.32))*cosPhi
-      -cub.thetaRate*1.85; /* v35: damped pitch — she answers, then settles */
+      -cub.thetaRate*2.10; /* v53: damped pitch — she answers, then settles */
     if(alphaDeg>alphaStall) thetaAcc-=(alphaDeg-alphaStall)*0.14*cosPhi;
     if(alphaDeg<-11) thetaAcc+=(Math.abs(alphaDeg)-11)*0.12*cosPhi;
-    var thetaRateMax=0.55+0.50*clamp(auth,0,1.7); /* pitch rate grows with dynamic pressure: loop entry at 95 mph pulls through, cruise pitch stays leisurely */
+    var thetaRateMax=0.50+0.45*clamp(auth,0,1.7); /* v53 */ /* pitch rate grows with dynamic pressure: loop entry at 95 mph pulls through, cruise pitch stays leisurely */
     cub.thetaRate=clamp(cub.thetaRate+(thetaAcc+turbPitch)*dt,-thetaRateMax,thetaRateMax);
     cub.theta=cub.theta+cub.thetaRate*dt; /* v31: pitch through 360 — loops live here */
     /* roll: ailerons vs spiral stability, torque roll, wing drop in the
        stall if uncoordinated (the dropped wing is the stalled one) */
-    var rollMax=clamp(0.34+0.40*auth,0.38,1.02); /* rad/s: ~58 deg/s full aileron at cruise, ~42 at 55 mph — a Cub, not a Pitts */
+    var rollMax=clamp(0.26+0.32*auth,0.32,0.82); /* v53 rad/s: ~46 deg/s full aileron at cruise, ~33 at 55 mph — lazy J-3 roll, not a Pitts */
     var phiDotTarget=ailIn*rollMax - Math.sin(cub.phi)*0.30*(1-Math.abs(ailIn)*0.75) - pFacBall*0.10 + turbRoll; /* v31: roll through 360; dihedral stability is sin(phi) — level is stable, inverted is not */
     if(stalled&&cub.spin<0.3&&Math.abs(phiW)<1.25) phiDotTarget+=cub.beta*2.4+(ailIn*0.20); /* wing drop in the stall */
-    cub.phiRate+=(phiDotTarget-cub.phiRate)*(1-Math.exp(-dt/0.30)); /* roll inertia + damping: rate builds over ~half a second */
+    cub.phiRate+=(phiDotTarget-cub.phiRate)*(1-Math.exp(-dt/0.38)); /* v53 roll inertia: rate builds over ~3/4 second */
     cub.phi=cub.phi+cub.phiRate*dt;
     /* heading: coordinated turn + rudder + adverse yaw + P-factor/slipstream */
     var turnRate=-1.7*g*Math.sin(cub.phi)*Math.cos(cub.phi)/Math.max(V,11); /* v31: smooth through knife-edge/inverted (tan(phi) blew up at 90) */
     var authRud=clamp(auth+slip*0.9,0.12,1.7); /* propwash keeps the rudder alive slow — hammerhead pivot */
-    var yawRateNow=turnRate - rudIn*0.16*authRud + ailIn*0.035*auth + pFacBall*0.06; /* adverse yaw: aileron drag yaws her nose out of the turn — lead with rudder */
+    var yawRateNow=turnRate - rudIn*0.12*authRud + ailIn*0.045*auth + pFacBall*0.06; /* v53: gentler rudder, honest adverse yaw */ /* adverse yaw: aileron drag yaws her nose out of the turn — lead with rudder */
     if(V<19&&Math.abs(Math.sin(cub.gamma))>0.82&&Math.abs(inp.rud)>0.3){ /* hammerhead-ish: vertical, kick rudder, nose falls through */
       yawRateNow+=-rudIn*0.85; cub.thetaRate+=(Math.sin(cub.gamma)>0?-1:1)*rudIn*0.4*dt*8;
     }
     /* sideslip: rudder vs bank mismatch = slip/skid; adverse yaw and
        slipstream feed it — centre the ball with rudder */
-    var betaTarget=rudIn*0.20-Math.sin(cub.phi)*0.11-ailIn*0.05-pFacBall*0.17;
+    var betaTarget=rudIn*0.17-Math.sin(cub.phi)*0.11-ailIn*0.05-pFacBall*0.17; /* v53 */
     /* beta>0 = left slip / right skid, ball LEFT, yarn streams right.
        Right rudder alone skids her right (ball left, +beta); P-factor
        skids her left (ball right, -beta) — right rudder cancels it.
