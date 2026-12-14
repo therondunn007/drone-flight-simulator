@@ -395,12 +395,6 @@
   #cubHud .ch-item{text-align:center;}
   #cubHud .ch-item b{display:block;font-size:15px;line-height:1;color:#ffe9a8;}
   #cubHud .ch-item span{display:block;font-size:8.5px;letter-spacing:.13em;color:var(--muted);font-weight:800;margin-top:2px;}
-  #cubBallWrap{position:relative;width:76px;height:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:99px;overflow:hidden;}
-  #cubBallWrap::before,#cubBallWrap::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.55);}
-  #cubBallWrap::before{left:calc(50% - 10px);} #cubBallWrap::after{left:calc(50% + 8px);}
-  #cubBall{position:absolute;left:calc(50% - 7px);top:1px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#666,#0a0a0a 70%);}
-  #cubCorkWrap{position:relative;width:10px;height:48px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.3);border-radius:4px;}
-  #cubCork{position:absolute;left:1px;width:6px;height:8px;background:#c9a86a;border:1px solid #6e5a41;border-radius:2px;bottom:44px;}
   #cubWarn{display:none;background:#d43a2a;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:5px 12px;letter-spacing:.04em;}
   /* vintage J-3 panel */
   #cubPanel{position:absolute;left:44%;transform:translateX(-50%);bottom:calc(208px + env(safe-area-inset-bottom));z-index:6;display:none;pointer-events:none;width:min(88vw,540px);}
@@ -716,6 +710,30 @@
     #gpsUnit{width:128px;bottom:calc(210px + env(safe-area-inset-bottom));right:calc(8px + env(safe-area-inset-right));}
     body.gps-big #gpsUnit{width:min(96vw,400px);top:calc(44px + env(safe-area-inset-top));bottom:auto;}
   }
+
+  /* ================= v41 ONE BALL, ONE CORK =================
+     Theron: "there's two balls two cork... what's happening with
+     the panel." The cluster canvas already draws the slip ball
+     under the compass and the cork-and-wire gauge at the dash's
+     right end — and the merged lower strip repeated both. The
+     duplicates are gone: ONE ball (canvas, under compass), ONE
+     cork (canvas, right end). The strip now carries only throttle
+     % (left) and fuel gal (right), rebalanced across the one dash;
+     the stall/spin warning centres between them without shoving
+     the readouts around. Canvas cork keeps FUEL/F/E; its numeric
+     gallon readout is dropped so fuel quantity reads once, in the
+     strip. Parallax/one-dash geometry unchanged from v40. */
+  #cubHud{justify-content:space-between;padding:4px 36px;}
+  #cubHud .ch-item{min-width:76px;}
+  #cubWarn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;}
+  @media (max-width:560px) and (orientation:portrait){ #cubHud{padding:4px 22px;} }
+  /* Real J-3: cork-and-wire gauge through the fuel cap ahead of the
+     windshield, centreline — wire + right-angle bend rises as fuel
+     rises. Rides inside #cubPanel so parallax carries it. */
+  #cubCorkWire{position:absolute;left:50%;bottom:calc(100% - 6px);width:34px;height:72px;margin-left:-17px;pointer-events:none;z-index:2;}
+  #cubFuelCap{position:absolute;left:50%;bottom:0;width:30px;height:9px;margin-left:-15px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#5a5e60,#22252a 75%);border:1.5px solid rgba(255,255,255,.35);}
+  #cubCorkRod{position:absolute;left:50%;bottom:6px;width:3.5px;margin-left:-1.75px;height:60px;background:linear-gradient(90deg,#9aa2a8,#e8edf0,#7d858c);border-radius:2px;box-shadow:0 0 3px rgba(0,0,0,.6);}
+  #cubCorkBend{position:absolute;top:0;left:0;width:16px;height:3.5px;background:#d7dde1;border-radius:2px;box-shadow:0 0 3px rgba(0,0,0,.6);}
 </style>
 </head>
 <body>
@@ -804,10 +822,8 @@
   </div>
 
 
-  <div id="cubHud" aria-label="Cub throttle, slip ball and fuel">
+  <div id="cubHud" aria-label="Cub throttle and fuel">
     <div class="ch-item"><b id="cubThr">0%</b><span>THROTTLE</span></div>
-    <div class="ch-item"><div id="cubBallWrap"><div id="cubBall"></div></div><span>SLIP BALL</span></div>
-    <div class="ch-item"><div id="cubCorkWrap"><div id="cubCork"></div></div><span>CORK GAUGE</span></div>
     <div class="ch-item"><b id="cubFuel">12.0 gal</b><span>FUEL · 12 GAL</span></div>
     <div id="cubWarn">STALL</div>
   </div>
@@ -846,7 +862,7 @@
 
   <button id="lookFwdBtn" type="button" title="Centre your head — look forward again (or double-tap the view)">👀 LOOK FWD</button>
 
-  <div id="cubPanel" aria-label="Vintage J-3 instrument panel"><canvas id="panelCanvas" width="640" height="164"></canvas></div>
+  <div id="cubPanel" aria-label="Vintage J-3 instrument panel"><div id="cubCorkWire" aria-hidden="true"><div id="cubCorkRod"><div id="cubCorkBend"></div></div><div id="cubFuelCap"></div></div><canvas id="panelCanvas" width="640" height="164"></canvas></div>
 
   <div id="gpsUnit" aria-label="Garmin GPSMAP 295 — tap to enlarge" title="Tap to enlarge · tap GARMIN to shrink">
     <div class="gps-brand"><span>GARMIN</span><small>GPSMAP 295</small></div>
@@ -892,7 +908,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v40</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v41</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -954,7 +970,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v40:</b> the dash stays with the airplane when you look around — turn your head left and the panel slides right and foreshortens like a real panel leaving your view, look down and it rises up to meet you, look up and it drops away. The Garmin rides with the dash (enlarge it and it stays put so you can work the keys), and the throttle/ball/fuel strip under the cluster is bare readouts now, no second panel backing underneath. <b>v39:</b> one clean dash in the Cub cockpit — the instrument cluster no longer sits over a second panel. The old 3D panel behind it is gone from the rear seat (still there from outside, through the windshield), the cluster itself is the dash now with a glareshield lip and panel screws, and the throttle/ball/fuel strip underneath matches it instead of floating as a separate pill. <b>v38:</b> a real throttle slider where you need it — in the hand-prop checklist (slide to CRACKED to start, FULL to clear a flood, IDLE to shut her down) and in the Cub OPTIONS panel in flight, synced with the left stick. No more red fullscreen error in browsers that cannot do fullscreen. And the slip ball behaves: centred in coordinated cruise, and on takeoff/climb she asks for right rudder against torque/P-factor — step on it and the ball centres. <b>v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v41:</b> one ball, one cork, and the dash matched to a real J-3. The panel was showing the slip ball and cork gauge twice; duplicates gone, strip carries just throttle % and fuel gallons. Layout now follows stock Cub photos: tach, airspeed, compass, altimeter, oil left-to-right on the black panel, ball dead centre, primer lower right, fuel shutoff lower left, SOLO FROM REAR SEAT ONLY and FASTEN SEAT BELTS placards, registration on the panel — and the cork wire where it really lives, rising through the fuel cap ahead of the windshield on the centreline. Instruments render sharper at full screen resolution with bigger numerals. <b>v40:</b> the dash stays with the airplane when you look around — turn your head left and the panel slides right and foreshortens like a real panel leaving your view, look down and it rises up to meet you, look up and it drops away. The Garmin rides with the dash (enlarge it and it stays put so you can work the keys), and the throttle/ball/fuel strip under the cluster is bare readouts now, no second panel backing underneath. <b>v39:</b> one clean dash in the Cub cockpit — the instrument cluster no longer sits over a second panel. The old 3D panel behind it is gone from the rear seat (still there from outside, through the windshield), the cluster itself is the dash now with a glareshield lip and panel screws, and the throttle/ball/fuel strip underneath matches it instead of floating as a separate pill. <b>v38:</b> a real throttle slider where you need it — in the hand-prop checklist (slide to CRACKED to start, FULL to clear a flood, IDLE to shut her down) and in the Cub OPTIONS panel in flight, synced with the left stick. No more red fullscreen error in browsers that cannot do fullscreen. And the slip ball behaves: centred in coordinated cruise, and on takeoff/climb she asks for right rudder against torque/P-factor — step on it and the ball centres. <b>v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -4365,11 +4381,10 @@ function cubStep(dt,inp){
   }
   /* Cub HUD */
   var thrEl=document.getElementById('cubThr'); if(thrEl) thrEl.textContent=Math.round(cub.thr*100)+'%'; if(typeof syncCubThrottleUI==='function') syncCubThrottleUI();
-  var ballEl=document.getElementById('cubBall');
-  if(ballEl) ballEl.style.transform='translateX('+clamp(-cub.beta*130,-34,34).toFixed(0)+'px)';
   var fuelEl=document.getElementById('cubFuel'); if(fuelEl) fuelEl.textContent=cub.fuel.toFixed(1)+' gal';
-  var corkEl=document.getElementById('cubCork');
-  if(corkEl) corkEl.style.bottom=(4+cub.fuel/12*40+(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*(1+(cub.buffet||0)*4+Math.abs(cub.phi)*3)).toFixed(1)+'px';
+  var rodEl=document.getElementById('cubCorkRod');
+  if(rodEl){ var slosh=(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*(1.5+(cub.buffet||0)*8+Math.abs(cub.phi)*7);
+    rodEl.style.height=(8+cub.fuel/12*52+slosh).toFixed(1)+'px'; } /* cork wire rises with fuel, bobs in turbulence/turns */
   var warnEl=document.getElementById('cubWarn');
   if(warnEl){
     var w=cub.spin>0.65?'🌀 SPIN — PARE!':(cub.spin>0.05?'🌀 INCIPIENT SPIN':(cub.spiral?'🌀 SPIRAL DIVE':(cub.stall?'⚠️ STALL':(cub.ias>122?'⚠️ VNE':(!cub.onGround&&Math.abs(alphaDeg)>12.3?'STALL WARNING':'')))));
@@ -5007,7 +5022,7 @@ function updatePanel(dt){
      lightly supersampled) so numerals/ticks stay crisp on the cover
      screen instead of upscaling a 640px bitmap. Logical size fixed. */
   var W=640, H=164;
-  var scale=clamp((wrap.clientWidth||W)*(window.devicePixelRatio||1)*1.25/W,1,3);
+  var scale=clamp((wrap.clientWidth||W)*(window.devicePixelRatio||1)*1.5/W,1,4); /* v41 HD: full DPR + supersample, cap 4x */
   var bw=Math.round(W*scale), bh=Math.round(H*scale);
   if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
   var cx=cv.getContext('2d');
@@ -5051,11 +5066,11 @@ function updatePanel(dt){
     tickMark(cx,tx,cy,R,ta,tn%5===0?11:6,tn%5===0?3.6:2,'#ffffff'); }
   for(var n=0;n<=25;n+=5){
     var a=dialAng(n/25);
-    cx.fillStyle='#ffffff'; cx.font='900 16px Georgia,serif'; cx.textAlign='center';
+    cx.fillStyle='#ffffff'; cx.font='900 17px Georgia,serif'; cx.textAlign='center';
     cx.fillText(String(n),tx+Math.sin(a)*(R-28),cy-Math.cos(a)*(R-28)+5);
   }
   needle(cx,tx,cy,R,dialAng(clamp(eng.rpm/2500,0,1)),'#ffffff',4);
-  gaugeLabel(cx,tx,cy+31,'RPM ×100','#e8e2d2',11);
+  gaugeLabel(cx,tx,cy+31,'RPM ×100','#e8e2d2',12);
   cx.fillStyle='#f2ecdc'; cx.fillRect(tx-26,cy+36,52,15);
   cx.fillStyle='#111'; cx.font='700 11px monospace'; cx.textAlign='center';
   cx.fillText((cub.hours||0).toFixed(1).padStart(6,'0'),tx,cy+47); /* hour meter, accumulates */
@@ -5070,11 +5085,11 @@ function updatePanel(dt){
   for(var ts=0;ts<=140;ts+=10) tickMark(cx,ax,cy,R,asiAng(ts),ts%20===0?11:6,ts%20===0?3.6:2,'#111');
   for(var s=0;s<=140;s+=20){
     var sa=asiAng(s);
-    cx.fillStyle='#111'; cx.font='900 15px Georgia,serif'; cx.textAlign='center';
+    cx.fillStyle='#111'; cx.font='900 16px Georgia,serif'; cx.textAlign='center';
     cx.fillText(String(s),ax+Math.sin(sa)*(R-28),cy-Math.cos(sa)*(R-28)+5);
   }
   needle(cx,ax,cy,R,asiAng(cub.ias),'#111',4);
-  gaugeLabel(cx,ax,cy+31,'MPH','#222',11.5);
+  gaugeLabel(cx,ax,cy+31,'MPH','#222',12.5);
   /* --- wet compass (centre) --- */
   var kx=320; drawGauge(cx,kx,cy,R,'#0b0b0b');
   cx.save(); cx.beginPath(); cx.arc(kx,cy,R-4,0,7); cx.clip();
@@ -5084,13 +5099,13 @@ function updatePanel(dt){
   for(var ci=0;ci<12;ci++){
     var ca=(ci*30-eng.comp)*Math.PI/180;
     cx.fillStyle=(ci%3===0)?'#ffd21f':'#ffffff';
-    cx.font='900 '+(ci%3===0?19:13.5)+'px Georgia,serif'; cx.textAlign='center';
+    cx.font='900 '+(ci%3===0?20:14.5)+'px Georgia,serif'; cx.textAlign='center';
     cx.fillText(card[ci],kx+Math.sin(ca)*(R-27),cy-Math.cos(ca)*(R-27)+6);
   }
   cx.restore();
   cx.fillStyle='#ffd21f'; cx.beginPath();
   cx.moveTo(kx-7,cy-R+2); cx.lineTo(kx+7,cy-R+2); cx.lineTo(kx,cy-R+15); cx.closePath(); cx.fill();
-  gaugeLabel(cx,kx,cy+35,'COMPASS','#e8e2d2',10.5);
+  gaugeLabel(cx,kx,cy+35,'COMPASS','#e8e2d2',11.5);
   cx.fillStyle='#e8e2d2'; cx.fillRect(kx-47,cy+40,94,16);
   cx.fillStyle='#222'; cx.font='700 8.5px monospace'; cx.textAlign='center';
   cx.fillText('DEV N+2 E0 S-2 W0',kx,cy+51); /* deviation card */
@@ -5100,13 +5115,13 @@ function updatePanel(dt){
   for(var at=0;at<50;at++) tickMark(cx,lx,cy,R,at/50*Math.PI*2,at%5===0?11:6,at%5===0?3.6:2,'#111');
   for(var an=0;an<10;an++){
     var aa=an/10*Math.PI*2;
-    cx.fillStyle='#111'; cx.font='900 16px Georgia,serif'; cx.textAlign='center';
+    cx.fillStyle='#111'; cx.font='900 17px Georgia,serif'; cx.textAlign='center';
     cx.fillText(String(an),lx+Math.sin(aa)*(R-27),cy-Math.cos(aa)*(R-27)+5);
   }
   needle(cx,lx,cy,R*0.62,((altFt/1000)%10)/10*Math.PI*2,'#111',5);
   needle(cx,lx,cy,R,(altFt%1000)/1000*Math.PI*2,'#111',3.4);
   gaugeLabel(cx,lx,cy-22,'100 FT','#222',10);
-  gaugeLabel(cx,lx,cy+31,'ALTIMETER','#222',10.5);
+  gaugeLabel(cx,lx,cy+31,'ALTIMETER','#222',11.5);
   cx.fillStyle='#111'; cx.fillRect(lx-24,cy+36,48,16);
   cx.fillStyle='#fbf7ea'; cx.font='700 11.5px monospace'; cx.textAlign='center';
   cx.fillText((cub.kollsman||29.92).toFixed(2),lx,cy+48); /* Kollsman window */
@@ -5117,13 +5132,13 @@ function updatePanel(dt){
   for(var ot=0;ot<=60;ot+=10) tickMark(cx,ox,cy,R,dialAng(ot/60),ot%20===0?11:6,ot%20===0?3.6:2,'#111');
   for(var on=0;on<=60;on+=20){
     var oa=dialAng(on/60);
-    cx.fillStyle='#111'; cx.font='900 13.5px Georgia,serif'; cx.textAlign='center';
+    cx.fillStyle='#111'; cx.font='900 15px Georgia,serif'; cx.textAlign='center';
     cx.fillText(String(on),ox+Math.sin(oa)*(R-28),cy-Math.cos(oa)*(R-28)+5);
   }
   needle(cx,ox,cy,R,dialAng(clamp(eng.oilP/60,0,1)),'#111',3.6);
   needle(cx,ox,cy,R*0.78,dialAng(clamp((eng.oilT-50)/220,0,1)),'#d92b18',3.2);
-  gaugeLabel(cx,ox,cy+29,'OIL PSI','#222',10.5);
-  gaugeLabel(cx,ox,cy+42,'TEMP °F','#d92b18',10.5);
+  gaugeLabel(cx,ox,cy+29,'OIL PSI','#222',11.5);
+  gaugeLabel(cx,ox,cy+42,'TEMP °F','#d92b18',11.5);
   /* --- ball inclinometer, dead centre below the compass --- */
   var bx=kx, by=H-18;
   cx.fillStyle='#050505'; cx.beginPath();
@@ -5135,22 +5150,32 @@ function updatePanel(dt){
   cx.beginPath(); cx.arc(ballX,by,9,0,7); cx.fillStyle='#0a0a0a'; cx.fill();
   cx.strokeStyle='#e8e2d2'; cx.lineWidth=1.6; cx.stroke();
   cx.beginPath(); cx.arc(ballX-3,by-3,2.8,0,7); cx.fillStyle='rgba(255,255,255,.9)'; cx.fill();
-  /* --- cork-and-wire fuel gauge, ahead of the windshield (right end) --- */
-  var fx=W-18;
-  cx.strokeStyle='#c7ced2'; cx.lineWidth=3;
-  cx.beginPath(); cx.moveTo(fx,20); cx.lineTo(fx,H-22); cx.stroke();
-  cx.fillStyle='#e8e2d2'; cx.font='900 9.5px Georgia,serif'; cx.textAlign='center';
-  cx.fillText('F',fx-11,27); cx.fillText('E',fx-11,H-19);
-  cx.strokeStyle='#e8e2d2'; cx.lineWidth=2;
-  [20,(20+H-22)/2,H-22].forEach(function(ty){ cx.beginPath(); cx.moveTo(fx-6,ty); cx.lineTo(fx+6,ty); cx.stroke(); });
-  var sloshAmp=1.5+(cub.buffet||0)*8+Math.abs(cub.phi)*7+Math.abs(cub.gearVel||0)*4+(cub.turbAmp||0)*5;
-  var corkY=(H-22)-(cub.fuel/12)*((H-22)-20)+(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*sloshAmp; /* cork bobs: turbulence, turns, ground bumps */
-  cx.fillStyle='#d8b878'; cx.fillRect(fx-8,corkY-6.5,16,13);
-  cx.strokeStyle='#4a3a26'; cx.lineWidth=2; cx.strokeRect(fx-8,corkY-6.5,16,13);
-  cx.fillStyle='#ffffff'; cx.font='900 10.5px Georgia,serif'; cx.textAlign='center';
-  cx.fillText('FUEL',fx,12);
-  cx.font='900 12px Georgia,serif';
-  cx.fillText(cub.fuel.toFixed(0),fx,H-4);
+  /* --- placards, primer, fuel shutoff, registration (real J-3 panel) ---
+     Photos of stock panels: black crinkle panel, tach/ASI/compass/
+     altimeter/oil left-to-right, ball dead centre, primer knob lower
+     right, fuel shutoff lower left, SOLO FROM REAR SEAT ONLY and
+     FASTEN SEAT BELTS placards, registration on the panel. The cork
+     wire is NOT on the panel: it rises through the fuel cap ahead of
+     the windshield on the centreline (DOM element above the dash). */
+  function placard(x,y,w,lines){
+    cx.fillStyle='#e8e2d2'; cx.fillRect(x,y,w,lines.length*10+5);
+    cx.strokeStyle='#111'; cx.lineWidth=1.2; cx.strokeRect(x,y,w,lines.length*10+5);
+    cx.fillStyle='#111'; cx.font='900 8.5px Georgia,serif'; cx.textAlign='center';
+    lines.forEach(function(t,i){ cx.fillText(t,x+w/2,y+11+i*10); });
+  }
+  placard(64,H-27,150,['SOLO FLIGHT FROM','REAR SEAT ONLY']);
+  placard(W-214,H-27,150,['FASTEN','SEAT BELTS']);
+  function panelKnob(x,y,label){
+    cx.beginPath(); cx.arc(x,y,9,0,7); cx.fillStyle='#161513'; cx.fill();
+    cx.strokeStyle='#8a8272'; cx.lineWidth=2; cx.stroke();
+    cx.beginPath(); cx.arc(x-3,y-3,2.6,0,7); cx.fillStyle='rgba(255,255,255,.55)'; cx.fill();
+    cx.fillStyle='#e8e2d2'; cx.font='900 8px Georgia,serif'; cx.textAlign='center';
+    cx.fillText(label,x,y+20);
+  }
+  panelKnob(30,H-24,'FUEL');
+  panelKnob(W-30,H-24,'PRIMER');
+  cx.fillStyle='#e8e2d2'; cx.font='900 11px Georgia,serif'; cx.textAlign='left';
+  cx.fillText('N76SVF',30,15);
 }
 
 /* ================= LITTLE DETAILS (v27) =================
