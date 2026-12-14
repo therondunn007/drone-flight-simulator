@@ -608,6 +608,25 @@
     #cubPanel{left:50%;}
     body.gps-big #cubPanel,body.gps-big #cubHud{display:none !important;}
   }
+
+  /* ================= v37 INSTRUMENT READABILITY =================
+     Theron: "make the instruments easier to read, while staying true
+     to the original cluster." Same five vintage dials, same centred
+     layout; the panel just uses a little more of the dash width at
+     every size (cover portrait 97vw, short landscape 60vw, wide
+     screens capped 580px so unfolded is not oversized), and the
+     canvas renders at device pixel ratio with larger, bolder,
+     higher-contrast dials. Geometry: test-v37.js. */
+  #cubPanel{width:min(88vw,580px);}
+  @media (max-width:560px) and (orientation:portrait){
+    body.cub-mode #cubPanel{width:97vw;}
+  }
+  @media (max-width:560px){
+    body.gps-big #cubPanel{width:97vw;}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #cubPanel{width:min(60vw,540px);}
+  }
 </style>
 </head>
 <body>
@@ -737,7 +756,7 @@
 
   <button id="lookFwdBtn" type="button" title="Centre your head — look forward again (or double-tap the view)">👀 LOOK FWD</button>
 
-  <div id="cubPanel" aria-label="Vintage J-3 instrument panel"><canvas id="panelCanvas" width="640" height="148"></canvas></div>
+  <div id="cubPanel" aria-label="Vintage J-3 instrument panel"><canvas id="panelCanvas" width="640" height="164"></canvas></div>
 
   <div id="gpsUnit" aria-label="Garmin GPSMAP 295 — tap to enlarge" title="Tap to enlarge · tap GARMIN to shrink">
     <div class="gps-brand"><span>GARMIN</span><small>GPSMAP 295</small></div>
@@ -783,7 +802,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v36</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v37</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -845,7 +864,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v37:</b> the vintage instruments are easier to read — bigger dials and bolder numerals and tick marks, higher-contrast faces and needles with counterweight tails, a clearer ball and cork wire, and crisp rendering at your screen's full resolution. Same original J-3 cluster, same centred layout, no digital readouts added to the panel. <b>v36:</b> the vintage instrument cluster is centred on the dash now — tach, airspeed, compass, altimeter and oil in a symmetric row on the aircraft centreline, ball dead centre under the compass, HUD strip centred with it, folded or unfolded. The Garmin stays mounted up on the right of the dash where a handheld belongs; enlarge it and the cluster steps aside only on the short sideways screen, where there is no room for both. <b>v35:</b> the Cub's controls feel like a Cub now — soft around the centre with progressive authority, a leisurely roll that builds with inertia instead of snapping, damped pitch, and a throttle that travels like a real quadrant. Small thumb movements make small inputs; full deflection still loops, rolls and spins her. And from the rear seat the horizon banks <b>with</b> the aircraft now, the way it does through a real windshield, with just the slight natural head counter-tilt a pilot makes. <b>v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -4747,20 +4766,38 @@ function updateEngine(dt){
   eng.comp=(eng.comp+eng.compVel*dt+360)%360;
 }
 function drawGauge(cx,x,y,r,face){
+  /* v37 readability: heavy bezel, bright inner rim, matte face with
+     only a whisper of anti-glare sheen so numerals stay high-contrast */
   cx.beginPath(); cx.arc(x,y,r,0,7);
   cx.fillStyle=face; cx.fill();
-  cx.lineWidth=3; cx.strokeStyle='#0c0c0c'; cx.stroke();
-  cx.beginPath(); cx.arc(x,y,r-2.5,0,7); cx.lineWidth=1; cx.strokeStyle='rgba(120,110,90,.7)'; cx.stroke();
+  cx.lineWidth=4; cx.strokeStyle='#050505'; cx.stroke();
+  cx.beginPath(); cx.arc(x,y,r-3,0,7); cx.lineWidth=1.6; cx.strokeStyle='rgba(210,198,160,.85)'; cx.stroke();
+  cx.save(); cx.beginPath(); cx.arc(x,y,r-4,0,7); cx.clip();
+  var sheen=cx.createLinearGradient(x-r,y-r,x+r*0.4,y+r);
+  sheen.addColorStop(0,'rgba(255,255,255,.07)'); sheen.addColorStop(0.45,'rgba(255,255,255,0)');
+  cx.fillStyle=sheen; cx.fillRect(x-r,y-r,r*2,r*2);
+  cx.restore();
 }
 function needle(cx,x,y,r,ang,color,w){
+  /* v37: broader blade, proper counterweight tail, dark edge so a
+     pale needle reads on a black face and a black needle on white */
   cx.save(); cx.translate(x,y); cx.rotate(ang);
-  cx.fillStyle=color; cx.beginPath();
-  cx.moveTo(-w,r*0.22); cx.lineTo(0,-r*0.86); cx.lineTo(w,r*0.22); cx.closePath(); cx.fill();
+  cx.fillStyle=color; cx.strokeStyle='rgba(0,0,0,.55)'; cx.lineWidth=1.1;
+  cx.beginPath();
+  cx.moveTo(-w,r*0.34); cx.lineTo(-w*0.55,-r*0.30); cx.lineTo(0,-r*0.88);
+  cx.lineTo(w*0.55,-r*0.30); cx.lineTo(w,r*0.34); cx.closePath(); cx.fill(); cx.stroke();
   cx.restore();
-  cx.beginPath(); cx.arc(x,y,r*0.11,0,7); cx.fillStyle='#222'; cx.fill();
+  cx.beginPath(); cx.arc(x,y,r*0.13,0,7); cx.fillStyle='#1c1c1c'; cx.fill();
+  cx.lineWidth=1.4; cx.strokeStyle='rgba(230,222,196,.9)'; cx.stroke();
+  cx.beginPath(); cx.arc(x,y,r*0.045,0,7); cx.fillStyle='#e8e2d2'; cx.fill();
+}
+function tickMark(cx,x,y,r,a,len,w,color){
+  cx.strokeStyle=color; cx.lineWidth=w; cx.beginPath();
+  cx.moveTo(x+Math.sin(a)*(r-4-len),y-Math.cos(a)*(r-4-len));
+  cx.lineTo(x+Math.sin(a)*(r-4),y-Math.cos(a)*(r-4)); cx.stroke();
 }
 function gaugeLabel(cx,x,y,txt,color,size){
-  cx.fillStyle=color; cx.font='700 '+(size||10)+'px Georgia,serif'; cx.textAlign='center';
+  cx.fillStyle=color; cx.font='900 '+(size||11)+'px Georgia,serif'; cx.textAlign='center';
   cx.fillText(txt,x,y);
 }
 function updatePanel(dt){
@@ -4768,108 +4805,129 @@ function updatePanel(dt){
   if(!wrap||aircraft!=='cub') return;
   eng.panelT-=dt; if(eng.panelT>0) return; eng.panelT=0.1;
   var cv=document.getElementById('panelCanvas'); if(!cv) return;
-  var cx=cv.getContext('2d'), W=cv.width, H=cv.height;
-  /* black crinkle panel */
-  cx.fillStyle='#161513'; cx.fillRect(0,0,W,H);
-  for(var i=0;i<380;i++){ cx.fillStyle='rgba(255,255,255,'+(Math.random()*0.05)+')'; cx.fillRect(Math.random()*W,Math.random()*H,1.4,1.4); }
-  cx.strokeStyle='#3a362e'; cx.lineWidth=2; cx.strokeRect(1,1,W-2,H-2);
-  var cy=H/2+2, R=52;
+  /* v37: render at the screen's real resolution (device pixel ratio,
+     lightly supersampled) so numerals/ticks stay crisp on the cover
+     screen instead of upscaling a 640px bitmap. Logical size fixed. */
+  var W=640, H=164;
+  var scale=clamp((wrap.clientWidth||W)*(window.devicePixelRatio||1)*1.25/W,1,3);
+  var bw=Math.round(W*scale), bh=Math.round(H*scale);
+  if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
+  var cx=cv.getContext('2d');
+  cx.setTransform(scale,0,0,scale,0,0);
+  /* black crinkle panel, matte anti-glare */
+  cx.fillStyle='#100f0e'; cx.fillRect(0,0,W,H);
+  for(var i=0;i<120;i++){ cx.fillStyle='rgba(255,255,255,'+(Math.random()*0.03)+')'; cx.fillRect(Math.random()*W,Math.random()*H,1.4,1.4); }
+  cx.strokeStyle='#4a4436'; cx.lineWidth=2; cx.strokeRect(1,1,W-2,H-2);
+  var cy=74, R=57;
   function dialAng(frac){ return (-225+frac*270)*Math.PI/180; } /* 270° sweep, gap at bottom */
   /* --- tachometer (black face, RPM ×100) --- */
-  var tx=72; drawGauge(cx,tx,cy,R,'#101010');
-  cx.strokeStyle='#3fae4a'; cx.lineWidth=5; cx.beginPath(); cx.arc(tx,cy,R-8,dialAng(0.55)-Math.PI/2,dialAng(0.92)-Math.PI/2); cx.stroke();
-  cx.strokeStyle='#d43a2a'; cx.beginPath(); cx.arc(tx,cy,R-8,dialAng(0.92)-Math.PI/2,dialAng(1)-Math.PI/2); cx.stroke(); /* redline 2,300 */
+  var tx=72; drawGauge(cx,tx,cy,R,'#0b0b0b');
+  cx.strokeStyle='#35c759'; cx.lineWidth=7; cx.beginPath(); cx.arc(tx,cy,R-14,dialAng(0.55)-Math.PI/2,dialAng(0.92)-Math.PI/2); cx.stroke();
+  cx.strokeStyle='#e5321e'; cx.beginPath(); cx.arc(tx,cy,R-14,dialAng(0.92)-Math.PI/2,dialAng(1)-Math.PI/2); cx.stroke(); /* redline 2,300 */
+  for(var tn=0;tn<=25;tn++){ var ta=dialAng(tn/25);
+    tickMark(cx,tx,cy,R,ta,tn%5===0?11:6,tn%5===0?3.6:2,'#ffffff'); }
   for(var n=0;n<=25;n+=5){
     var a=dialAng(n/25);
-    cx.fillStyle='#e8e2d2'; cx.font='700 13px Georgia,serif'; cx.textAlign='center';
-    cx.fillText(String(n),tx+Math.sin(a)*(R-20),cy-Math.cos(a)*(R-20)+4);
+    cx.fillStyle='#ffffff'; cx.font='900 16px Georgia,serif'; cx.textAlign='center';
+    cx.fillText(String(n),tx+Math.sin(a)*(R-28),cy-Math.cos(a)*(R-28)+5);
   }
-  needle(cx,tx,cy,R,dialAng(clamp(eng.rpm/2500,0,1)),'#e8e2d2',3.4);
-  gaugeLabel(cx,tx,cy+30,'RPM ×100','#cfc7ae',10);
-  cx.fillStyle='#e8e2d2'; cx.fillRect(tx-24,cy+34,48,13);
-  cx.fillStyle='#1a1a1a'; cx.font='700 10px monospace'; cx.textAlign='center';
-  cx.fillText((cub.hours||0).toFixed(1).padStart(6,'0'),tx,cy+44); /* hour meter, accumulates */
+  needle(cx,tx,cy,R,dialAng(clamp(eng.rpm/2500,0,1)),'#ffffff',4);
+  gaugeLabel(cx,tx,cy+31,'RPM ×100','#e8e2d2',11);
+  cx.fillStyle='#f2ecdc'; cx.fillRect(tx-26,cy+36,52,15);
+  cx.fillStyle='#111'; cx.font='700 11px monospace'; cx.textAlign='center';
+  cx.fillText((cub.hours||0).toFixed(1).padStart(6,'0'),tx,cy+47); /* hour meter, accumulates */
   /* --- airspeed (white face, mph; green 38–90, yellow 90–122, red 122) --- */
-  var ax=196; drawGauge(cx,ax,cy,R,'#f2ecdc');
+  var ax=196; drawGauge(cx,ax,cy,R,'#fbf7ea');
   function asiAng(mph){ return dialAng(clamp(mph/140,0,1)); }
-  cx.strokeStyle='#3fae4a'; cx.lineWidth=5; cx.beginPath(); cx.arc(ax,cy,R-8,asiAng(38)-Math.PI/2,asiAng(90)-Math.PI/2); cx.stroke();
-  cx.strokeStyle='#e8c51c'; cx.beginPath(); cx.arc(ax,cy,R-8,asiAng(90)-Math.PI/2,asiAng(122)-Math.PI/2); cx.stroke();
-  cx.strokeStyle='#d43a2a'; cx.lineWidth=3; cx.beginPath();
-  cx.moveTo(ax+Math.sin(asiAng(122))*(R-14),cy-Math.cos(asiAng(122))*(R-14));
+  cx.strokeStyle='#1e9e46'; cx.lineWidth=7; cx.beginPath(); cx.arc(ax,cy,R-14,asiAng(38)-Math.PI/2,asiAng(90)-Math.PI/2); cx.stroke();
+  cx.strokeStyle='#e0a800'; cx.beginPath(); cx.arc(ax,cy,R-14,asiAng(90)-Math.PI/2,asiAng(122)-Math.PI/2); cx.stroke();
+  cx.strokeStyle='#e5321e'; cx.lineWidth=4.5; cx.beginPath();
+  cx.moveTo(ax+Math.sin(asiAng(122))*(R-18),cy-Math.cos(asiAng(122))*(R-18));
   cx.lineTo(ax+Math.sin(asiAng(122))*(R-3),cy-Math.cos(asiAng(122))*(R-3)); cx.stroke();
+  for(var ts=0;ts<=140;ts+=10) tickMark(cx,ax,cy,R,asiAng(ts),ts%20===0?11:6,ts%20===0?3.6:2,'#111');
   for(var s=0;s<=140;s+=20){
     var sa=asiAng(s);
-    cx.fillStyle='#222'; cx.font='700 12px Georgia,serif'; cx.textAlign='center';
-    cx.fillText(String(s),ax+Math.sin(sa)*(R-21),cy-Math.cos(sa)*(R-21)+4);
+    cx.fillStyle='#111'; cx.font='900 15px Georgia,serif'; cx.textAlign='center';
+    cx.fillText(String(s),ax+Math.sin(sa)*(R-28),cy-Math.cos(sa)*(R-28)+5);
   }
-  needle(cx,ax,cy,R,asiAng(cub.ias),'#1a1a1a',3.4);
-  gaugeLabel(cx,ax,cy+30,'MPH','#444',10);
+  needle(cx,ax,cy,R,asiAng(cub.ias),'#111',4);
+  gaugeLabel(cx,ax,cy+31,'MPH','#222',11.5);
   /* --- wet compass (centre) --- */
-  var kx=320; drawGauge(cx,kx,cy,R,'#101010');
+  var kx=320; drawGauge(cx,kx,cy,R,'#0b0b0b');
   cx.save(); cx.beginPath(); cx.arc(kx,cy,R-4,0,7); cx.clip();
+  for(var cd=0;cd<36;cd++){ var cta=(cd*10-eng.comp)*Math.PI/180;
+    tickMark(cx,kx,cy,R,cta,cd%3===0?11:6,cd%3===0?3.6:2,'#ffffff'); }
   var card=['N','3','6','E','12','15','S','21','24','W','30','33'];
   for(var ci=0;ci<12;ci++){
     var ca=(ci*30-eng.comp)*Math.PI/180;
-    cx.fillStyle=(ci%3===0)?'#f5c518':'#e8e2d2';
-    cx.font='900 '+(ci%3===0?16:11)+'px Georgia,serif'; cx.textAlign='center';
-    cx.fillText(card[ci],kx+Math.sin(ca)*(R-19),cy-Math.cos(ca)*(R-19)+5);
-    cx.fillRect(kx+Math.sin(ca)*(R-7)-1,cy-Math.cos(ca)*(R-7)-1,2,2);
+    cx.fillStyle=(ci%3===0)?'#ffd21f':'#ffffff';
+    cx.font='900 '+(ci%3===0?19:13.5)+'px Georgia,serif'; cx.textAlign='center';
+    cx.fillText(card[ci],kx+Math.sin(ca)*(R-27),cy-Math.cos(ca)*(R-27)+6);
   }
   cx.restore();
-  cx.fillStyle='#f5c518'; cx.beginPath();
-  cx.moveTo(kx-6,cy-R+3); cx.lineTo(kx+6,cy-R+3); cx.lineTo(kx,cy-R+13); cx.closePath(); cx.fill();
-  gaugeLabel(cx,kx,cy+34,'COMPASS','#cfc7ae',9);
-  cx.fillStyle='#d8d2bc'; cx.fillRect(kx-44,cy+38,88,15);
-  cx.fillStyle='#333'; cx.font='700 7.5px monospace'; cx.textAlign='center';
-  cx.fillText('DEV N+2 E0 S-2 W0',kx,cy+49); /* deviation card */
+  cx.fillStyle='#ffd21f'; cx.beginPath();
+  cx.moveTo(kx-7,cy-R+2); cx.lineTo(kx+7,cy-R+2); cx.lineTo(kx,cy-R+15); cx.closePath(); cx.fill();
+  gaugeLabel(cx,kx,cy+35,'COMPASS','#e8e2d2',10.5);
+  cx.fillStyle='#e8e2d2'; cx.fillRect(kx-47,cy+40,94,16);
+  cx.fillStyle='#222'; cx.font='700 8.5px monospace'; cx.textAlign='center';
+  cx.fillText('DEV N+2 E0 S-2 W0',kx,cy+51); /* deviation card */
   /* --- altimeter (white face, feet; long needle 100s, short 1000s) --- */
-  var lx=444; drawGauge(cx,lx,cy,R,'#f2ecdc');
+  var lx=444; drawGauge(cx,lx,cy,R,'#fbf7ea');
   var altFt=altIndicatedFt(FIELD_ELEV_FT+Math.max(0,(pos.y-CUB.gear))*3.28084,cub.kollsman||29.92,QNH_INHG); /* reads 600 on the strip only if you set the knob */
+  for(var at=0;at<50;at++) tickMark(cx,lx,cy,R,at/50*Math.PI*2,at%5===0?11:6,at%5===0?3.6:2,'#111');
   for(var an=0;an<10;an++){
     var aa=an/10*Math.PI*2;
-    cx.fillStyle='#222'; cx.font='700 13px Georgia,serif'; cx.textAlign='center';
-    cx.fillText(String(an),lx+Math.sin(aa)*(R-19),cy-Math.cos(aa)*(R-19)+4);
+    cx.fillStyle='#111'; cx.font='900 16px Georgia,serif'; cx.textAlign='center';
+    cx.fillText(String(an),lx+Math.sin(aa)*(R-27),cy-Math.cos(aa)*(R-27)+5);
   }
-  needle(cx,lx,cy,R*0.62,((altFt/1000)%10)/10*Math.PI*2,'#1a1a1a',4.4);
-  needle(cx,lx,cy,R,(altFt%1000)/1000*Math.PI*2,'#1a1a1a',2.8);
-  gaugeLabel(cx,lx,cy+30,'ALT · FT','#444',10);
-  gaugeLabel(cx,lx,cy+42,(cub.kollsman||29.92).toFixed(2),'#666',10); /* Kollsman window */
-  gaugeLabel(cx,lx,cy-24,Math.round(altFt).toLocaleString('en-US'),'#222',12);
+  needle(cx,lx,cy,R*0.62,((altFt/1000)%10)/10*Math.PI*2,'#111',5);
+  needle(cx,lx,cy,R,(altFt%1000)/1000*Math.PI*2,'#111',3.4);
+  gaugeLabel(cx,lx,cy-22,'100 FT','#222',10);
+  gaugeLabel(cx,lx,cy+31,'ALTIMETER','#222',10.5);
+  cx.fillStyle='#111'; cx.fillRect(lx-24,cy+36,48,16);
+  cx.fillStyle='#fbf7ea'; cx.font='700 11.5px monospace'; cx.textAlign='center';
+  cx.fillText((cub.kollsman||29.92).toFixed(2),lx,cy+48); /* Kollsman window */
   /* --- combined oil pressure / temperature (white face, two needles) --- */
-  var ox=568; drawGauge(cx,ox,cy,R,'#f2ecdc');
-  cx.strokeStyle='#3fae4a'; cx.lineWidth=4;
-  cx.beginPath(); cx.arc(ox,cy,R-9,dialAng(0.35)-Math.PI/2,dialAng(0.8)-Math.PI/2); cx.stroke();
+  var ox=568; drawGauge(cx,ox,cy,R,'#fbf7ea');
+  cx.strokeStyle='#1e9e46'; cx.lineWidth=6;
+  cx.beginPath(); cx.arc(ox,cy,R-14,dialAng(0.35)-Math.PI/2,dialAng(0.8)-Math.PI/2); cx.stroke();
+  for(var ot=0;ot<=60;ot+=10) tickMark(cx,ox,cy,R,dialAng(ot/60),ot%20===0?11:6,ot%20===0?3.6:2,'#111');
   for(var on=0;on<=60;on+=20){
     var oa=dialAng(on/60);
-    cx.fillStyle='#222'; cx.font='700 11px Georgia,serif'; cx.textAlign='center';
-    cx.fillText(String(on),ox+Math.sin(oa)*(R-20),cy-Math.cos(oa)*(R-20)+4);
+    cx.fillStyle='#111'; cx.font='900 13.5px Georgia,serif'; cx.textAlign='center';
+    cx.fillText(String(on),ox+Math.sin(oa)*(R-28),cy-Math.cos(oa)*(R-28)+5);
   }
-  needle(cx,ox,cy,R,dialAng(clamp(eng.oilP/60,0,1)),'#1a1a1a',3);
-  needle(cx,ox,cy,R*0.78,dialAng(clamp((eng.oilT-50)/220,0,1)),'#c23b2a',2.6);
-  gaugeLabel(cx,ox,cy+28,'OIL PSI','#444',9);
-  gaugeLabel(cx,ox,cy+40,'TEMP °F','#c23b2a',9);
+  needle(cx,ox,cy,R,dialAng(clamp(eng.oilP/60,0,1)),'#111',3.6);
+  needle(cx,ox,cy,R*0.78,dialAng(clamp((eng.oilT-50)/220,0,1)),'#d92b18',3.2);
+  gaugeLabel(cx,ox,cy+29,'OIL PSI','#222',10.5);
+  gaugeLabel(cx,ox,cy+42,'TEMP °F','#d92b18',10.5);
   /* --- ball inclinometer, dead centre below the compass --- */
-  var bx=kx, by=H-17;
-  cx.fillStyle='#0c0c0c'; cx.beginPath();
-  if(cx.roundRect) cx.roundRect(bx-46,by-10,92,20,10); else cx.rect(bx-46,by-10,92,20);
-  cx.fill(); cx.strokeStyle='#3a362e'; cx.lineWidth=1.5; cx.stroke();
-  cx.strokeStyle='#e8e2d2'; cx.lineWidth=2;
-  [-9,9].forEach(function(off){ cx.beginPath(); cx.moveTo(bx+off,by-8); cx.lineTo(bx+off,by+8); cx.stroke(); });
-  var ballX=bx-clamp(cub.beta*230,-36,36); /* ball to the low wing in a slip — opposite the yaw string */
-  cx.beginPath(); cx.arc(ballX,by,7.5,0,7); cx.fillStyle='#141414'; cx.fill();
-  cx.strokeStyle='#888'; cx.lineWidth=1; cx.stroke();
-  cx.beginPath(); cx.arc(ballX-2.4,by-2.4,2.2,0,7); cx.fillStyle='rgba(255,255,255,.75)'; cx.fill();
+  var bx=kx, by=H-18;
+  cx.fillStyle='#050505'; cx.beginPath();
+  if(cx.roundRect) cx.roundRect(bx-52,by-12,104,24,12); else cx.rect(bx-52,by-12,104,24);
+  cx.fill(); cx.strokeStyle='#6b6350'; cx.lineWidth=2; cx.stroke();
+  cx.strokeStyle='#ffffff'; cx.lineWidth=3;
+  [-10,10].forEach(function(off){ cx.beginPath(); cx.moveTo(bx+off,by-10); cx.lineTo(bx+off,by+10); cx.stroke(); });
+  var ballX=bx-clamp(cub.beta*230,-40,40); /* ball to the low wing in a slip — opposite the yaw string */
+  cx.beginPath(); cx.arc(ballX,by,9,0,7); cx.fillStyle='#0a0a0a'; cx.fill();
+  cx.strokeStyle='#e8e2d2'; cx.lineWidth=1.6; cx.stroke();
+  cx.beginPath(); cx.arc(ballX-3,by-3,2.8,0,7); cx.fillStyle='rgba(255,255,255,.9)'; cx.fill();
   /* --- cork-and-wire fuel gauge, ahead of the windshield (right end) --- */
-  var fx=W-20;
-  cx.strokeStyle='#8a9296'; cx.lineWidth=2;
-  cx.beginPath(); cx.moveTo(fx,14); cx.lineTo(fx,H-14); cx.stroke();
+  var fx=W-18;
+  cx.strokeStyle='#c7ced2'; cx.lineWidth=3;
+  cx.beginPath(); cx.moveTo(fx,20); cx.lineTo(fx,H-22); cx.stroke();
+  cx.fillStyle='#e8e2d2'; cx.font='900 9.5px Georgia,serif'; cx.textAlign='center';
+  cx.fillText('F',fx-11,27); cx.fillText('E',fx-11,H-19);
+  cx.strokeStyle='#e8e2d2'; cx.lineWidth=2;
+  [20,(20+H-22)/2,H-22].forEach(function(ty){ cx.beginPath(); cx.moveTo(fx-6,ty); cx.lineTo(fx+6,ty); cx.stroke(); });
   var sloshAmp=1.5+(cub.buffet||0)*8+Math.abs(cub.phi)*7+Math.abs(cub.gearVel||0)*4+(cub.turbAmp||0)*5;
-  var corkY=H-16-(cub.fuel/12)*(H-38)+(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*sloshAmp; /* cork bobs: turbulence, turns, ground bumps */
-  cx.fillStyle='#c9a86a'; cx.fillRect(fx-6,corkY-5,12,10);
-  cx.strokeStyle='#6e5a41'; cx.lineWidth=1; cx.strokeRect(fx-6,corkY-5,12,10);
-  cx.fillStyle='#cfc7ae'; cx.font='700 8.5px Georgia,serif'; cx.textAlign='center';
-  cx.fillText('FUEL',fx,11);
-  cx.fillText(cub.fuel.toFixed(0),fx,H-3);
+  var corkY=(H-22)-(cub.fuel/12)*((H-22)-20)+(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*sloshAmp; /* cork bobs: turbulence, turns, ground bumps */
+  cx.fillStyle='#d8b878'; cx.fillRect(fx-8,corkY-6.5,16,13);
+  cx.strokeStyle='#4a3a26'; cx.lineWidth=2; cx.strokeRect(fx-8,corkY-6.5,16,13);
+  cx.fillStyle='#ffffff'; cx.font='900 10.5px Georgia,serif'; cx.textAlign='center';
+  cx.fillText('FUEL',fx,12);
+  cx.font='900 12px Georgia,serif';
+  cx.fillText(cub.fuel.toFixed(0),fx,H-4);
 }
 
 /* ================= LITTLE DETAILS (v27) =================
