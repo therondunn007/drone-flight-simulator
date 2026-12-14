@@ -538,6 +538,50 @@
     body.gps-big #cubControls{display:flex;}
     #cubPanel{left:50%;}
   }
+
+  /* ================= v34 CUB OPTIONS MENU =================
+     Theron: the left Cub options were still in the way folded AND
+     unfolded, some covering the stick. They now collapse into ONE
+     compact pill on the left edge (top:46%, clear of both stick discs
+     at every size — geometry-tested in test-v34.js). Tap the pill to
+     open the options panel; tap the pill again, tap anywhere outside,
+     or choose an option to close it (trim stays open for repeated
+     cranking; brake closes on release so tap/hold is untouched).
+     The pill itself shows 🛑 BRAKES SET at a glance when latched. */
+  #cubCtlToggle{position:absolute;left:calc(8px + env(safe-area-inset-left));top:46%;transform:translateY(-50%);z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(245,197,24,.7);background:rgba(8,14,12,.85);color:#ffe9a8;font-weight:900;font-size:17px;line-height:1.05;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.4);touch-action:none;user-select:none;-webkit-user-select:none;}
+  #cubCtlToggle small{display:block;font-size:7.5px;letter-spacing:.1em;color:var(--muted);font-weight:800;margin-top:1px;}
+  #cubCtlToggle:active{transform:translateY(-50%) scale(.95);}
+  #cubCtlToggle.brakes-set{background:#d43a2a;border-color:#ffb3a0;color:#fff;}
+  #cubCtlToggle.brakes-set small{color:#ffe1da;}
+  body.cub-mode:not(.cub-outside) #cubCtlToggle{display:flex;}
+  body.ui-1 #cubCtlToggle,body.menu-open #cubCtlToggle{display:none !important;}
+  /* options panel: hidden unless opened; anchored mid-left, clear of sticks */
+  #cubControls{display:none !important;}
+  body.cub-ctl-open.cub-mode:not(.cub-outside) #cubControls{display:flex !important;left:calc(8px + env(safe-area-inset-left));top:46%;transform:translateY(-50%);gap:6px;padding:8px;background:rgba(8,14,12,.92);border:1px solid rgba(245,197,24,.55);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.5);z-index:9;}
+  body.cub-ctl-open.cub-mode #cubControls button{min-width:96px;min-height:46px;}
+  body.ui-1 #cubControls,body.menu-open #cubControls{display:none !important;}
+  @media (max-width:560px) and (orientation:portrait){
+    body.cub-ctl-open.cub-mode:not(.cub-outside) #cubControls{left:calc(6px + env(safe-area-inset-left));}
+    body.cub-ctl-open.cub-mode #cubControls button{min-width:88px;min-height:42px;font-size:12px;}
+  }
+  /* short landscape (cover sideways): 2x4 grid under the telemetry,
+     bottom edge above the left stick disc */
+  @media (orientation:landscape) and (max-height:500px){
+    body.cub-ctl-open.cub-mode:not(.cub-outside) #cubControls{display:grid !important;grid-template-columns:1fr 1fr;gap:5px;top:calc(48px + env(safe-area-inset-top));transform:none;left:calc(6px + env(safe-area-inset-left));padding:6px;}
+    body.cub-ctl-open.cub-mode #cubControls button{min-width:80px;min-height:34px;font-size:11.5px;padding:4px 6px;}
+    #cubCtlToggle{width:52px;height:52px;font-size:15px;}
+  }
+  /* enlarged Garmin: collapsed pill only, GPS yields the pill's width;
+     opening the options gives the slim rail of v30, still clear */
+  @media (max-width:560px){
+    body.gps-big #gpsUnit{width:calc(100vw - 76px);}
+    body.gps-big.cub-ctl-open.cub-mode:not(.cub-outside) #cubControls{left:calc(4px + env(safe-area-inset-left));top:50%;padding:4px;gap:4px;}
+    body.gps-big.cub-ctl-open.cub-mode #cubControls button{min-width:52px;width:52px;min-height:42px;font-size:9px;padding:4px 2px;}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    body.gps-big.cub-ctl-open.cub-mode:not(.cub-outside) #cubControls{display:grid !important;}
+    body.gps-big.cub-ctl-open.cub-mode #cubControls button{min-width:80px;width:auto;min-height:34px;font-size:11.5px;}
+  }
 </style>
 </head>
 <body>
@@ -634,7 +678,9 @@
     <div id="cubWarn">STALL</div>
   </div>
 
-  <div id="cubControls" aria-label="Cub heel brakes, trim crank and carb heat">
+  <button id="cubCtlToggle" type="button" aria-expanded="false" aria-controls="cubControls" aria-label="Cub options menu — brakes, trim, carb heat, mags, door, Kollsman. Tap to open" title="Cub options: tap to open / close">🛩️<small>OPTIONS</small></button>
+
+  <div id="cubControls" aria-label="Cub options: view, heel brakes, trim crank, carb heat, mags, door, Kollsman">
     <button id="cubCamBtn" type="button">📷 CHASE<small>COCKPIT ⇄ CHASE</small></button>
     <button id="cubBrakeBtn" type="button" aria-pressed="false">🛑 BRAKE<small>TAP = SET · HOLD = BRAKE</small></button>
     <button id="cubTrimUpBtn" type="button">↟ TRIM +<small>NOSE-UP CRANK</small></button>
@@ -711,7 +757,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v33</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v34</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -773,7 +819,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v34:</b> the Cub's left-side options (view, brakes, trim, carb heat, mags, door, Kollsman) collapse into one 🛩️ OPTIONS pill on the left edge — clear of both sticks, folded or unfolded. Tap it to open them, tap outside or choose one to close. If the brakes are set, the pill itself shows 🛑 BRAKES SET so you can see it at a glance. <b>v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -792,7 +838,7 @@
         <div class="cg"><b>🕊️ Free Fly is home</b><span>No timer, no fail state. Explore the huge pasture, forest edge, barn interior and all four ponds however you like — challenges never lock or interrupt free flight. The objective line under the top buttons can be tapped to dismiss it.</span></div>
 
         <div class="cg"><b>🌍 Two worlds + 🗺️ Places</b><span>🌍 World button (menu, settings, start card or Places) switches Tennessee ⇄ Fantasy — same home strip and fuel drum either way. ☰ Menu → 🗺️ Places jumps you across the active world (the drone arrives hovering, the Cub in cruise). Home brings you back to the pasture and strip. The ceiling is 12,500 ft everywhere.</span></div>
-        <div class="cg"><b>🛩️ Piper J-3 Cub — controls</b><span>☰ Menu → aircraft button swaps the drone for a 65 hp J-3 on the grass strip (runway 09/27). <b>Right stick is the Cub's stick:</b> ↑↓ elevator (PULL back/down = nose up), ←→ ailerons. <b>Left stick:</b> ↑↓ throttle — it <b>holds where you set it</b>, like a real quadrant, not spring-centered — and ←→ rudder pedals, springing back to neutral. <b>🛑 BRAKE</b> button = heel brakes: <b>tap</b> to set/release them parking-brake style (BRAKES SET stays on), <b>press and hold</b> for momentary braking that releases when you let go; <kbd>B</kbd> works too. <b>↟/↡ TRIM</b> buttons = the J-3 trim crank, usable in flight (<kbd>[</kbd>/<kbd>]</kbd>). <b>🌡️ CARB HEAT</b> toggles carb heat (<kbd>C</kbd> in Cub mode): long low-power descents without it can ice the carb — rough running and fading power — pull heat to clear it; heat costs a little power while it's on. Keyboard: <kbd>W</kbd>/<kbd>S</kbd> throttle, <kbd>A</kbd>/<kbd>D</kbd> rudder, arrows = stick. Tail rises ~25 mph, rotate ~45, stall 38, Vy 55, cruise 75, Vne 122, no flaps — slip her to get down steep. Coordinate with rudder or she'll tell you: adverse yaw, P-factor and torque are all in there.</span></div>
+        <div class="cg"><b>🛩️ Piper J-3 Cub — controls</b><span>☰ Menu → aircraft button swaps the drone for a 65 hp J-3 on the grass strip (runway 09/27). <b>Right stick is the Cub's stick:</b> ↑↓ elevator (PULL back/down = nose up), ←→ ailerons. <b>Left stick:</b> ↑↓ throttle — it <b>holds where you set it</b>, like a real quadrant, not spring-centered — and ←→ rudder pedals, springing back to neutral. The Cub options (view, brakes, trim, carb heat, mags, door, Kollsman) live behind the 🛩️ <b>OPTIONS</b> pill on the left edge — tap to open, tap outside or choose to close; the pill shows 🛑 BRAKES SET while the parking latch is on. <b>🛑 BRAKE</b> button = heel brakes: <b>tap</b> to set/release them parking-brake style (BRAKES SET stays on), <b>press and hold</b> for momentary braking that releases when you let go; <kbd>B</kbd> works too. <b>↟/↡ TRIM</b> buttons = the J-3 trim crank, usable in flight (<kbd>[</kbd>/<kbd>]</kbd>). <b>🌡️ CARB HEAT</b> toggles carb heat (<kbd>C</kbd> in Cub mode): long low-power descents without it can ice the carb — rough running and fading power — pull heat to clear it; heat costs a little power while it's on. Keyboard: <kbd>W</kbd>/<kbd>S</kbd> throttle, <kbd>A</kbd>/<kbd>D</kbd> rudder, arrows = stick. Tail rises ~25 mph, rotate ~45, stall 38, Vy 55, cruise 75, Vne 122, no flaps — slip her to get down steep. Coordinate with rudder or she'll tell you: adverse yaw, P-factor and torque are all in there.</span></div>
         <div class="cg"><b>🌀 Stalls &amp; spins — the real thing</b><span>She stalls at 38 mph power-off (faster in a turn — Vs × √load factor), with airframe buffet, mushy controls and fading wind noise — she never had a stall horn, or electrics to run one — then the nose drop and a wing drop if you're uncoordinated. Stall her with rudder in and she'll spin: incipient first, then developed autorotation, nose steep down, airspeed staying low. Recover the real way — <b>PARE</b>: <b>P</b>ower idle, <b>A</b>ilerons neutral, <b>R</b>udder full opposite the rotation, <b>E</b>levator briskly forward to break the stall — then ease out of the dive. Wrong inputs (aileron into the spin, pulling back, power left in) delay or prevent recovery. A spiral dive is different: airspeed and G build — throttle idle, wings level, then pull.</span></div>
         <div class="cg"><b>🌀 Hand-prop, mags, door &amp; rear seat</b><span>She has <b>no starter and no electrics</b>: tap the fuel valve on, pump the primer 2–3 times cold (none warm — over-prime and she floods; clear her with throttle full, mags OFF, a couple of dead swings), crack the throttle with the left stick, mags BOTH (“contact!”), set fuel/prime/mags/throttle from beside the cockpit, step out to the nose (outside view, brakes and chocks holding her), hold the heel brakes and swipe down across the prop blade — she coughs, catches and settles to a ~600 rpm idle, then tap 🧗 Climb in for the rear-seat solo cockpit view (vintage panel, cork gauge, Garmin on the dash, door state visible) with the engine running. The 📷 button in the Cub controls toggles one-tap between cockpit and external chase (whole Cub, wood/brass prop, control surfaces moving) in flight; 🎥 reset-and-lock still governs chase panning. Swing with mags OFF and she just turns over dead; swing with lots of throttle and no brakes and she'll surge forward and teach you why. A skip-to-running option is there for repeat starts (full-throttle static ~2,150, redline 2,300; rpm rises in a dive and falls in a climb like a fixed-pitch prop should). After the first time you can tick “skip the sequence” for a one-tap start. The <b>🧲 MAGS</b> button cycles OFF/L/R/BOTH — do a run-up mag check on the brakes and watch each mag drop ~85 rpm; flying on one mag costs a little power and smoothness. <b>No mixture control</b> — the A-65 J-3 runs fixed mixture; power simply falls off with altitude. The <b>🚪 DOOR</b> button opens the split door (top half up, bottom half down) for open-air flying — more wind in your ears, a touch more drag. FPV cam in the Cub is the <b>rear seat</b>, solo over the nose, exactly as a J-3 is flown alone. Firm arrivals bounce on the <b>bungee-cord gear</b> — springy, not damped — so hold her off or go around.</span></div>
         <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash works like the real handheld: tap to enlarge, PAGE cycles Satellite/Position/Map/HSI/Route, NRST lists nearest places, D-&gt; goes direct-to with the magenta line and CDI, IN/OUT zoom, MENU for orientation/declutter/backlight, ENTER declutters the map. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over sunlit farmland and towns in Tennessee (over the desert in Fantasy); expect sink over water and forest. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
@@ -2729,6 +2775,21 @@ document.getElementById('gpsUnit').addEventListener('click',function(e){ if(gpsB
 
 /* Cub cockpit controls: heel brakes (tap=set latch, hold=momentary), trim, carb heat */
 function brakeTapDecision(durMs,cancelled){ return (!cancelled&&durMs<350)?'toggle':'momentary'; }
+/* v34: Cub options collapse into one pill (Theron: left options were
+   still in the way and covering the stick, folded and unfolded).
+   Tap pill = open/close; outside tap closes; choosing an option
+   closes (trim stays open to crank repeatedly; brake closes on
+   release so tap-latch / hold-momentary is preserved exactly).
+   No long-press-brake on the pill: tap already means open, so a
+   second meaning would be ambiguous — the pill instead shows
+   🛑 BRAKES SET at a glance while the latch is on. */
+var cubCtlOpen=false;
+function setCubCtlOpen(open){
+  cubCtlOpen=!!open;
+  document.body.classList.toggle('cub-ctl-open',cubCtlOpen);
+  var t=document.getElementById('cubCtlToggle');
+  if(t) t.setAttribute('aria-expanded',cubCtlOpen?'true':'false');
+}
 function paintCubControls(){
   if(typeof cub==='undefined'||!cub) return;
   var bb=document.getElementById('cubBrakeBtn');
@@ -2737,6 +2798,11 @@ function paintCubControls(){
     bb.innerHTML=cub.brakeLatch?'🛑 BRAKES SET<small>TAP TO RELEASE</small>'
       :(cub.brakeHold?'🛑 BRAKING<small>LET GO TO RELEASE</small>'
       :'🛑 BRAKE<small>TAP = SET · HOLD = BRAKE</small>'); }
+  var tg=document.getElementById('cubCtlToggle');
+  if(tg){ var latched=!!cub.brakeLatch;
+    tg.classList.toggle('brakes-set',latched);
+    tg.innerHTML=latched?'🛑<small>BRAKES SET</small>':(cub.brakeHold?'🛑<small>BRAKING</small>':'🛩️<small>OPTIONS</small>');
+    tg.setAttribute('aria-label',latched?'Cub options menu — brakes are SET. Tap to open':'Cub options menu — brakes, trim, carb heat, mags, door, Kollsman. Tap to open'); }
   var cb=document.getElementById('cubCarbBtn');
   if(cb){ cb.classList.toggle('on',!!cub.carbHeat); cb.setAttribute('aria-pressed',cub.carbHeat?'true':'false');
     var st=document.getElementById('cubCarbState'); if(st) st.textContent=cub.carbHeat?'ON — CLEARING ICE':'OFF'; }
@@ -2767,6 +2833,17 @@ function toggleCarbHeat(){
   beep(cub.carbHeat?880:620,0.1,0.08);
 }
 (function wireCubControls(){
+  var tg=document.getElementById('cubCtlToggle');
+  if(tg) tg.addEventListener('click',function(){ initAudio(); setCubCtlOpen(!cubCtlOpen);
+    if(cubCtlOpen) toast('🛩️ Cub options — tap outside or choose to close; trim stays open to crank',1800); });
+  /* outside tap closes the panel but never swallows the tap: a stick
+     grab still flies, a view drag still turns the head */
+  document.addEventListener('pointerdown',function(e){
+    if(!cubCtlOpen) return;
+    if(e.target.closest&&e.target.closest('#cubControls,#cubCtlToggle')) return;
+    setCubCtlOpen(false);
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cubCtlOpen) setCubCtlOpen(false); });
   var bb=document.getElementById('cubBrakeBtn');
   if(bb){
     /* v32 tap-vs-hold brakes (Theron): TAP (<350 ms) toggles the parking
@@ -2785,9 +2862,9 @@ function toggleCarbHeat(){
       if(brakeTapDecision(dur,false)==='toggle'){ cub.brakeLatch=!cub.brakeLatch;
         toast(cub.brakeLatch?'🛑 Brakes SET — she\'ll stay put. Tap BRAKE to release':'🛑 Brakes released',1800);
         beep(cub.brakeLatch?520:700,0.08,0.07); }
-      syncBrake(); });
+      syncBrake(); setCubCtlOpen(false); });
     var cancelPress=function(e){ if(pressId!==null&&e.pointerId!==undefined&&e.pointerId!==pressId) return;
-      pressId=null; cub.brakeHold=false; syncBrake(); };
+      pressId=null; cub.brakeHold=false; syncBrake(); setCubCtlOpen(false); };
     bb.addEventListener('pointercancel',cancelPress);
     bb.addEventListener('pointerleave',cancelPress);
     bb.addEventListener('lostpointercapture',cancelPress);
@@ -2802,23 +2879,23 @@ function toggleCarbHeat(){
     b.addEventListener('contextmenu',function(e){ e.preventDefault(); });
   });
   var cb=document.getElementById('cubCarbBtn');
-  if(cb) cb.addEventListener('click',function(){ toggleCarbHeat(); });
+  if(cb) cb.addEventListener('click',function(){ toggleCarbHeat(); setCubCtlOpen(false); });
   var camB=document.getElementById('cubCamBtn');
   if(camB) camB.addEventListener('click',function(){ initAudio();
     camMode=(camMode===1)?0:1; snapCam=true;
     var cb3=document.getElementById('cameraBtn'); if(cb3) cb3.textContent='📷 '+camLabel();
     paintCubControls();
-    toast(camMode===1?'📷 Cockpit — rear seat solo. Drag the view to look left/right; double-tap to centre':'📷 Chase — whole Cub, wood/brass prop, surfaces moving'); });
+    setCubCtlOpen(false); toast(camMode===1?'📷 Cockpit — rear seat solo. Drag the view to look left/right; double-tap to centre':'📷 Chase — whole Cub, wood/brass prop, surfaces moving'); });
   var mb=document.getElementById('cubMagBtn');
-  if(mb) mb.addEventListener('click',function(){ cycleMags(); });
+  if(mb) mb.addEventListener('click',function(){ cycleMags(); setCubCtlOpen(false); });
   var db=document.getElementById('cubDoorBtn');
-  if(db) db.addEventListener('click',function(){ toggleDoor(); });
+  if(db) db.addEventListener('click',function(){ toggleDoor(); setCubCtlOpen(false); });
   var ab=document.getElementById('cubAltBtn');
   if(ab) ab.addEventListener('click',function(){ initAudio();
     if(cub.onGround){ cub.kollsman=QNH_INHG;
       toast('🎚️ Kollsman set '+QNH_INHG.toFixed(2)+' — altimeter reads field elevation 600 ft',3000); }
     else toast('🎚️ Kollsman '+(cub.kollsman||29.92).toFixed(2)+' · QNH '+QNH_INHG.toFixed(2)+' — set it on the ground to 600 ft',3000);
-    paintCubControls(); beep(760,0.08,0.07); });
+    paintCubControls(); beep(760,0.08,0.07); setCubCtlOpen(false); });
   var fb=document.getElementById('cubFuelBtn');
   if(fb) fb.addEventListener('click',function(){ initAudio(); cub.fuelOn=!cub.fuelOn; paintCubStart();
     toast(cub.fuelOn?'⛽ Fuel valve ON — gravity feed from the nose tank':'⛽ Fuel valve OFF'); beep(660,0.08,0.07); });
@@ -3547,7 +3624,7 @@ function setAircraft(kind){
   var hud=document.getElementById('cubHud'); if(hud) hud.style.display=(kind==='cub')?'flex':'none';
   var pnl=document.getElementById('cubPanel'); if(pnl) pnl.style.display=(kind==='cub')?'block':'none';
   var gps=document.getElementById('gpsUnit'); if(gps) gps.style.display=(kind==='cub'&&gpsOn)?'block':'none';
-  var ctl=document.getElementById('cubControls'); if(ctl) ctl.style.display=(kind==='cub')?'flex':'none'; paintCubStart();
+  setCubCtlOpen(false); paintCubStart();
   var battLbl=document.getElementById('battPct');
   if(battLbl&&battLbl.parentElement&&battLbl.parentElement.firstChild) battLbl.parentElement.firstChild.textContent=(kind==='cub')?'FUEL ':'BATTERY ';
   if(kind==='cub'){
