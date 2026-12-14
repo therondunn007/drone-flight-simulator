@@ -444,6 +444,10 @@
   #cubStart .linkish{background:none;border:none;color:#9fd8ff;min-height:30px;font-size:12px;text-decoration:underline;}
   @media (orientation:portrait){ #cubStart{width:94vw;min-width:0;bottom:calc(196px + env(safe-area-inset-bottom));max-height:calc(100dvh - 330px);} }
   @media (orientation:landscape) and (max-height:500px){ #cubStart{width:min(470px,calc(100vw - 320px));padding:8px 10px;} #cubStart button{min-height:46px;} #cubStart p{display:none;} }
+  /* v33: look-forward pill, only while the head is turned in the cockpit */
+  #lookFwdBtn{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;display:none;pointer-events:auto;background:rgba(8,14,12,.85);color:#ffe9a8;border:1px solid rgba(245,197,24,.65);border-radius:999px;padding:9px 16px;font-weight:900;font-size:13px;box-shadow:0 8px 22px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;}
+  body.head-off #lookFwdBtn{display:block;}
+  body.ui-1 #lookFwdBtn,body.ui-2 #lookFwdBtn,body.menu-open #lookFwdBtn{display:none !important;}
   body.ui-1 #cubHud,body.ui-1 #gpsUnit,body.ui-1 #cubPanel,body.ui-1 #cubControls,body.ui-1 #cubStart{display:none !important;}
   body.menu-open #gpsUnit,body.menu-open #cubControls{display:none !important;}
   body.ui-2 #gpsUnit{display:none !important;}
@@ -659,6 +663,8 @@
     <button id="cubFullStartBtn" class="linkish" type="button" style="display:none">Do the full hand-prop sequence</button>
   </div>
 
+  <button id="lookFwdBtn" type="button" title="Centre your head — look forward again (or double-tap the view)">👀 LOOK FWD</button>
+
   <div id="cubPanel" aria-label="Vintage J-3 instrument panel"><canvas id="panelCanvas" width="640" height="148"></canvas></div>
 
   <div id="gpsUnit" aria-label="Garmin GPSMAP 295 — tap to enlarge" title="Tap to enlarge · tap GARMIN to shrink">
@@ -705,7 +711,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v32</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v33</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -767,7 +773,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v33:</b> turn your head in the Cub cockpit — drag on the view to look left and right (up and down too), check traffic, watch the wingtip, look down at the strip in the pattern. Your head stays where you leave it; double-tap the view or tap 👀 LOOK FWD to centre it again. <b>v32:</b> parked means parked — chocks and static friction hold her against wind drift, weathervaning and crosswind shove until you add throttle to taxi (the ASI still reads a headwind sitting still, like the real thing). And you can see out of the cockpit now: the rear-seat eye point sits at real head height over the panel and cowl — runway edges and horizon in the three-point attitude, clear forward view tail-up and in flight, wing and struts framing it. Brakes work both ways now: tap to set them parking-style, hold for momentary. <b>v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -790,6 +796,7 @@
         <div class="cg"><b>🌀 Stalls &amp; spins — the real thing</b><span>She stalls at 38 mph power-off (faster in a turn — Vs × √load factor), with airframe buffet, mushy controls and fading wind noise — she never had a stall horn, or electrics to run one — then the nose drop and a wing drop if you're uncoordinated. Stall her with rudder in and she'll spin: incipient first, then developed autorotation, nose steep down, airspeed staying low. Recover the real way — <b>PARE</b>: <b>P</b>ower idle, <b>A</b>ilerons neutral, <b>R</b>udder full opposite the rotation, <b>E</b>levator briskly forward to break the stall — then ease out of the dive. Wrong inputs (aileron into the spin, pulling back, power left in) delay or prevent recovery. A spiral dive is different: airspeed and G build — throttle idle, wings level, then pull.</span></div>
         <div class="cg"><b>🌀 Hand-prop, mags, door &amp; rear seat</b><span>She has <b>no starter and no electrics</b>: tap the fuel valve on, pump the primer 2–3 times cold (none warm — over-prime and she floods; clear her with throttle full, mags OFF, a couple of dead swings), crack the throttle with the left stick, mags BOTH (“contact!”), set fuel/prime/mags/throttle from beside the cockpit, step out to the nose (outside view, brakes and chocks holding her), hold the heel brakes and swipe down across the prop blade — she coughs, catches and settles to a ~600 rpm idle, then tap 🧗 Climb in for the rear-seat solo cockpit view (vintage panel, cork gauge, Garmin on the dash, door state visible) with the engine running. The 📷 button in the Cub controls toggles one-tap between cockpit and external chase (whole Cub, wood/brass prop, control surfaces moving) in flight; 🎥 reset-and-lock still governs chase panning. Swing with mags OFF and she just turns over dead; swing with lots of throttle and no brakes and she'll surge forward and teach you why. A skip-to-running option is there for repeat starts (full-throttle static ~2,150, redline 2,300; rpm rises in a dive and falls in a climb like a fixed-pitch prop should). After the first time you can tick “skip the sequence” for a one-tap start. The <b>🧲 MAGS</b> button cycles OFF/L/R/BOTH — do a run-up mag check on the brakes and watch each mag drop ~85 rpm; flying on one mag costs a little power and smoothness. <b>No mixture control</b> — the A-65 J-3 runs fixed mixture; power simply falls off with altitude. The <b>🚪 DOOR</b> button opens the split door (top half up, bottom half down) for open-air flying — more wind in your ears, a touch more drag. FPV cam in the Cub is the <b>rear seat</b>, solo over the nose, exactly as a J-3 is flown alone. Firm arrivals bounce on the <b>bungee-cord gear</b> — springy, not damped — so hold her off or go around.</span></div>
         <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash works like the real handheld: tap to enlarge, PAGE cycles Satellite/Position/Map/HSI/Route, NRST lists nearest places, D-&gt; goes direct-to with the magenta line and CDI, IN/OUT zoom, MENU for orientation/declutter/backlight, ENTER declutters the map. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over sunlit farmland and towns in Tennessee (over the desert in Fantasy); expect sink over water and forest. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
+        <div class="cg"><b>👀 Cockpit head-look</b><span>In the Cub cockpit, drag a finger on the open view to turn your head — left and right to about 120°, up and down too — check traffic, see the wingtip and struts, look down at the strip on base. It stays where you leave it; double-tap the view or tap the 👀 LOOK FWD pill to centre. Drags that start on a stick still fly the airplane. 🎥 Reset view centres your head and locks it; tap again to unlock.</span></div>
         <div class="cg"><b>🎥 Reset + lock view</b><span>Tap 🎥 Reset view once: the camera snaps behind you AND locks, so stray pans can't move it mid-flight (button shows 🔒 View locked). Tap it again to unlock and pan freely. Keyboard: <kbd>V</kbd>.</span></div>
         <div class="cg"><b>🎵 Ambient music</b><span>A slow, calm synthesized pad drifts along while you free-fly (it fades out during challenges). Turn it on or off any time in ⚙️ Settings — the 🔊 Sound button mutes everything, music included.</span></div>
       </div>
@@ -2188,6 +2195,28 @@ var camMode=0; var camModes=['Chase cam','FPV cam','High cam'];
 /* free-look (follow modes only, never FPV): drag on the open screen to orbit the
    camera around the drone; Reset view / V snaps it back behind the drone */
 var freeAz=0, freeElOff=0, snapCam=false;
+/* v33 cockpit head-look (Theron: "in the cockpit view of the cub I want
+   to be able to look left and right"): drag on the open cockpit view
+   turns the head in the rear seat. Yaw + = look right, pitch + = look
+   up; targets are what the finger asks for, S values are damped toward
+   them each frame so the head turns smoothly and stays where left. */
+var HEAD_YAW_MAX=2.094, HEAD_PITCH_MAX=0.698, HEAD_PITCH_MIN=-0.873; /* ±120°, +40°/-50° */
+var headYawT=0, headPitchT=0, headYawS=0, headPitchS=0;
+function headLookActive(){ return typeof aircraft!=='undefined'&&aircraft==='cub'&&camMode===1&&!(typeof cub!=='undefined'&&cub&&cub.outside); }
+function paintHeadBtn(){
+  var off=headLookActive()&&(Math.abs(headYawT)>0.06||Math.abs(headPitchT)>0.06);
+  if(document.body.classList.contains('head-off')!==off) document.body.classList.toggle('head-off',off);
+}
+function recenterHead(snap){
+  headYawT=0; headPitchT=0;
+  if(snap){ headYawS=0; headPitchS=0; }
+  paintHeadBtn();
+}
+function headDrag(dx,dy){
+  headYawT=clamp(headYawT+dx*0.0055,-HEAD_YAW_MAX,HEAD_YAW_MAX);
+  headPitchT=clamp(headPitchT-dy*0.0045,HEAD_PITCH_MIN,HEAD_PITCH_MAX);
+  paintHeadBtn();
+}
 /* FPV gimbal lock: false = gimbal stabilizes, horizon stays level (as before);
    true = camera hard-mounted to the airframe, horizon banks & pitches with the drone */
 var gimbalLock=false;
@@ -2331,7 +2360,7 @@ document.getElementById('flyBtn').addEventListener('click',startFlying);
 document.getElementById('takeoffBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); if(aircraft==='cub'){ if(!cub.engineOn){ toast('🌀 Engine\'s off — hand-prop her: fuel on, prime, mags BOTH, swing the prop',3200); paintCubStart(); return; } cub.thr=(cub.thr>0.5)?0:1; this.textContent=(cub.thr>0.5)?'⬇ Idle throttle':'⬆ Full throttle'; toast(cub.thr>0.5?'🛩️ Full throttle — tail up ~25 mph, rotate ~45':'🛩️ Throttle idle'); return; } rth=null; if(onGround){ autoMode='up'; toast('⬆ Auto take-off — climbing to 4 ft'); } else { autoMode='down'; toast('⬇ Landing…'); } this.textContent = autoMode==='up' ? '⬇ Land' : '⬆ Take off'; });
 function camLabel(){ return aircraft==='cub'?(['Cub chase','Cockpit · rear seat','Cub high'][camMode]):camModes[camMode]; }
 function cycleCamera(){ camMode=(camMode+1)%camModes.length; document.getElementById('cameraBtn').textContent='📷 '+camLabel();
-  toast('📷 '+camLabel()+(aircraft==='cub'?(camMode===1?' — vintage panel, cork gauge, Garmin on the dash':' — whole Cub, wood/brass prop, surfaces moving'):(camMode===1?(gimbalLock?' — gimbal LOCKED':' — gimbal free'):'')));
+  toast('📷 '+camLabel()+(aircraft==='cub'?(camMode===1?' — drag the view to look left/right, double-tap to centre':' — whole Cub, wood/brass prop, surfaces moving'):(camMode===1?(gimbalLock?' — gimbal LOCKED':' — gimbal free'):'')));
   paintCubControls(); }
 document.getElementById('cameraBtn').addEventListener('click',function(){ initAudio(); cycleCamera(); });
 var viewLocked=false; /* reset+lock: tap once = snap behind + lock pans out; tap again = unlock */
@@ -2347,7 +2376,7 @@ function resetFollowCam(){
     toast('🎥 View unlocked — drag on the open screen to pan around freely');
     return;
   }
-  freeAz=0; freeElOff=0; snapCam=true; viewLocked=true; paintViewBtn();
+  freeAz=0; freeElOff=0; recenterHead(true); snapCam=true; viewLocked=true; paintViewBtn();
   toast('🔒 View reset and LOCKED behind you — pans can\'t move it now. Tap 🔒 to unlock',2800);
 }
 document.getElementById('camResetBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); resetFollowCam(); });
@@ -2364,10 +2393,37 @@ document.getElementById('gimbalBtn').addEventListener('click',function(){ initAu
    buttons, which sit above it) orbit the follow camera. FPV ignores it. */
 (function freeLookDrag(){
   var el=renderer.domElement, dragging=false, lx=0, ly=0, pid=null;
-  el.addEventListener('pointerdown',function(e){ if(camMode===1||viewLocked) return; /* locked view truly ignores pan gestures */ dragging=true; pid=e.pointerId; lx=e.clientX; ly=e.clientY; try{ el.setPointerCapture(pid); }catch(err){} });
-  el.addEventListener('pointermove',function(e){ if(!dragging||e.pointerId!==pid) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; freeAz-=dx*0.006; freeElOff=clamp(freeElOff+dy*0.004,-0.55,0.75); if(!viewLocked&&(Math.abs(freeAz)>0.02||Math.abs(freeElOff)>0.02)) document.getElementById('camResetBtn').classList.add('cam-off'); });
-  function end(e){ if(e.pointerId===pid){ dragging=false; pid=null; } }
+  var downX=0, downY=0, downT=0, lastTapT=0, lastTapX=0, lastTapY=0;
+  el.addEventListener('pointerdown',function(e){
+    if(viewLocked) return; /* locked view truly ignores pan/head gestures */
+    if(camMode===1&&!headLookActive()) return; /* drone FPV ignores it */
+    dragging=true; pid=e.pointerId; lx=e.clientX; ly=e.clientY;
+    downX=e.clientX; downY=e.clientY; downT=performance.now();
+    try{ el.setPointerCapture(pid); }catch(err){}
+  });
+  el.addEventListener('pointermove',function(e){
+    if(!dragging||e.pointerId!==pid) return;
+    var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+    if(headLookActive()){ headDrag(dx,dy); return; }
+    freeAz-=dx*0.006; freeElOff=clamp(freeElOff+dy*0.004,-0.55,0.75);
+    if(!viewLocked&&(Math.abs(freeAz)>0.02||Math.abs(freeElOff)>0.02)) document.getElementById('camResetBtn').classList.add('cam-off');
+  });
+  function end(e){
+    if(e.pointerId!==pid) return;
+    dragging=false; pid=null;
+    /* double-tap on the cockpit view centres the head */
+    if(e.type==='pointerup'&&headLookActive()&&performance.now()-downT<300&&
+       Math.hypot(e.clientX-downX,e.clientY-downY)<12){
+      var now=performance.now();
+      if(now-lastTapT<380&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<60){
+        recenterHead(false); lastTapT=0;
+        toast('👀 Looking forward',1100);
+      } else { lastTapT=now; lastTapX=e.clientX; lastTapY=e.clientY; }
+    }
+  }
   el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  var lf=document.getElementById('lookFwdBtn');
+  if(lf) lf.addEventListener('click',function(){ initAudio(); recenterHead(false); toast('👀 Looking forward',1100); });
 })();
 document.getElementById('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊 Sound on':'🔇 Sound off'; if(!soundOn){ if(humGain) humGain.gain.value=0; if(noiseGain) noiseGain.gain.value=0; if(musicGain) musicGain.gain.value=0; } });
 function resetFlight(){ if(aircraft==='cub'){ cubResetToStrip(); cub.fuel=12; cub.fuelWarned=false; damage=0; updateHullHud(); toast('↺ Cub back on runway 09 — full tank'); return; } pos.set(0,0.42,0); vel.set(0,0,0); yaw=0; yawRate=0; tiltPitch=0; tiltRoll=0; tiltPitchVel=0; tiltRollVel=0; thrustSmooth=0; vrsState=0; geFactor=0; powerLoad=0; battPerf=1; smPitch=0; smRoll=0; smThrottle=0; prevVelY=0; airVelX=0; airVelZ=0; airSpd=0; autoMode=null; rth=null; hoverAnchor=null; hoverIntegral.x=0; hoverIntegral.z=0; onGround=true; battWarned=false; battEmpty=false; battery=100; document.getElementById('takeoffBtn').textContent='⬆ Take off'; toast('↺ Back on the launch pad'); }
@@ -2752,7 +2808,7 @@ function toggleCarbHeat(){
     camMode=(camMode===1)?0:1; snapCam=true;
     var cb3=document.getElementById('cameraBtn'); if(cb3) cb3.textContent='📷 '+camLabel();
     paintCubControls();
-    toast(camMode===1?'📷 Cockpit — rear seat solo, panel + Garmin on the dash':'📷 Chase — whole Cub, wood/brass prop, surfaces moving'); });
+    toast(camMode===1?'📷 Cockpit — rear seat solo. Drag the view to look left/right; double-tap to centre':'📷 Chase — whole Cub, wood/brass prop, surfaces moving'); });
   var mb=document.getElementById('cubMagBtn');
   if(mb) mb.addEventListener('click',function(){ cycleMags(); });
   var db=document.getElementById('cubDoorBtn');
@@ -3104,6 +3160,8 @@ function thermalLiftTN(x,z,aglM){ /* TN: thermals over farmland/towns, sink over
 try{ cub.hours=parseFloat(localStorage.getItem('cubHours')||'0')||0; }catch(e){}
 var cubGroup=new THREE.Group(); cubGroup.visible=false; scene.add(cubGroup);
 var cubCockpitHide=[]; /* v32: solid cabin/glass/centre-section hidden from the rear seat */
+var cubCockpitShow=[]; /* v33: interior trim visible ONLY from the rear seat (side walls, sills, centre-section rails) so looking sideways shows cabin, not holes */
+var cubCockpitSide=[]; /* v33: front seat back + front stick — hidden looking forward (they filled the view), shown once the head turns well sideways */
 var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBottom=null, cubRudderMesh=null, cubElevMesh=null, cubAilL=null, cubAilR=null, cubShadow=null, cubYarnSegs=null, cubGearMat=null;
 (function buildCub(){
   /* v25 rebuild: she must read instantly as a J-3 — deep Piper yellow with
@@ -3179,9 +3237,10 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   part(new THREE.BoxGeometry(0.78,0.05,1.9),floorM,0,0.08,-0.5);
   [-1.05,0.02].forEach(function(sz){
     part(new THREE.BoxGeometry(0.56,0.12,0.52),seatMat,0,0.28,sz);
-    var back=part(new THREE.BoxGeometry(0.56,0.72,0.11),seatMat,0,0.62,sz+0.3); back.rotation.x=0.16; cubCockpitHide.push(back); /* v32: front seat back would fill the forward view */
-    var stick=part(new THREE.CylinderGeometry(0.025,0.032,0.52,7),black,0,0.36,sz-0.42); stick.rotation.x=-0.18; cubCockpitHide.push(stick);
-    cubCockpitHide.push(part(new THREE.SphereGeometry(0.045,8,7),black,0,0.62,sz-0.47));
+    var back=part(new THREE.BoxGeometry(0.56,0.72,0.11),seatMat,0,0.62,sz+0.3); back.rotation.x=0.16;
+    var stick=part(new THREE.CylinderGeometry(0.025,0.032,0.52,7),black,0,0.36,sz-0.42); stick.rotation.x=-0.18;
+    var knob=part(new THREE.SphereGeometry(0.045,8,7),black,0,0.62,sz-0.47);
+    if(sz<0){ cubCockpitSide.push(back,stick,knob); } /* v33: front seat/stick return when looking sideways; rear stick stays — it's between your knees, below the forward sightline */
   });
   part(new THREE.BoxGeometry(0.8,0.5,0.06),black,0,0.62,-1.48); /* instrument panel back, seen through windshield */
   /* yaw string — a bit of red yarn taped to the windshield centreline,
@@ -3209,6 +3268,26 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
   cubDoorBottom=new THREE.Group(); cubDoorBottom.position.set(0.47,0.04,-0.55); inner.add(cubDoorBottom);
   var dbMesh=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.4,1.15),yellow); dbMesh.position.y=0.2; dbMesh.castShadow=true; cubDoorBottom.add(dbMesh);
   var dbStripe=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.16,1.15),black); dbStripe.position.y=0.24; cubDoorBottom.add(dbStripe);
+  /* v33 interior trim for head-look: with the solid cabin box hidden,
+     looking sideways must still show a cabin — side walls below the
+     window line, sill rails, centre-section side rails + rear header
+     framing the skylight slot. Right wall is segmented around the
+     split door so an open door still opens. Cockpit-only. */
+  (function interiorTrim(){
+    var wallMat=new THREE.MeshStandardMaterial({color:0xd9a41c,map:fabBody,roughness:0.7});
+    function trim(geo,mat,x,y,z){ var m=part(geo,mat,x,y,z); m.castShadow=false; m.visible=false; cubCockpitShow.push(m); return m; }
+    trim(new THREE.BoxGeometry(0.04,0.52,1.9),wallMat,-0.44,0.18,-0.55);            /* left wall */
+    trim(new THREE.BoxGeometry(0.06,0.06,1.9),yellowTop,-0.45,0.46,-0.55);          /* left sill */
+    trim(new THREE.BoxGeometry(0.04,0.52,0.28),wallMat,0.44,0.18,-1.28);            /* right wall, ahead of door */
+    trim(new THREE.BoxGeometry(0.04,0.52,0.42),wallMat,0.44,0.18,0.24);             /* right wall, behind door */
+    trim(new THREE.BoxGeometry(0.06,0.06,0.28),yellowTop,0.45,0.46,-1.28);
+    trim(new THREE.BoxGeometry(0.06,0.06,0.42),yellowTop,0.45,0.46,0.24);
+    [-1,1].forEach(function(side){
+      trim(new THREE.BoxGeometry(0.07,0.07,1.66),yellowTop,side*0.49,0.99,-0.62);   /* centre-section rails */
+    });
+    trim(new THREE.BoxGeometry(1.02,0.07,0.09),yellowTop,0,0.99,0.22);              /* rear header */
+    trim(new THREE.BoxGeometry(0.8,0.3,0.05),wallMat,0,0.3,0.42);                   /* rear bulkhead low */
+  })();
   /* bold black lightning stripe, nose to tail, both sides */
   [-1,1].forEach(function(side){
     var s1=part(new THREE.BoxGeometry(0.04,0.22,2.9),black,side*0.4,-0.04,-1.15); s1.rotation.x=0.09;
@@ -5243,6 +5322,9 @@ function animate(){
     if(typeof cubCockpitHide!=='undefined'&&cubCockpitHide.length){
       var hideCockpit=(aircraft==='cub'&&!cub.outside&&camMode===1);
       for(var hi=0;hi<cubCockpitHide.length;hi++) cubCockpitHide[hi].visible=!hideCockpit;
+      for(var hj=0;hj<cubCockpitShow.length;hj++) cubCockpitShow[hj].visible=hideCockpit;
+      var sideShow=hideCockpit&&Math.abs(headYawS)>1.0;
+      for(var hk=0;hk<cubCockpitSide.length;hk++) cubCockpitSide[hk].visible=!hideCockpit||sideShow;
     }
     if(started){
       var fwd2=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
@@ -5291,8 +5373,20 @@ function animate(){
           var vib=(cub.engineOn?0.0035:0)+(cub.buffet||0)*0.010;
           desired.addScaledVector(bodyUp,Math.sin(simTime*47)*vib+Math.sin(simTime*31+1.3)*vib*0.6);
           camera.position.copy(desired);
-          camera.up.copy(bodyUp);
-          look.copy(desired).addScaledVector(noseDir,12);
+          /* v33 head-look: damped yaw/pitch of the head in the rear
+             seat, composed on the body frame so it works banked,
+             looping and inverted. Yaw about body-up (negated: +yaw
+             looks right), then pitch about the yawed body-right. */
+          headYawS+=(headYawT-headYawS)*dampK(14,dt);
+          headPitchS+=(headPitchT-headPitchS)*dampK(14,dt);
+          var bodyRight=new THREE.Vector3().crossVectors(noseDir,bodyUp).normalize();
+          var qYaw=new THREE.Quaternion().setFromAxisAngle(bodyUp,-headYawS);
+          var headDir=noseDir.clone().applyQuaternion(qYaw);
+          var headRight=bodyRight.clone().applyQuaternion(qYaw);
+          var qPitch=new THREE.Quaternion().setFromAxisAngle(headRight,headPitchS);
+          headDir.applyQuaternion(qPitch);
+          camera.up.copy(bodyUp).applyQuaternion(qPitch);
+          look.copy(desired).addScaledVector(headDir,12);
           camera.lookAt(look);
         }
         else { desired.copy(pos).addScaledVector(fwd2,0.55); desired.y+=0.32;
