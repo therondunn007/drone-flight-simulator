@@ -405,7 +405,7 @@
   /* vintage J-3 panel */
   #cubPanel{position:absolute;left:44%;transform:translateX(-50%);bottom:calc(208px + env(safe-area-inset-bottom));z-index:6;display:none;pointer-events:none;width:min(88vw,540px);}
   #cubPanel canvas{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.5);}
-  @media (orientation:landscape) and (max-height:500px){ #cubPanel{width:min(56vw,500px);bottom:calc(112px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(8px + env(safe-area-inset-bottom));} #gpsUnit{top:calc(52px + env(safe-area-inset-top));width:158px;} #gpsUnit.big{width:min(96vw,400px);top:calc(44px + env(safe-area-inset-top));} }
+  @media (orientation:landscape) and (max-height:500px){ #cubPanel{width:min(56vw,500px);bottom:calc(112px + env(safe-area-inset-bottom));} #cubHud{bottom:calc(8px + env(safe-area-inset-bottom));} #gpsUnit{top:calc(64px + env(safe-area-inset-top));width:158px;} #gpsUnit.big{width:min(96vw,400px);top:calc(44px + env(safe-area-inset-top));} }
   /* Garmin GPSMAP 295 dash unit (v28 true-to-life) */
   #gpsUnit{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(138px + env(safe-area-inset-top));z-index:6;display:none;width:212px;background:linear-gradient(160deg,#43484c,#222527);border:2px solid #101214;border-radius:20px;padding:8px 9px 9px;box-shadow:0 12px 30px rgba(0,0,0,.55);cursor:pointer;}
   #gpsUnit .gps-brand{display:flex;justify-content:space-between;align-items:baseline;color:#f0ead6;font-weight:900;letter-spacing:.1em;font-size:11px;padding:0 2px 5px;}
@@ -469,6 +469,70 @@
     body.gps-big #cubControls button{min-height:36px;}
     body.gps-big #gpsUnit{width:min(400px,calc(100vw - 70px));}
     body.gps-big #navPlate{left:calc(64px + env(safe-area-inset-left));}
+  }
+
+  /* ================= v31 DECLUTTER =================
+     Safe zones: telemetry top-left, menu+eye top-right, ONE panel at a
+     time, objective/challenge/toast stacked under the top cluster by
+     layoutHud(), radar top-left in Cub mode (controls own the left
+     edge), sticks bottom corners, panel/HUD bottom-centre stack. */
+  .hud-top{padding-right:calc(66px + env(safe-area-inset-right));z-index:12;}
+  #uiCycleBtn{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));transform:none;width:46px;height:46px;min-width:46px;border-radius:50%;padding:4px;z-index:13;}
+  #uiCycleBtn:active{transform:scale(.96);}
+  #uiCycleBtn small{font-size:7.5px;}
+  body:not(.started) #uiCycleBtn,body:not(.started) #objective,body:not(.started) #navPlate,
+  body:not(.started) .sticks,body:not(.started) #challengeHud{display:none !important;}
+  #menuBtn{display:inline-flex;}
+  body:not(.menu-open) .hud-top .modes,body:not(.menu-open) .hud-top .actions{display:none !important;}
+  body.menu-open .hud-top .modes,body.menu-open .hud-top .actions{animation:menuDrop .18s ease-out;}
+  body.menu-open #objective,body.menu-open #challengeHud,body.menu-open #navPlate,
+  body.menu-open #rotateHint,body.menu-open #uiCycleBtn{display:none !important;}
+  .hud-top .actions{background:rgba(8,17,14,.94);border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(560px,calc(100vw - 24px));max-height:52dvh;overflow-y:auto;box-shadow:0 18px 44px rgba(0,0,0,.5);}
+  .hud-top .actions .btn{min-height:46px;font-size:13px;padding:8px 6px;}
+  .hud-top .modes{background:rgba(8,17,14,.94);border:1px solid var(--line);border-radius:14px;padding:6px;}
+  @media (max-width:560px){ .hud-top .actions{grid-template-columns:repeat(2,1fr);} }
+  #objective{white-space:normal;text-align:center;line-height:1.35;max-width:min(92vw,640px);font-size:12px;}
+  body.has-challenge #objective{display:none !important;}
+  #toast{white-space:normal;text-align:center;line-height:1.35;max-width:min(92vw,560px);z-index:31;}
+  #dmgBanner{top:36%;z-index:32;white-space:normal;text-align:center;}
+  .center-hud .battery,.center-hud .hull-lbl{display:none !important;}
+  .batt-tele{display:block;}
+  body.started .stick-label small{display:none;}
+  body.cub-mode .center-hud{display:none !important;}
+  body.cub-mode .telemetry .tele:nth-child(6),body.cub-mode .telemetry .tele:nth-child(7){display:none;}
+  /* Cub: radar plate parks compact under telemetry; controls own left edge */
+  body.cub-mode #cubControls{top:56%;}
+  body.cub-mode #navPlate{top:calc(70px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));bottom:auto;transform:none;padding:5px 6px;}
+  body.cub-mode #radarSvg{width:54px;height:54px;}
+  body.cub-mode #navPlate .radar-cap,body.cub-mode #navPlate .radar-legend{display:none;}
+  body.cub-mode #windTxt small{display:none;}
+  body.cub-outside #navPlate,body.cub-outside #uiCycleBtn,body.cub-outside .sticks,
+  body.cub-outside #objective{display:none !important;}
+  #cubStart{width:min(500px,calc(100vw - 24px));min-width:0;}
+  @media (orientation:portrait){ #cubStart{bottom:calc(10px + env(safe-area-inset-bottom));max-height:calc(100dvh - 190px);} }
+  /* panels: one at a time (JS), clear close, above everything but toast */
+  #placesPanel,#challengePanel,#settingsPanel{z-index:30;}
+  .ch-panel-card,.set-card{max-height:94dvh;width:min(94vw,680px);}
+  .set-card{width:min(94vw,560px);}
+  .panel-x{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.12);color:#fff;font-size:17px;font-weight:900;margin:0 0 6px 8px;}
+  body.gps-big #navPlate,body.gps-big #objective,body.gps-big #challengeHud{display:none !important;}
+  #rotateHint{bottom:calc(14px + env(safe-area-inset-bottom));}
+  /* narrow portrait Cub cockpit: panel/HUD shift right of the control column */
+  @media (max-width:560px) and (orientation:portrait){
+    body.cub-mode #navPlate{top:calc(150px + env(safe-area-inset-top));}
+    body.cub-mode #cubControls{top:56%;}
+    body.cub-mode #cubPanel{left:calc(50% + 46px);width:calc(94vw - 92px);bottom:calc(238px + env(safe-area-inset-bottom));}
+    body.cub-mode #cubHud{left:calc(50% + 46px);max-width:calc(96vw - 92px);bottom:calc(178px + env(safe-area-inset-bottom));}
+    body.started #uiCycleBtn{top:calc(10px + env(safe-area-inset-top));bottom:auto;}
+  }
+  /* short landscape Cub: controls become a 2x4 grid, radar top-left small */
+  @media (orientation:landscape) and (max-height:500px){
+    body.cub-mode #cubControls{display:grid;grid-template-columns:1fr 1fr;gap:5px;top:calc(54px + env(safe-area-inset-top));transform:none;left:calc(6px + env(safe-area-inset-left));}
+    body.cub-mode #cubControls button{min-width:78px;min-height:38px;}
+    body.cub-mode #navPlate{top:calc(54px + env(safe-area-inset-top));left:auto;right:calc(176px + env(safe-area-inset-right));}
+    body.cub-mode #radarSvg{width:44px;height:44px;}
+    body.gps-big #cubControls{display:flex;}
+    #cubPanel{left:50%;}
   }
 </style>
 </head>
@@ -547,9 +611,9 @@
     <div class="center-hud">
       <div class="score"><span id="score">0</span><small>SCORE</small></div>
       <div class="battery"><i id="battBar"></i></div>
-      <div style="font-size:10px;letter-spacing:.12em;font-weight:800;margin-top:5px;text-shadow:0 1px 6px rgba(0,0,0,.6)">BATTERY <span id="battPct">100%</span></div>
+      <div class="hull-lbl" style="font-size:10px;letter-spacing:.12em;font-weight:800;margin-top:5px;text-shadow:0 1px 6px rgba(0,0,0,.6)">BATTERY <span id="battPct">100%</span></div>
       <div class="battery hull"><i id="hullBar"></i></div>
-      <div style="font-size:10px;letter-spacing:.12em;font-weight:800;margin-top:5px;text-shadow:0 1px 6px rgba(0,0,0,.6)">HULL <span id="hullPct">100%</span></div>
+      <div class="hull-lbl" style="font-size:10px;letter-spacing:.12em;font-weight:800;margin-top:5px;text-shadow:0 1px 6px rgba(0,0,0,.6)">HULL <span id="hullPct">100%</span></div>
     </div>
     <div class="stick-wrap">
       <div class="stick" id="rightStick" aria-label="Right stick: pitch and roll"><div class="knob"></div></div>
@@ -617,6 +681,7 @@
 
   <div id="placesPanel" role="dialog" aria-label="Choose a place">
     <div class="ch-panel-card">
+      <button class="panel-x" type="button" data-close-panel aria-label="Close Places">✕</button>
       <h2>🗺️ <em>Places</em> — 100 nautical miles of country</h2>
       <p id="placesDesc">Real Cheatham County country</p>
       <div class="world-row" role="group" aria-label="World"><button type="button" data-world="tn">🌳 Tennessee</button><button type="button" data-world="fantasy">🏔️ Fantasy</button></div>
@@ -627,6 +692,7 @@
 
   <div id="challengePanel" role="dialog" aria-label="Choose a challenge">
     <div class="ch-panel-card">
+      <button class="panel-x" type="button" data-close-panel aria-label="Close Challenges">✕</button>
       <h2>Pick a <em>challenge</em> — or just free-fly</h2>
       <p>Challenges are totally optional. Jump into one for a timed, scored run, or close this and keep exploring the pasture your way. You can quit any challenge mid-flight and you're instantly back in Free Fly.</p>
       <div class="ch-grid" id="chGrid"></div>
@@ -637,8 +703,9 @@
 
   <div id="settingsPanel" role="dialog" aria-label="Settings">
     <div class="set-card">
+      <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v30</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v31</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -700,7 +767,7 @@
   <div id="start">
     <div class="start-card">
       <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
-      <p><b>New in v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
+      <p><b>New in v31:</b> decluttered screen — one panel at a time, menus tuck into one card, radar and Cub controls no longer fight for the left edge, toasts park clear of everything. The cockpit view is smoothed (no more jumpy white-noise shake; buffet is a low rumble you feel, not a rattle). And she has her full range now: dive to 90–100 mph and pull through a loop, aileron-roll her, barrel-roll, hang her on the prop — energy and G limits are real, and inverted the gravity-feed tank starves the A-65 after a few seconds until you roll upright. Honest note: a real J-3 is not approved for aerobatics. <b>v30:</b> enlarge the Garmin and the Cub controls step aside into a slim edge rail — still every button, nothing covering the GPS screen or bezel keys; shrink it and the layout returns. And she sits ON the strip visually now: crisp wheel shadows, a dark contact patch under each tyre, deeper belly and gear shading, shorter grass. <b>v29:</b> two worlds, one home field — switch between <b>🌳 Tennessee</b> (real Cheatham County) and <b>🏔️ Fantasy</b> (snow mountains NW, forest NE, desert SW, river SE) from the start card, ☰ Menu, ⚙️ Settings or 🗺️ Places. The pasture, grass strip 09/27, markers, windsock, fuel drum and rings are the same in both; only the country beyond the fence changes, and the Garmin map follows the world you pick. <b>v28:</b> the Garmin 295 works like the real unit — satellite acquisition on power-up, PAGE through Satellite / Position / Map / HSI / Active Route, NRST nearest list, D-&gt; direct-to with magenta course line and CDI, IN/OUT zoom ranges, MENU options, ENTER declutter, track-up or north-up, data fields GS/TRK/DTK/BRG/DIST/ETE. Tap it to enlarge and use the bezel keys. <b>v27:</b> she sits right and looks real — ground stance verified to the centimetre (wheels and tailwheel exactly on the grass, three-point attitude, tail rising on the roll without sinking), plus a photorealism pass: fabric weave and rib stitching on the Cub, glass you can see the seats through, treaded tyres, warmer sun with soft shadows, richer grass, worn touchdown zones on the strip, weathered barn planks and reflective ponds. Wind matters like the real thing now: drift and crab, headwind/tailwind roll, weathervaning taxi, aileron into wind, gusts that bump harder low down. <b>v26:</b> control surfaces deflect the real-airplane way — pull back and the elevator trailing edge goes UP, right rudder swings the rudder right (ailerons were already right); surfaces now pivot on their hinge lines too. <b>v25:</b> clearer hand-prop start — every step (fuel, primer, throttle, mags) is a big labeled button in a checklist that stays clear of the sticks, you stand at the nose looking at the whole Cub, and she got a proper rebuild: real fuselage, cabin glass, dihedral wing, gear and contact shadow so she stands out from the grass. <b>v24:</b> the pasture sits in <b>real Cheatham County, Tennessee</b> — the Cumberland River bending past Ashland City, Cheatham Lake NW, the Harpeth winding up from Kingston Springs, Nashville SE, Clarksville NW, Dickson SW, Springfield NE, rolling Highland Rim hills and patchwork farmland across a <b>100 nautical mile world</b> with a <b>12,500 ft ceiling</b>. And there's a second aircraft: a <b>Piper J-3 Cub</b> on real numbers (stall 38, cruise 75, Vne 122) with her vintage panel, cork fuel gauge and a Garmin 295 on the dash. Tap 🗺️ Places to jump to Ashland City, Cheatham Lake, Nashville and more, 🛩️ Aircraft to swap between drone and Cub. Your drone still looks the part — light-gray Mini 4 Pro body, twin front vision eyes, gimbal camera under the nose and orange-tipped props — and flies like one too: Mode 2 sticks, GPS hold and active braking. The pasture has DOUBLED AGAIN — four ponds, far herds of horses and cows, a second sheep flock, and a whole far-field obstacle course, all in a more natural landscape of textured grass, varied trees and weathered fences. All 16 rings glow at once and can be flown in any order. Free-fly it all, or tap 🎯 Challenges for timed levels.</p>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
@@ -2125,6 +2192,15 @@ var freeAz=0, freeElOff=0, snapCam=false;
    true = camera hard-mounted to the airframe, horizon banks & pitches with the drone */
 var gimbalLock=false;
 var camPos=new THREE.Vector3(0,4,13);
+/* v31 camera smoothing: frame-rate-independent exponential damping.
+   The old fixed per-frame lerp factors (0.65 cockpit / 0.55 FPV) made
+   the view jumpy whenever the frame rate wobbled, and buffet drove
+   white-noise random offsets re-armed every frame. Now: rigid mount
+   position, angle-damped orientation (head stabilisation), and only
+   smooth sinusoidal vibration. */
+function dampK(rate,dt){ return 1-Math.exp(-rate*Math.max(dt,0)); }
+function dampAngle(cur,target,rate,dt){ return cur+wrapAngle(target-cur)*dampK(rate,dt); }
+var camThetaS=0,camPhiS=0,camYawS=0,camLookS=null,shakePhase=0,camInit=false;
 var keys={};
 var input={lx:0,ly:0,rx:0,ry:0};
 
@@ -2194,7 +2270,10 @@ function applyStickMode(mode,quiet){
     toast(msg,2600);
   }
 }
-function openSettings(){ if(typeof setMenuOpen==='function') setMenuOpen(false,true); document.getElementById('settingsPanel').classList.add('show'); initAudio(); }
+function closePanels(except){ ['placesPanel','challengePanel','settingsPanel'].forEach(function(id){ if(id!==except) document.getElementById(id).classList.remove('show'); }); var r=document.getElementById('challengeResult'); if(r&&except!=='challengeResult') r.classList.remove('show'); }
+document.querySelectorAll('[data-close-panel]').forEach(function(b){ b.addEventListener('click',function(){ closePanels(null); }); });
+addEventListener('keydown',function(e){ if(e.code==='Escape'){ closePanels(null); if(typeof setMenuOpen==='function') setMenuOpen(false,true); } });
+function openSettings(){ if(typeof setMenuOpen==='function') setMenuOpen(false,true); closePanels('settingsPanel'); document.getElementById('settingsPanel').classList.add('show'); initAudio(); }
 function closeSettings(){ document.getElementById('settingsPanel').classList.remove('show'); }
 document.getElementById('settingsBtn').addEventListener('click',openSettings);
 document.getElementById('settingsCloseBtn').addEventListener('click',closeSettings);
@@ -2223,7 +2302,7 @@ function cancelRTH(x,y){ if(rth&&(Math.abs(x)>0.35||Math.abs(y)>0.35)){ rth=null
 makeStick('leftStick',function(x,y){ input.lx=x; input.ly=y; if(throttleDeflected()) autoMode=null; cancelRTH(x,y); });
 makeStick('rightStick',function(x,y){ input.rx=x; input.ry=y; if(throttleDeflected()) autoMode=null; cancelRTH(x,y); });
 
-addEventListener('keydown',function(e){ keys[e.code]=true; if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].indexOf(e.code)>=0) e.preventDefault(); if(e.code==='KeyC'){ if(aircraft==='cub') toggleCarbHeat(); else cycleCamera(); } if(aircraft==='cub'&&e.code==='BracketRight') adjustTrim(0.12); if(aircraft==='cub'&&e.code==='BracketLeft') adjustTrim(-0.12); if(e.code==='Digit1') setMode('C'); if(e.code==='Digit2') setMode('N'); if(e.code==='Digit3') setMode('S'); if(e.code==='KeyR'&&started) startRTH(); if(e.code==='KeyF') toggleFullscreen(); if(e.code==='KeyO') toggleOrientation(); if(e.code==='KeyH') cycleUiMode(); if(e.code==='KeyV') resetFollowCam(); if(e.code==='KeyG') setGimbalLock(!gimbalLock); if(e.code==='KeyM'&&started) toggleMenu(); if(!started&&(e.code==='Enter'||e.code==='Space')) startFlying(); });
+addEventListener('keydown',function(e){ keys[e.code]=true; if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].indexOf(e.code)>=0) e.preventDefault(); if(e.code==='KeyC'){ if(aircraft==='cub') toggleCarbHeat(); else cycleCamera(); } if(aircraft==='cub'&&e.code==='BracketRight') adjustTrim(0.12); if(aircraft==='cub'&&e.code==='BracketLeft') adjustTrim(-0.12); if(e.code==='Digit1') setMode('C'); if(e.code==='Digit2') setMode('N'); if(e.code==='Digit3') setMode('S'); if(e.code==='KeyR'&&started) startRTH(); if(e.code==='KeyF') toggleFullscreen(); if(e.code==='KeyO') toggleOrientation(); if(e.code==='KeyH') cycleUiMode(); if(e.code==='KeyV') resetFollowCam(); if(e.code==='KeyG') setGimbalLock(!gimbalLock); if(e.code==='KeyM') toggleMenu(); if(!started&&(e.code==='Enter'||e.code==='Space')) startFlying(); });
 addEventListener('keyup',function(e){ keys[e.code]=false; });
 
 /* UI */
@@ -2337,7 +2416,7 @@ function renderChallengeGrid(){
     card.appendChild(btn); grid.appendChild(card);
   });
 }
-function openChallenges(){ initAudio(); renderChallengeGrid(); document.getElementById('challengePanel').classList.add('show'); }
+function openChallenges(){ initAudio(); closePanels('challengePanel'); renderChallengeGrid(); document.getElementById('challengePanel').classList.add('show'); }
 function closeChallenges(){ document.getElementById('challengePanel').classList.remove('show'); }
 function hideChallengeMarkers(){
   slalomGates.forEach(function(g){ g.visible=false; if(g.userData.pole) g.userData.pole.visible=false; });
@@ -2857,11 +2936,11 @@ function layoutHud(){
   var chCssTop=parseFloat(getComputedStyle(ch).top)||0;
   var chTop=slimTop?(objTop+(objShown?objH+8:0)):Math.max(chCssTop,hudBottom+(objShown?objH+8:0));
   if(Math.abs(chTop-chCssTop)>0.5) ch.style.top=chTop+'px';
-  /* narrow portrait: toasts drop below the cluster (and the objective line)
-     instead of painting across the buttons; everywhere else the toast keeps
-     its stylesheet spot */
-  if(innerWidth<=700&&innerHeight>=innerWidth) toast.style.top=(objTop+(objShown?objH+10:0))+'px';
-  else toast.style.top='';
+  /* v31: toasts ALWAYS park under the top cluster + objective/challenge
+     bars — never across buttons, the GPS or each other */
+  var chShown=ch.classList.contains('show');
+  var stackBottom=chShown?chTop+ch.offsetHeight+10:(objShown?objTop+objH+10:hudBottom+2);
+  toast.style.top=stackBottom+'px';
 }
 /* button labels change length as you fly (Full screen ↔ Exit, Sound on/off),
    which can re-wrap the cluster — re-measure after any tap */
@@ -3384,6 +3463,7 @@ function setAircraft(kind){
   snapCam=true;
 }
 /* Cub physics step. inp: {thrRate, elev, ail, rud, brake} each -1..1 (brake 0/1) */
+function simTimeSafe(){ return (typeof simTime!=='undefined')?simTime:0; }
 function cubStep(dt,inp){
   var g=9.81, m=CUB.m;
   /* tolerate older saved/test state */
@@ -3397,8 +3477,16 @@ function cubStep(dt,inp){
   cub.densityAltFt=densityAltFt(mslFt,oat);
   var V=Math.max(0,cub.V);
   var ias=V*Math.sqrt(sigma), iasMph=ias*2.23694;
-  var alpha=cub.theta-cub.gamma, alphaDeg=alpha*57.2958;
+  /* v31 full-range attitude: theta/phi/gamma are CONTINUOUS (unwrapped)
+     so loops and rolls accumulate through 360. Geometric alpha wraps;
+     body-effective alpha scales by cos(phi) — inverted, the wing's
+     alpha sign flips, so pushing (nose toward the sky) makes negative
+     lift that holds her up inverted, exactly like the real wing. */
+  var alpha=wrapAngle(cub.theta-cub.gamma);
+  var cosPhiA=Math.cos(cub.phi);
+  var alphaEff=alpha*1.12*cosPhiA/(cosPhiA*cosPhiA+0.12), alphaDeg=alphaEff*57.2958; /* body alpha: alpha_geo/cos(phi) in a bank, sign-flipped inverted, smooth through knife-edge */
   cub.alphaDeg=alphaDeg;
+  var phiW=wrapAngle(cub.phi), gammaW=wrapAngle(cub.gamma), thetaW=wrapAngle(cub.theta);
   var gy0=groundYAt(pos.x,pos.z), agl=Math.max(0,pos.y-gy0-CUB.gear);
   /* --- v27 wind, like the real thing. windX/windZ is the air mass moving
      (same vector the windsock and readout show). Components in body axes:
@@ -3417,7 +3505,7 @@ function cubStep(dt,inp){
      Forgiving by design: about a minute at idle to get rough, heat clears
      it in seconds, high power keeps it clear. --- */
   if(cub.carbHeat) cub.carbIce=Math.max(0,cub.carbIce-dt/6);
-  else if(cub.fuel>0&&!cub.onGround&&cub.thr<0.40&&(cub.gamma<-0.015||cub.thr<0.22))
+  else if(cub.fuel>0&&!cub.onGround&&cub.thr<0.40&&(Math.sin(cub.gamma)<-0.015||cub.thr<0.22))
     cub.carbIce=Math.min(1,cub.carbIce+(0.40-cub.thr)*0.045*dt);
   else if(cub.thr>0.55) cub.carbIce=Math.max(0,cub.carbIce-dt/90);
   cub.iceWarnT-=dt;
@@ -3430,7 +3518,16 @@ function cubStep(dt,inp){
      at fixed throttle), and thrust follows actual rpm, so power builds as
      the engine spools. Carb heat costs ~75 rpm; ice costs far more and
      makes her run rough. Dry tank: the prop windmills. */
-  var running=cub.engineOn&&cub.fuel>0&&cub.mags!=='OFF';
+  /* v31 inverted fuel starvation: gravity-feed tank, no inverted system.
+     Sustained inverted / negative-G: after ~2.5 s she sputters, by ~6 s
+     the A-65 quits; roll upright and fuel flows again — windmilling prop
+     relights her in a couple of seconds. Brief loop-top inverted is fine. */
+  var invertedNow=!cub.onGround&&Math.cos(cub.phi)<-0.45;
+  cub.invT=invertedNow?Math.min(9,(cub.invT||0)+dt):Math.max(0,(cub.invT||0)-dt*1.6);
+  cub.fuelStarve=clamp((cub.invT-2.5)/3.5,0,1);
+  if(cub.fuelStarve>0.25&&cub.engineOn){ cub.starveWarnT=(cub.starveWarnT||0)-dt;
+    if(cub.starveWarnT<=0){ cub.starveWarnT=2.4; toast(cub.fuelStarve>0.85?'⛽ Engine quit inverted — gravity-feed tank! Roll upright, she\'ll relight':'⛽ Sputtering inverted — gravity-feed fuel starvation. Roll upright!',2600); } }
+  var running=cub.engineOn&&cub.fuel>0&&cub.mags!=='OFF'&&cub.fuelStarve<1;
   if(running) cub.hours=(cub.hours||0)+cub.rpm/2300*dt/3600; /* tach hour meter accumulates */
   var thrCurve=Math.pow(cub.thr,0.82);
   var windmill=330+6.2*iasMph;
@@ -3438,8 +3535,8 @@ function cubStep(dt,inp){
   if(running){
     targetRpm=600+1550*thrCurve                       /* static: 600 idle → 2,150 full */
       +iasMph*(1.25+2.3*thrCurve)                     /* prop unloading with airspeed */
-      -Math.max(0,cub.gamma)*520*thrCurve             /* loaded in the climb */
-      -Math.min(0,cub.gamma)*340*thrCurve             /* unloaded in the dive */
+      -Math.max(0,Math.sin(cub.gamma))*520*thrCurve   /* loaded in the climb */
+      -Math.min(0,Math.sin(cub.gamma))*340*thrCurve   /* unloaded in the dive */
       -Math.max(0,cub.densityAltFt-FIELD_ELEV_FT)*0.0037*thrCurve /* thinner air up high / hot day */
       -(cub.carbHeat?(18+34*thrCurve):0); /* carb heat: ~50 rpm drop at run-up power, the check that it's working */
     if(cub.mags==='L'||cub.mags==='R') targetRpm-=85; /* one mag: run-up drop, slight roughness */
@@ -3447,13 +3544,14 @@ function cubStep(dt,inp){
     if(cub.startT>0){ cub.startT-=dt; /* hand-prop catch: sputter up to idle */
       targetRpm=430+280*Math.abs(Math.sin(cub.startT*9))+cub.thr*900; }
     targetRpm*=1-0.34*cub.carbIce;
+    if(cub.fuelStarve>0.05){ targetRpm+=Math.sin(simTimeSafe()*23)*160*cub.fuelStarve; }
     if(cub.carbIce>0.05){ cub.icePhase=(cub.icePhase||0)+dt;
       targetRpm+=Math.sin(cub.icePhase*17)*70*cub.carbIce+Math.sin(cub.icePhase*29)*35*cub.carbIce; }
   } else targetRpm=(cub.onGround&&V<2.5)?0:windmill; /* stopped prop on the ground; windmills in the air */
   var tau=(targetRpm>cub.rpm)?0.85:1.15; if(!running) tau=1.6;
   cub.rpm+=(targetRpm-cub.rpm)*(1-Math.exp(-dt/tau));
   var powerTarget=running?clamp(Math.pow(Math.max(0,cub.rpm-520)/1780,1.35),0,1.12)
-      *(0.22+0.78*thrCurve)*(1-0.48*cub.carbIce)*(cub.carbHeat?0.96:1)*((cub.mags==='L'||cub.mags==='R')?0.955:1)*(cub.startT>0?0.35:1):0;
+      *(0.22+0.78*thrCurve)*(1-0.48*cub.carbIce)*(1-0.85*(cub.fuelStarve||0))*(cub.carbHeat?0.96:1)*((cub.mags==='L'||cub.mags==='R')?0.955:1)*(cub.startT>0?0.35:1):0;
   cub.power+=(powerTarget-cub.power)*(1-Math.exp(-dt/0.35));
   var effPower=clamp(cub.power*1.12,0,1.04);
   var effThr=running?cub.thr:0;
@@ -3463,12 +3561,12 @@ function cubStep(dt,inp){
   var slip=effPower*clamp(1-V/28,0,1); /* prop slipstream over the wing root */
   var alphaStall=15+3.0*slip;          /* power-on stall breaks later and slower */
   var CL, stalled=false;
-  if(alphaDeg<=alphaStall) CL=0.25+0.105*alphaDeg;
-  else { CL=Math.max(0.65,0.25+0.105*alphaStall-(alphaDeg-alphaStall)*0.07); stalled=!cub.onGround; }
-  if(alphaDeg<-6) CL=0.25+0.105*alphaDeg;
+  if(alphaDeg>alphaStall){ CL=Math.max(0.65,0.25+0.105*alphaStall-(alphaDeg-alphaStall)*0.07); stalled=!cub.onGround; }
+  else if(alphaDeg<-11){ CL=Math.min(-0.55,(0.25+0.105*-11)-(Math.abs(alphaDeg)-11)*0.06); stalled=!cub.onGround; } /* negative stall, inverted push too hard */
+  else CL=0.25+0.105*alphaDeg;
   if(cub.spin>0.25) stalled=true; /* in a spin the wing stays stalled */
   var q=0.5*rho*V*V;
-  var CD=0.043+0.080*CL*CL*(1-0.48*ge*ge)+0.85*cub.beta*cub.beta+(cub.thr<0.03?0.012:0)+(cub.doorOpen?0.005:0); /* open door drags a touch */
+  var CD=0.043+0.075*CL*CL*(1-0.48*ge*ge)+0.85*cub.beta*cub.beta+(cub.thr<0.03?0.012:0)+(cub.doorOpen?0.005:0); /* open door drags a touch */
   var L=q*CUB.S*CL*(1+0.06*ge)*(1+0.28*slip), D=q*CUB.S*CD;
   if(cub.spin>0){ /* autorotation: lift collapses, drag soars */
     CL=CL*(1-cub.spin)+0.52*cub.spin; CD=CD*(1-cub.spin)+0.34*cub.spin;
@@ -3528,9 +3626,9 @@ function cubStep(dt,inp){
        PARE and only PARE: power idle, ailerons neutral, full rudder
        opposite the rotation, elevator briskly forward. Aileron into the
        spin, pulling back, or power left in delay or prevent recovery. --- */
-    var spinEntry=stalled&&iasMph<62&&(Math.abs(inp.rud)>0.42||Math.abs(cub.beta)>0.15||(Math.abs(cub.phi)>0.6&&Math.abs(cub.beta)>0.08));
+    var spinEntry=stalled&&iasMph<62&&Math.abs(phiW)<1.25&&(Math.abs(inp.rud)>0.42||Math.abs(cub.beta)>0.15||(Math.abs(phiW)>0.6&&Math.abs(cub.beta)>0.08));
     if(cub.spin<0.05&&spinEntry){
-      cub.spinDir=(Math.abs(inp.rud)>0.2)?-Math.sign(inp.rud):-Math.sign(cub.beta||cub.phi||1);
+      cub.spinDir=(Math.abs(inp.rud)>0.2)?-Math.sign(inp.rud):-Math.sign(cub.beta||phiW||1);
       cub.spin=0.10; cub.spinTurns=0;
       toast('🌀 Incipient spin '+(cub.spinDir>0?'left':'right')+' — PARE: power idle, ailerons neutral, opposite rudder, stick forward!',3200);
       beep(440,0.25,0.12);
@@ -3557,33 +3655,45 @@ function cubStep(dt,inp){
     var dV=(T-D)/m - g*Math.sin(cub.gamma);
     cub.V=clamp(V+dV*dt,0,85); V=cub.V;
     var gammaDot=(L*Math.cos(cub.phi)-m*g*Math.cos(cub.gamma))/(m*Math.max(V,9));
-    gammaDot-=Math.abs(cub.beta)*0.32; /* a slip steepens the descent — no flaps on a Cub */
-    cub.gamma=clamp(cub.gamma+gammaDot*dt,-0.85,0.65);
+    if(Math.abs(phiW)<1.25) gammaDot-=Math.abs(cub.beta)*0.32; /* a slip steepens the descent — no flaps on a Cub */
+    if(V<5.5) gammaDot+=wrapAngle(-Math.PI/2-gammaW)*0.9*(1-V/5.5); /* hung near-vertical at no speed: nose falls through into the dive */
+    cub.gamma=cub.gamma+gammaDot*dt; /* v31: flight path rotates through the loop */
     /* turbulence: bumps scale with wind strength, worse low down in the
        mechanical turbulence near the ground */
     cub.turbT=(cub.turbT||0)+dt;
     var turbAmp=clamp(windMagC/9,0,1)*(0.55+0.75*ge); cub.turbAmp=turbAmp;
-    var turbRoll=(Math.sin(cub.turbT*2.9)+0.6*Math.sin(cub.turbT*5.3+1.7)+0.35*Math.sin(cub.turbT*9.1+0.6))*0.16*turbAmp;
-    var turbPitch=(Math.sin(cub.turbT*2.3+0.9)+0.6*Math.sin(cub.turbT*4.7+2.4))*0.10*turbAmp;
+    var turbRoll=(Math.sin(cub.turbT*2.9)+0.6*Math.sin(cub.turbT*5.3+1.7)+0.18*Math.sin(cub.turbT*9.1+0.6))*0.09*turbAmp;
+    var turbPitch=(Math.sin(cub.turbT*2.3+0.9)+0.6*Math.sin(cub.turbT*4.7+2.4))*0.06*turbAmp;
     /* pitch: elevator + trim-crank stability + stall nose-drop.
        Hands-off she hunts in a gentle phugoid around trim speed. */
     var trimAlpha=0.085+cub.trim*0.055;
     cub.thetaRate=cub.thetaRate||0;
-    var mush=(iasMph<58)?clamp(1-Math.max(0,alphaDeg-12)*0.05,0.65,1):1; /* controls go mushy slow + high alpha, near the stall — feel, not a horn */
-    var thetaAcc=inp.elev*mush*0.95*clamp(auth,0.45,1.7)
-      +(cub.gamma+trimAlpha-cub.theta)*(Math.abs(inp.elev)<0.06?0.65:0.25)
+    var mush=(iasMph<58)?clamp(1-Math.max(0,Math.abs(alphaDeg)-12)*0.05,0.65,1):1; /* controls go mushy slow + high alpha, near the stall — feel, not a horn */
+    var cosPhi=Math.cos(cub.phi);
+    /* elevator fades as alpha runs past the stall — separated flow over
+       the tail; she will not pitch to 60 degrees alpha on stick alone */
+    var elevFade=clamp(1-Math.max(0,Math.abs(alphaDeg)-14.5)/9,0.22,1);
+    var elevShaped=Math.sign(inp.elev)*Math.pow(Math.abs(inp.elev),1.5); /* fine centre, full authority at the stop */
+    var thetaAcc=(elevShaped*mush*elevFade*1.6*clamp(auth,0.45,1.7)
+      +(trimAlpha-alphaEff)*(Math.abs(inp.elev)<0.06?0.9:0.32))*cosPhi
       -cub.thetaRate*1.55;
-    if(alphaDeg>alphaStall) thetaAcc-=(alphaDeg-alphaStall)*0.14;
-    cub.thetaRate=clamp(cub.thetaRate+(thetaAcc+turbPitch)*dt,-1.1,1.1);
-    cub.theta=clamp(cub.theta+cub.thetaRate*dt,-0.75,0.75);
+    if(alphaDeg>alphaStall) thetaAcc-=(alphaDeg-alphaStall)*0.14*cosPhi;
+    if(alphaDeg<-11) thetaAcc+=(Math.abs(alphaDeg)-11)*0.12*cosPhi;
+    var thetaRateMax=1.05+1.0*clamp(auth,0,1.7); /* pitch rate grows with dynamic pressure: loop entry at 95 mph pulls through */
+    cub.thetaRate=clamp(cub.thetaRate+(thetaAcc+turbPitch)*dt,-thetaRateMax,thetaRateMax);
+    cub.theta=cub.theta+cub.thetaRate*dt; /* v31: pitch through 360 — loops live here */
     /* roll: ailerons vs spiral stability, torque roll, wing drop in the
        stall if uncoordinated (the dropped wing is the stalled one) */
-    var phiDot=inp.ail*1.05*auth - cub.phi*0.34 - pFac*0.14 + turbRoll; /* Cub: little dihedral, weak spiral stability */
-    if(stalled&&cub.spin<0.3) phiDot+=cub.beta*2.4+(inp.ail*0.35);
-    cub.phi=clamp(cub.phi+phiDot*dt,-1.25,1.25);
+    var phiDot=inp.ail*1.30*auth - Math.sin(cub.phi)*0.30*(1-Math.abs(inp.ail)*0.75) - pFac*0.14 + turbRoll; /* v31: roll through 360; dihedral stability is sin(phi) — level is stable, inverted is not */
+    if(stalled&&cub.spin<0.3&&Math.abs(phiW)<1.25) phiDot+=cub.beta*2.4+(inp.ail*0.35);
+    cub.phi=cub.phi+phiDot*dt;
     /* heading: coordinated turn + rudder + adverse yaw + P-factor/slipstream */
-    var turnRate=-g*Math.tan(cub.phi)/Math.max(V,11);
-    var yawRateNow=turnRate - inp.rud*0.13*auth + inp.ail*0.045*auth + pFac*0.055;
+    var turnRate=-1.7*g*Math.sin(cub.phi)*Math.cos(cub.phi)/Math.max(V,11); /* v31: smooth through knife-edge/inverted (tan(phi) blew up at 90) */
+    var authRud=clamp(auth+slip*0.9,0.12,1.7); /* propwash keeps the rudder alive slow — hammerhead pivot */
+    var yawRateNow=turnRate - inp.rud*0.16*authRud + inp.ail*0.045*auth + pFac*0.055;
+    if(V<19&&Math.abs(Math.sin(cub.gamma))>0.82&&Math.abs(inp.rud)>0.3){ /* hammerhead-ish: vertical, kick rudder, nose falls through */
+      yawRateNow+=-inp.rud*0.85; cub.thetaRate+=(Math.sin(cub.gamma)>0?-1:1)*inp.rud*0.4*dt*8;
+    }
     /* sideslip: rudder vs bank mismatch = slip/skid; adverse yaw and
        slipstream feed it — centre the ball with rudder */
     var betaTarget=inp.rud*0.17-Math.sin(cub.phi)*0.26+inp.ail*0.045+pFac*0.05;
@@ -3598,18 +3708,23 @@ function cubStep(dt,inp){
       yawRateNow=yawRateNow*(1-sp)+cub.spinDir*(0.7+2.45*sp)*sp;
       betaTarget=betaTarget*(1-sp)+(-cub.spinDir*0.28)*sp;
       cub.spinTurns+=Math.abs(yawRateNow)*dt/(2*Math.PI);
-      dmgShake=Math.max(dmgShake,0.22*sp);
+      dmgShake=Math.max(dmgShake,0.15*sp);
     }
     yaw+=yawRateNow*dt;
     cub.yawRate=yawRateNow;
     cub.beta+=(betaTarget-cub.beta)*Math.min(1,dt*2.6);
     /* load factor: lift + pull. Accelerated stall speed rises as Vs×√n
        because the wing must make n× the lift at the same alpha limit. */
-    cub.load=clamp(L*Math.cos(cub.phi)/(m*g)+Math.max(0,inp.elev)*auth*clamp(iasMph/75,0,1.3)*0.5,0,4.6);
-    if(cub.load>4.1&&cub.spin<0.1) registerImpact(3*dt*10,'Overstressed in the pullout — ease off');
+    cub.load=L/(m*g); /* v31 signed G: positive upright pull, negative inverted push */
+    if(cub.spin<0.1&&!cub.onGround){
+      cub.gWarnT=(cub.gWarnT||0)-dt;
+      if((cub.load>3.8||cub.load<-1.9)&&cub.gWarnT<=0){ cub.gWarnT=2.6; toast('⚠️ '+cub.load.toFixed(1)+' G — past the J-3 envelope (+3.8/−1.9). She was never approved for this',2600); }
+      if(cub.load>5.2||cub.load<-3.2) registerImpact(4*dt*10,'Overstressed the airframe — ease off');
+      if(cub.load>6.5||cub.load<-4.2) registerImpact(14*dt*10,'Gross overstress — wings are complaining loudly');
+    }
     /* spiral dive is NOT a spin: unstalled, banked, speed and G building.
        Recovery differs: idle, wings level first, then pull. */
-    cub.spiral=(!stalled&&cub.spin<0.05&&Math.abs(cub.phi)>0.65&&iasMph>66&&cub.gamma<-0.12);
+    cub.spiral=(!stalled&&cub.spin<0.05&&Math.abs(phiW)>0.65&&Math.abs(phiW)<2.2&&iasMph>66&&Math.sin(cub.gamma)<-0.12);
     if(cub.spiral){ cub.spinWarnT-=dt;
       if(cub.spinWarnT<=0){ cub.spinWarnT=3.4;
         toast('🌀 Spiral dive — speed building! Idle, wings LEVEL first, then ease out',2800); beep(494,0.18,0.1); } }
@@ -3618,15 +3733,15 @@ function cubStep(dt,inp){
        airframe buffet building with alpha, controls going mushy, and the
        wind noise fading as speed decays (see audio). Power-on stalls bite
        at a lower speed but drop a wing harder with torque in. */
-    cub.buffet=clamp((alphaDeg-10.5)/5.5,0,1);
+    cub.buffet=clamp((Math.abs(alphaDeg)-10.5)/5.5,0,1);
     if(cub.buffet>0.05||stalled){
-      dmgShake=Math.max(dmgShake,0.10+cub.buffet*0.34);
+      dmgShake=Math.max(dmgShake,0.05+cub.buffet*0.16);
       cub.stallWarnT-=dt;
       if(cub.stallWarnT<=0){ cub.stallWarnT=0.9;
         if(stalled&&cub.spin<0.1) toast('⚠️ STALL — nose down, wings level, power!',1500); }
     }
     if(iasMph>122){
-      dmgShake=Math.max(dmgShake,0.3);
+      dmgShake=Math.max(dmgShake,0.18);
       cub.vneWarnT-=dt;
       if(cub.vneWarnT<=0){ cub.vneWarnT=2.2; toast('⚠️ Past Vne 122 mph — throttle back, ease her up!',2000); beep(440,0.2,0.1); }
       if(iasMph>133) registerImpact(2.2*dt*10,'Overspeed — airframe overstressed');
@@ -3671,6 +3786,11 @@ function cubStep(dt,inp){
     /* touchdown */
     var sink=-vel.y;
     pos.y=gy+CUB.gear;
+    if(Math.abs(phiW)>1.25||Math.cos(cub.theta)<0.25){ /* arrived inverted / nose-vertical: that is a crash, not a landing */
+      registerImpact(65,'Came down inverted'); cub.onGround=true; onGround=true; cub.gamma=0; cub.phi=0; cub.theta=0.19; cub.V=0;
+      if(damage<100){ toast('💥 She came down inverted — back on the strip, check her over',3200); cubResetToStrip(); }
+    }
+    else
     if(cub.spin>0.25){ registerImpact(55,'Spun in — that one hurt'); cub.spin=0; cub.onGround=true; onGround=true; cub.gamma=0; }
     else if(sink>4.2){ registerImpact(14+sink*5,'Hard landing — bungees bottomed'); cub.gearVel=(cub.gearVel||0)-sink*0.55; }
     else if(sink>1.7&&cub.V>17){ /* bungee-cord gear: springy rebound, not oleo damping */
@@ -3680,11 +3800,11 @@ function cubStep(dt,inp){
     } else {
       cub.onGround=true; onGround=true; cub.gamma=0;
       if(!inStrip(pos.x,pos.z)) cub.gearStain=Math.min(1,(cub.gearStain||0)+0.45); /* grass stains + mud off the soft pasture */
-      var kind=(cub.theta>0.13)?'Three-point landing':'Wheel landing';
+      var kind=(thetaW>0.13)?'Three-point landing':'Wheel landing';
       toast('🛬 '+kind+' at '+Math.round(cub.ias)+' mph — rudder-steer her straight',2400); beep(587,0.13,0.09);
     }
   }
-  if(cub.onGround){ pos.y=gy+CUB.gear;
+  if(cub.onGround){ pos.y=gy+CUB.gear; cub.gamma=0; if(Math.abs(cub.phi)>Math.PI*2) cub.phi=wrapAngle(cub.phi); if(Math.abs(cub.theta)>Math.PI*2) cub.theta=wrapAngle(cub.theta);
     /* bungee gear flex: springy porpoise after a firm arrival, settling out */
     cub.gearFlex=cub.gearFlex||0; cub.gearVel=cub.gearVel||0;
     cub.gearVel+=(-cub.gearFlex*26-cub.gearVel*2.1)*dt;
@@ -3800,7 +3920,7 @@ function cubStep(dt,inp){
   if(corkEl) corkEl.style.bottom=(4+cub.fuel/12*40+(Math.sin(performance.now()*0.0073)*0.6+Math.sin(performance.now()*0.0117)*0.4)*(1+(cub.buffet||0)*4+Math.abs(cub.phi)*3)).toFixed(1)+'px';
   var warnEl=document.getElementById('cubWarn');
   if(warnEl){
-    var w=cub.spin>0.65?'🌀 SPIN — PARE!':(cub.spin>0.05?'🌀 INCIPIENT SPIN':(cub.spiral?'🌀 SPIRAL DIVE':(cub.stall?'⚠️ STALL':(cub.ias>122?'⚠️ VNE':(!cub.onGround&&alphaDeg>12.3?'STALL WARNING':'')))));
+    var w=cub.spin>0.65?'🌀 SPIN — PARE!':(cub.spin>0.05?'🌀 INCIPIENT SPIN':(cub.spiral?'🌀 SPIRAL DIVE':(cub.stall?'⚠️ STALL':(cub.ias>122?'⚠️ VNE':(!cub.onGround&&Math.abs(alphaDeg)>12.3?'STALL WARNING':'')))));
     warnEl.textContent=w; warnEl.style.display=w?'block':'none';
   }
 }
@@ -3889,7 +4009,7 @@ function goPlace(id){
   snapCam=true; beep(880,0.12,0.1);
 }
 function openPlaces(){
-  initAudio(); if(!started) startFlying(); setMenuOpen(false,true);
+  initAudio(); if(!started) startFlying(); setMenuOpen(false,true); closePanels('placesPanel');
   var grid=document.getElementById('placesGrid'); grid.innerHTML='';
   PLACES.forEach(function(p){
     var pp=placePos(p);
@@ -4682,7 +4802,7 @@ function cubFrame(dt){
     rud:clamp(input.lx+(keys['KeyD']?0.85:0)-(keys['KeyA']?0.85:0),-1,1),
     brake:(keys['KeyB']||keys['Space']||cub.brakeBtn||(input.ly>0.88&&cub.thr<0.06))?1:0
   };
-  cubStep(dt,inp);
+  var nSub=Math.max(1,Math.min(8,Math.ceil(dt/(1/120)))); for(var si=0;si<nSub;si++) cubStep(dt/nSub,inp); /* v31: physics substeps <=1/120s — no dt-dependent jumps */
   if(!cub.engineOn) paintCubStart();
   updateEngine(dt);
   checkRings();
@@ -5105,15 +5225,30 @@ function animate(){
       if(camMode===1){ /* FPV */
         if(aircraft==='cub'){
           /* solo from the REAR seat, over the nose — as a J-3 is flown alone.
-             Rigid cockpit: horizon banks/pitches with the airframe. */
-          desired.copy(pos).addScaledVector(fwd2,-1.18); desired.y+=1.06;
-          camera.position.lerp(desired,0.65);
-          camera.up.set(-Math.sin(cub.phi),Math.cos(cub.phi),0).applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-          look.copy(pos).addScaledVector(fwd2,12); look.y=pos.y+0.55+Math.tan(cub.theta)*12;
+             v31: rigid mount (exact position, rotates with the airframe
+             through loops/rolls/inverted) + angle-damped orientation so
+             buffet/turbulence read as a rumble, not a jump. No tan(theta)
+             blow-up vertical; nose direction is a proper unit vector. */
+          if(!camInit||snapCam){ camThetaS=cub.theta; camPhiS=cub.phi; camYawS=yaw; camInit=true; snapCam=false; }
+          camThetaS=dampAngle(camThetaS,cub.theta,16,dt);
+          camPhiS=dampAngle(camPhiS,cub.phi,16,dt);
+          camYawS=dampAngle(camYawS,yaw,16,dt);
+          var fS=new THREE.Vector3(-Math.sin(camYawS),0,-Math.cos(camYawS));
+          var rS=new THREE.Vector3(Math.cos(camYawS),0,-Math.sin(camYawS));
+          var noseDir=new THREE.Vector3().addScaledVector(fS,Math.cos(camThetaS)); noseDir.y=Math.sin(camThetaS);
+          var pitchUp=new THREE.Vector3().addScaledVector(fS,-Math.sin(camThetaS)); pitchUp.y=Math.cos(camThetaS);
+          var bodyUp=new THREE.Vector3().addScaledVector(pitchUp,Math.cos(camPhiS)).addScaledVector(rS,-Math.sin(camPhiS));
+          desired.copy(pos).addScaledVector(noseDir,-1.18).addScaledVector(bodyUp,1.06);
+          /* subtle engine/buffet vibration: smooth sines, mm-scale */
+          var vib=(cub.engineOn?0.0035:0)+(cub.buffet||0)*0.010;
+          desired.addScaledVector(bodyUp,Math.sin(simTime*47)*vib+Math.sin(simTime*31+1.3)*vib*0.6);
+          camera.position.copy(desired);
+          camera.up.copy(bodyUp);
+          look.copy(desired).addScaledVector(noseDir,12);
           camera.lookAt(look);
         }
         else { desired.copy(pos).addScaledVector(fwd2,0.55); desired.y+=0.32;
-        camera.position.lerp(desired,0.55);
+        camera.position.lerp(desired,dampK(22,dt));
         if(gimbalLock){
           /* LOCKED: hard-mounted camera — the view is fixed rigidly to the airframe,
              so it pitches down/up with the nose and the horizon tips OPPOSITE the
@@ -5149,13 +5284,15 @@ function animate(){
         var th=yaw+freeAz;
         desired.set(pos.x+Math.sin(th)*Math.cos(fEl)*fDist, pos.y+Math.sin(fEl)*fDist, pos.z+Math.cos(th)*Math.cos(fEl)*fDist);
         var camFloor=groundYAt(desired.x,desired.z)+0.7; if(desired.y<camFloor) desired.y=camFloor;
-        if(snapCam){ camPos.copy(desired); snapCam=false; }
-        else camPos.lerp(desired,Math.min(1,(isHigh?3.2:4.2)*dt));
+        if(snapCam){ camPos.copy(desired); camLookS=null; camInit=false; snapCam=false; }
+        else camPos.lerp(desired,dampK(isHigh?3.2:4.2,dt));
         camera.position.copy(camPos);
-        look.copy(pos); look.y+=(aircraft==='cub'?0.9:0.6); camera.lookAt(look);
+        look.copy(pos); look.y+=(aircraft==='cub'?0.9:0.6);
+        if(!camLookS||snapCam) camLookS=look.clone(); else camLookS.lerp(look,dampK(9,dt));
+        camera.lookAt(camLookS);
       }
       /* impact shake — a hard hit rattles the camera briefly */
-      if(dmgShake>0.01){ camera.position.x+=(Math.random()-0.5)*dmgShake*0.5; camera.position.y+=(Math.random()-0.5)*dmgShake*0.4; camera.rotation.z+=(Math.random()-0.5)*dmgShake*0.03; dmgShake*=Math.pow(0.02,dt); if(dmgShake<0.01) dmgShake=0; }
+      if(dmgShake>0.01){ shakePhase+=dt*38; camera.position.x+=Math.sin(shakePhase)*dmgShake*0.07; camera.position.y+=Math.sin(shakePhase*1.31+0.7)*dmgShake*0.06; camera.rotation.z+=Math.sin(shakePhase*0.83)*dmgShake*0.012; dmgShake*=Math.pow(0.02,dt); if(dmgShake<0.01) dmgShake=0; }
     }
     renderer.render(scene,camera);
   }catch(err){ showErr(err.message||String(err)); }
