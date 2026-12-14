@@ -115,6 +115,16 @@
   @keyframes dmgflash{0%{opacity:1;}100%{opacity:0;}}
   #dmgBanner{position:absolute;left:50%;top:26%;transform:translateX(-50%) scale(.94);z-index:9;background:rgba(90,10,5,.88);border:1px solid #ff5544;color:#fff;padding:10px 18px;border-radius:14px;font-weight:900;font-size:16px;letter-spacing:.02em;opacity:0;transition:all .18s;pointer-events:none;white-space:nowrap;max-width:94vw;}
   #dmgBanner.show{opacity:1;transform:translateX(-50%) scale(1);}
+  /* v54 crash recovery panel: shows in EVERY view/layout (chase, cockpit,
+     sticks-only, clean) — a crash must always offer a way back */
+  #crashPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:60;display:none;width:min(430px,calc(100vw - 28px));background:rgba(24,10,8,.94);border:2px solid #ff5544;border-radius:18px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.6);text-align:center;opacity:0;transition:all .18s;}
+  #crashPanel.show{display:block;opacity:1;transform:translate(-50%,-50%) scale(1);}
+  #crashPanel h3{margin:0 0 4px;font-size:21px;color:#ffd9d4;}
+  #crashPanel p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#f3c9c2;}
+  #crashPanel button{display:block;width:100%;min-height:56px;margin-top:9px;border-radius:13px;font-weight:900;font-size:16px;cursor:pointer;touch-action:manipulation;}
+  #crashRestartBtn{background:#f5c518;color:#17130a;border:0;}
+  #crashHandBtn{background:rgba(245,197,24,.12);color:#ffe9a8;border:1.5px solid rgba(245,197,24,.65);}
+  #crashStayBtn{background:none;color:#cfe0da;border:1px solid rgba(255,255,255,.3);min-height:44px;font-size:13.5px;}
   .btn.gimbal-locked{background:#ff5544;color:#fff;border-color:transparent;}
   .btn.cam-off{background:var(--accent2);color:#0b1512;border-color:transparent;}
   /* start overlay */
@@ -916,6 +926,13 @@
   <div id="scene" aria-label="3D flying field"></div>
   <div id="dmgFlash" aria-hidden="true"></div>
   <div id="dmgBanner" role="status"></div>
+  <div id="crashPanel" role="alertdialog" aria-label="Crashed — restart options">
+    <h3 id="crashTitle">💥 Crashed</h3>
+    <p id="crashText">She's down. Restart puts her back upright on runway 09, whole and full of fuel.</p>
+    <button id="crashRestartBtn" type="button">↺ Restart on runway 09 — engine running</button>
+    <button id="crashHandBtn" type="button">🌀 Restart — hand-prop her myself</button>
+    <button id="crashStayBtn" type="button">Stay here and look her over</button>
+  </div>
 
   <div class="hud-top">
     <div class="plate telemetry" aria-label="Flight telemetry">
@@ -1093,7 +1110,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v53</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v54</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1158,6 +1175,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
+        <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
         <div class="wn-item"><span class="wn-ver">v52</span><p>the Cub's outside was remodeled from <b>actual J-3 photos</b> — true lightning-bolt stripe, Piper bear on the tail, framed greenhouse windows, rounded rudder, faired struts and gear. New <b>🧭 Auto rudder</b> toggle in the ☰ Menu (Cub only): she coordinates her own turns and keeps the ball centred so you can just fly the stick — your rudder still overrides it, tap again for full manual. The country feels alive: <b>chimney smoke drifting with the wind, hawks circling thermals, pond ripples and fish jumps, waving flags, and a pickup driving the farm track</b> — clouds now drift with the real wind too. And the <b>landscape flicker is fixed</b>: the pond surface no longer bobs/pulses, ground layers no longer fight for depth, and the shadow camera glides instead of stepping.</p></div>
         <div class="wn-item"><span class="wn-ver">v51</span><p>the start screen is cleaned up — all the version notes that used to stack up in one long paragraph now live behind the <b>🆕 What's New</b> button in their own scrollable menu, newest first. The start card itself just says hello and gets you flying.</p></div>
@@ -1199,7 +1217,7 @@
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v53</span>
+        <span class="wn-pill">v54</span>
       </div>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -2697,12 +2715,51 @@ function registerImpact(amt,label){
   else if(amt>=8) toast('💥 '+label+' — hull '+hullPct()+'%');
 }
 function wreckRestart(label){
-  damageBanner('💥 Wrecked! '+(label||'Too much damage')+' — a fresh drone is on the pad');
   beep(220,0.3,0.14); setTimeout(function(){ beep(140,0.4,0.14); },180);
   if(activeChallenge) quitChallenge(true);
+  if(typeof aircraft!=='undefined'&&aircraft==='cub'){ showCrashPanel(label||'Wrecked'); return; }
+  damageBanner('💥 Wrecked! '+(label||'Too much damage')+' — a fresh drone is on the pad');
   resetFlight(); /* back on the pad... */
   damage=0; battery=100; updateHullHud(); /* ...at full health and full battery */
   toast('🔧 Fresh drone on the pad — full hull, full battery. Take off when ready',3400);
+}
+/* v54: crash recovery (Theron: crashed in chase view, Reset, mangled Cub,
+   no way to restart). A real crash now STOPS her where she is, upright and
+   whole, engine off, and offers a clear restart panel in every view and
+   layout. Restart = runway 09, engine idling, same view you crashed in;
+   or the full hand-prop sequence at the nose. No silent teleports. */
+var crashPanelOpen=false;
+function showCrashPanel(label){
+  if(typeof cub!=='undefined'&&cub){
+    cub.V=0; cub.gs=0; cub.latVel=0; cub.gamma=0; cub.phi=0; cub.theta=0.19; cub.beta=0;
+    cub.spin=0; cub.spinTurns=0; cub.spiral=false; cub.stall=false; cub.thetaRate=0; cub.phiRate=0;
+    cub.ailS=0; cub.elevS=0; cub.rudS=0; cub.rudEff=0; cub.gearFlex=0; cub.gearVel=0;
+    cub.engineOn=false; cub.rpm=0; cub.power=0; cub.thr=0; cub.onGround=true; onGround=true;
+    vel.set(0,0,0);
+    if(typeof paintCubControls==='function') paintCubControls();
+    if(typeof syncCubThrottleUI==='function') syncCubThrottleUI();
+  }
+  var t=document.getElementById('crashTitle'), x=document.getElementById('crashText');
+  if(t) t.textContent='💥 Crashed — '+(label||'she\'s down');
+  if(x) x.textContent='She\'s stopped, upright, engine off. Restart puts her back on runway 09, whole, full tank — in the same view you\'re in now.';
+  var p=document.getElementById('crashPanel'); if(p) p.classList.add('show');
+  crashPanelOpen=true;
+}
+function hideCrashPanel(){ var p=document.getElementById('crashPanel'); if(p) p.classList.remove('show'); crashPanelOpen=false; }
+function cubRestart(handProp){
+  hideCrashPanel();
+  cubResetToStrip(); /* full restore: pose, surfaces, damage state, controls */
+  cub.fuel=12; cub.fuelWarned=false; damage=0; updateHullHud();
+  if(handProp){
+    cub.outside=true; /* at the nose, checklist up */
+    toast('🌀 Runway 09 — hand-prop her: fuel, prime, mags, swing',3600);
+  } else {
+    cub.outside=false; /* keep the view you crashed/reset in: chase stays chase */
+    cub.fuelOn=true; cub.mags='BOTH'; cub.engineOn=true; cub.startT=0.8;
+    cub.rpm=600; cub.thr=0.08; cub.warm=600;
+    toast('↺ Runway 09 — engine idling, full tank, good as new. Centre lever is your throttle',3600);
+  }
+  paintCubControls(); paintCubStart(); syncCubThrottleUI(); snapCam=true;
 }
 updateHullHud();
 var battWarned=false, battEmpty=false; /* one-shot battery warnings — the old code tested battery===20 on a float, so the low warning never fired */
@@ -3016,7 +3073,7 @@ document.getElementById('gimbalBtn').addEventListener('click',function(){ initAu
   if(lf) lf.addEventListener('click',function(){ initAudio(); recenterHead(false); toast('👀 Looking forward',1100); });
 })();
 document.getElementById('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊 Sound on':'🔇 Sound off'; if(!soundOn){ if(humGain) humGain.gain.value=0; if(noiseGain) noiseGain.gain.value=0; if(musicGain) musicGain.gain.value=0; } });
-function resetFlight(){ if(aircraft==='cub'){ cubResetToStrip(); cub.fuel=12; cub.fuelWarned=false; damage=0; updateHullHud(); toast('↺ Cub back on runway 09 — full tank'); return; } pos.set(0,0.42,0); vel.set(0,0,0); yaw=0; yawRate=0; tiltPitch=0; tiltRoll=0; tiltPitchVel=0; tiltRollVel=0; thrustSmooth=0; vrsState=0; geFactor=0; powerLoad=0; battPerf=1; smPitch=0; smRoll=0; smThrottle=0; prevVelY=0; airVelX=0; airVelZ=0; airSpd=0; autoMode=null; rth=null; hoverAnchor=null; hoverIntegral.x=0; hoverIntegral.z=0; onGround=true; battWarned=false; battEmpty=false; battery=100; document.getElementById('takeoffBtn').textContent='⬆ Take off'; toast('↺ Back on the launch pad'); }
+function resetFlight(){ if(aircraft==='cub'){ cubRestart(false); return; } /* v54: Reset keeps your view, engine idling */ pos.set(0,0.42,0); vel.set(0,0,0); yaw=0; yawRate=0; tiltPitch=0; tiltRoll=0; tiltPitchVel=0; tiltRollVel=0; thrustSmooth=0; vrsState=0; geFactor=0; powerLoad=0; battPerf=1; smPitch=0; smRoll=0; smThrottle=0; prevVelY=0; airVelX=0; airVelZ=0; airSpd=0; autoMode=null; rth=null; hoverAnchor=null; hoverIntegral.x=0; hoverIntegral.z=0; onGround=true; battWarned=false; battEmpty=false; battery=100; document.getElementById('takeoffBtn').textContent='⬆ Take off'; toast('↺ Back on the launch pad'); }
 /* ---------- screen layout cycle: All → Sticks only → Clean → All ---------- */
 var uiMode=0; /* 0 = everything visible, 1 = controls (sticks) only, 2 = clean screen */
 var UI_MODES=[{icon:'👁️',label:'ALL 1/3',msg:'👁️ All controls visible'},{icon:'🎮',label:'STICKS 2/3',msg:'🎮 Sticks only — menus & HUD hidden'},{icon:'✨',label:'CLEAN 3/3',msg:'✨ Clean screen — tap ✨ to bring everything back'}];
@@ -3291,6 +3348,9 @@ function startRTH(){
 }
 document.getElementById('rthBtn').addEventListener('click',startRTH);
 document.getElementById('resetBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); resetFlight(); damage=0; updateHullHud(); });
+document.getElementById('crashRestartBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); cubRestart(false); });
+document.getElementById('crashHandBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); cubRestart(true); });
+document.getElementById('crashStayBtn').addEventListener('click',function(){ hideCrashPanel(); toast('💥 She\'s yours to inspect — ☰ Menu → ↺ Reset when you\'re ready to fly again',4200); });
 renderer.domElement.addEventListener('pointerdown',function(){ initAudio(); if(!started) startFlying(); });
 document.getElementById('placesBtn').addEventListener('click',function(){ initAudio(); openPlaces(); });
 document.getElementById('worldBtn').addEventListener('click',function(){ initAudio(); setWorld(isFantasy()?'tn':'fantasy'); });
@@ -4145,9 +4205,15 @@ var cubProp=null, cubPropDisc=null, cubPropRim=null, cubDoorTop=null, cubDoorBot
       var from=new THREE.Vector3(side*0.44,-0.6,sp[0]+0.55), to=new THREE.Vector3(side*2.5,1.06,-0.62+(sp[0]+0.55)*0.34);
       var len=from.distanceTo(to);
       var strut=part(new THREE.CylinderGeometry(0.045,0.055,len,7),yellowTop,(from.x+to.x)/2,(from.y+to.y)/2,(from.z+to.z)/2);
-      strut.lookAt(cubGroup.localToWorld(to.clone())); strut.rotateX(Math.PI/2);
+      /* v54: orient in inner-LOCAL space. lookAt() takes a WORLD point but
+         was fed cubGroup-local coords while the strut lives under inner
+         (offset +0.34) — both ends floated detached, tops below the wing:
+         Theron's mangled Cub. Quaternion from cylinder Y to the exact
+         from->to direction pins both attach points. */
+      strut.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+        to.clone().sub(from).normalize());
     });
-    var jury=part(new THREE.CylinderGeometry(0.022,0.022,0.85,6),yellowDark,side*1.5,0.35,-0.55); jury.rotation.z=side*0.5;
+    var jury=part(new THREE.CylinderGeometry(0.022,0.022,0.72,6),yellowDark,side*1.5,0.25,-0.36); jury.rotation.x=Math.PI/2; /* v54: spans front<->rear struts */
   });
   /* tail: fin with rounded top, rudder, stabilizer, elevator, black trim */
   /* v30: fin profile — swept leading edge curving into a rounded top,
@@ -4394,7 +4460,20 @@ function cubResetToStrip(){
   cub.rpm=0; cub.power=0; cub.trim=0; cub.carbHeat=false; cub.carbIce=0; cub.brakeBtn=false; cub.brakeLatch=false; cub.brakeHold=false;
   cub.spin=0; cub.spinTurns=0; cub.load=1; cub.spiral=false;
   cub.engineOn=false; cub.mags='OFF'; cub.fuelOn=false; cub.primed=false; cub.primerPumps=0; cub.flooded=false; cub.clearSwings=0; cub.outside=true; cub.thetaRate=0; cub.startStep=0; cub.startT=0; cub.doorOpen=false;
-  cub.gearFlex=0; cub.gearVel=0; paintCubControls(); paintCubStart();
+  cub.gearFlex=0; cub.gearVel=0;
+  /* v54 full restore: smoothed controls, rates, buffet, stains, door and
+     every model transform a crash could leave twisted */
+  cub.ailS=0; cub.elevS=0; cub.rudS=0; cub.rudEff=0; cub.phiRate=0; cub.buffet=0;
+  cub.ias=0; cub.vs=0; cub.alphaDeg=0; cub.load=1; cub.gearStain=0; cub.parkedHold=false;
+  cub.ailIntoWind=0; cub.thermal=0; cub.refuelT=0; cub.iceWarnT=0; cub.stallWarnT=0; cub.vneWarnT=0;
+  if(typeof cubGroup!=='undefined'&&cubGroup){ cubGroup.scale.set(1,1,1); cubGroup.rotation.set(0,yaw,0); }
+  if(typeof cubProp!=='undefined'&&cubProp) cubProp.rotation.set(0,0,cubProp.rotation.z);
+  if(typeof cubRudderMesh!=='undefined'&&cubRudderMesh) cubRudderMesh.rotation.set(0,0,0);
+  if(typeof cubElevMesh!=='undefined'&&cubElevMesh) cubElevMesh.rotation.set(0,0,0);
+  if(typeof cubAilL!=='undefined'&&cubAilL) cubAilL.rotation.set(0,0,0);
+  if(typeof cubAilR!=='undefined'&&cubAilR) cubAilR.rotation.set(0,0,0);
+  if(typeof hideCrashPanel==='function') hideCrashPanel();
+  paintCubControls(); paintCubStart(); syncCubThrottleUI();
   rth=null; autoMode=null; hoverAnchor=null;
   snapCam=true;
 }
@@ -4814,11 +4893,12 @@ function cubStep(dt,inp){
     var sink=-vel.y;
     pos.y=gy+CUB.gear;
     if(Math.abs(phiW)>1.25||Math.cos(cub.theta)<0.25){ /* arrived inverted / nose-vertical: that is a crash, not a landing */
-      registerImpact(65,'Came down inverted'); cub.onGround=true; onGround=true; cub.gamma=0; cub.phi=0; cub.theta=0.19; cub.V=0;
-      if(damage<100){ toast('💥 She came down inverted — back on the strip, check her over',3200); cubResetToStrip(); }
+      cub.onGround=true; onGround=true; cub.gamma=0; cub.phi=0; cub.theta=0.19; cub.V=0;
+      registerImpact(65,'Came down inverted');
+      if(damage<100) showCrashPanel('Came down inverted'); /* v54: stop + restart panel, no silent teleport */
     }
     else
-    if(cub.spin>0.25){ registerImpact(55,'Spun in — that one hurt'); cub.spin=0; cub.onGround=true; onGround=true; cub.gamma=0; }
+    if(cub.spin>0.25){ cub.spin=0; cub.onGround=true; onGround=true; cub.gamma=0; cub.phi=0; cub.theta=0.19; cub.V=0; registerImpact(55,'Spun in — that one hurt'); if(damage<100) showCrashPanel('Spun in'); } /* v54: was left banked/twisted with no restart */
     else if(sink>4.2){ registerImpact(14+sink*5,'Hard landing — bungees bottomed'); cub.gearVel=(cub.gearVel||0)-sink*0.55; }
     else if(sink>1.7&&cub.V>17){ /* bungee-cord gear: springy rebound, not oleo damping */
       cub.gamma=clamp(0.035+sink*0.022,0.04,0.13); pos.y=gy+CUB.gear+0.35;
@@ -4846,7 +4926,7 @@ function cubStep(dt,inp){
     var inPond=ALL_PONDS.some(function(p){ return ((pos.x-p.x)*(pos.x-p.x))/((p.rx-1)*(p.rx-1))+((pos.z-p.z)*(pos.z-p.z))/((p.rz-1)*(p.rz-1))<1; });
     if((inLake||inRiver||inPond)&&cub.V>2){
       registerImpact(30,'Ditched in the water');
-      if(damage<100){ toast('💦 Ditched! Back to the grass strip',3000); cubResetToStrip(); }
+      if(damage<100) showCrashPanel('Ditched in the water'); /* v54 */
     }
   }
   /* solid obstacles still bite */
@@ -4988,7 +5068,7 @@ function setWorld(w,quiet){
   gps.dest={ident:'HOME',name:'Home Strip 09/27',x:STRIP.x,z:STRIP.z}; gps.courseFrom=null;
   if(activeChallenge) quitChallenge(true);
   rth=null; autoMode=null; hoverAnchor=null; hoverIntegral.x=0; hoverIntegral.z=0;
-  if(aircraft==='cub') cubResetToStrip(); else resetFlight();
+  if(aircraft==='cub') cubRestart(false); else resetFlight(); /* v54: view-preserving */
   snapCam=true; paintWorldUI();
   if(!quiet) toast(isFantasy()?'🏔️ Fantasy world — mountains NW, forest NE, desert SW, river SE. Same home strip, same fuel drum'
                              :'🌳 Tennessee — Cheatham County, Cumberland River, Ashland City. Same home strip, same fuel drum',3600);
@@ -5015,7 +5095,7 @@ function goPlace(id){
   var pp=placePos(p), gy=groundYAt(pp.x,pp.z);
   rth=null; autoMode=null; hoverAnchor=null; hoverIntegral.x=0; hoverIntegral.z=0;
   if(p.id==='home'){
-    if(aircraft==='cub'){ cubResetToStrip(); toast('🏠 Home strip — runway 09, fuel drum at midfield'); }
+    if(aircraft==='cub'){ cubRestart(false); toast('🏠 Home strip — runway 09, engine idling, fuel drum at midfield'); }
     else { resetFlight(); }
     snapCam=true; return;
   }
