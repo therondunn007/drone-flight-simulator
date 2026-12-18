@@ -1,0 +1,6 @@
+{
+  "versionCode": 57,
+  "versionName": "57",
+  "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
+  "notes": "Clean start screen with big version number; APK now auto-updates with a gold banner on open."
+}
