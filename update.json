@@ -1,6 +1,6 @@
 {
-  "versionCode": 65,
-  "versionName": "65",
+  "versionCode": 66,
+  "versionName": "66",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Four whimsical music tracks rotate while you cruise; Menu under the view icon."
+  "notes": "Full-size truck with proper bed; cargo and shepherd visible inside; starts Mode 3, Sport, view locked."
 }
