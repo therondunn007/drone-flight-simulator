@@ -1,6 +1,6 @@
 {
-  "versionCode": 61,
-  "versionName": "61",
+  "versionCode": 62,
+  "versionName": "62",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "HUD digits fixed; ground flicker fixed; real hills; truck does farm jobs with the shepherd helping; sheep paddock with gate."
+  "notes": "Water troughs by the fences; horses, cows and sheep stop for a drink."
 }
