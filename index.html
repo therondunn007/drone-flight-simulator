@@ -988,6 +988,26 @@
   @media (orientation:portrait) and (max-width:360px){
     .tele .ring-legend{gap:2px;font-size:6.5px;}
   }
+  /* v65: Menu lives UNDER the eye (view-changer) icon, in the same
+     reserved right-hand column the telemetry plate already leaves clear
+     (hud-top padding-right:66px). Eye 46px at top:10, Menu 46px wide at
+     top:64, both right:10 — so Menu's left edge is 10px clear of the
+     telemetry plate in portrait AND landscape, folded or unfolded, and
+     it never reflows with the numbers (v59 jump is gone for good).
+     Stacked ☰ / Menu label fits the 46px column; 48px tall is a proper
+     tap target. Start card: portrait reserves 252px above it, landscape
+     card is centred (max 520px) so its right edge stays left of the
+     column even at 640px wide. Small Garmin in short landscape shifts
+     left of the column; enlarged Garmin drops below it. */
+  #menuBtn{position:absolute;top:calc(64px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));
+    width:46px;min-width:46px;height:48px;min-height:48px;padding:5px 2px;flex:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font-size:15px;line-height:1.1;border-radius:14px;z-index:13;pointer-events:auto;}
+  #menuBtn small{display:block;font-size:9px;font-weight:900;letter-spacing:.04em;line-height:1;}
+  body.gps-big #gpsUnit{top:calc(120px + env(safe-area-inset-top));}
+  @media (orientation:landscape) and (max-height:500px){
+    #gpsUnit{right:calc(64px + env(safe-area-inset-right));}
+  }
 </style>
 </head>
 <body>
@@ -1014,7 +1034,7 @@
       <div class="tele batt-tele"><b id="battHud">100%</b><span>BATTERY</span><span class="mini-bar"><i id="battHudBar"></i></span></div>
       <div class="tele"><b id="hullHud">100%</b><span>HULL</span></div>
     </div>
-    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Open the flight menu — flight modes and all flight buttons" title="Show / hide all the flight buttons (keyboard: M)">☰ Menu</button>
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Open the flight menu — flight modes and all flight buttons" title="Show / hide all the flight buttons (keyboard: M)"><span>☰</span><small>Menu</small></button>
     <div class="plate modes" role="group" aria-label="Flight mode: Cine, Normal or Sport">
       <button class="mode-btn" id="modeC" type="button">C<small>CINE</small></button>
       <button class="mode-btn active" id="modeN" type="button">N<small>NORMAL</small></button>
@@ -1179,7 +1199,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v64</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v65</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1210,11 +1230,15 @@
           <span class="so-body"><b>Left stick:</b> forward / back + slide left / right &nbsp;·&nbsp; <b>Right stick:</b> climb / descend + turn (yaw)</span>
         </button>
       </div>
-      <p style="margin-top:16px">Background music for Free Fly — a slow, calm pad that fades in once you're flying and fades out while a challenge is running. The 🔊 Sound button mutes it along with everything else.</p>
+      <p style="margin-top:16px">Background music for cruising — four whimsical synthesized tracks (Pasture Morning, Creekside Waltz, Cloud Hopping, Sunset Pattern) that rotate and crossfade while you fly the drone or the Cub, fading out while a challenge is running. The 🔊 Sound button mutes it along with everything else.</p>
       <div class="set-list">
         <button class="set-opt active" type="button" id="musicToggleBtn" aria-pressed="true">
           <span class="so-head">🎵 Ambient music <span class="so-tag">FREE FLY</span><span class="so-check">✓</span></span>
-          <span class="so-body" id="musicStateTxt"><b>On</b> — gentle background music while you free-fly. Tap to turn it off.</span>
+          <span class="so-body" id="musicStateTxt"><b>On</b> — whimsical tracks rotate while you cruise. Tap to turn it off.</span>
+        </button>
+        <button class="set-opt" type="button" id="musicNextBtn">
+          <span class="so-head">⏭ Next track</span>
+          <span class="so-body">Skip to the next tune in the rotation — it crossfades in over a couple of seconds.</span>
         </button>
       </div>
       <p style="margin-top:16px">Home-screen app — put a Drone Sim button with the drone logo on your phone's home screen. It opens the simulator full screen, with no browser bars, and launches fast even with no signal.</p>
@@ -1244,7 +1268,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
-        <div class="wn-item"><span class="wn-ver">v64</span><p><b>truck wheels on the road</b> — the farm truck was driving with its wheels sunk into the road surface; all four tyres now sit exactly on it, rolling, body pitching and rolling with the ground. The truck also watches ahead now: it eases over and brakes for animals, the shepherd, trees, fences and buildings instead of driving through them, and the road itself is kept clear — a hay bale that sat right on the barn spur has been moved, and no grass tufts grow through the road.</p></div><div class="wn-item"><span class="wn-ver">v63</span><p><b>HUD legend fits</b> — on the folded cover screen the NEXT / LIVE ring legend and the battery bar in the top readout were clipped at the edge of the plate; both now fit inside their columns.</p></div><div class="wn-item"><span class="wn-ver">v62</span><p><b>water troughs</b> — galvanised troughs now sit by the fences in the horse, cow and sheep pastures (a low one inside the sheep paddock too). Every so often an animal ambles over, lowers its head and has a proper drink, then wanders back to grazing. No crowding — they take their turns.</p></div><div class="wn-item"><span class="wn-ver">v61</span><p><b>steady numbers, steady ground</b> — HUD digits no longer ghost over each other, the speed readout shows tenths at low speed so slow drift reads true (yawing in place still reads ~0), the ground layers that shimmered from a few hundred feet are steadied, the distant hills are proper lumpy ridges instead of flat green domes, and no trees grow in the truck’s farm road anymore.</p></div><div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
+        <div class="wn-item"><span class="wn-ver">v65</span><p><b>whimsical cruising music</b> — the background music is now a little rotating playlist of four synthesized tracks made for ambling around the sky: <b>Pasture Morning</b> (the calm pad you know), <b>Creekside Waltz</b> (a music-box three-time), <b>Cloud Hopping</b> (bouncy marimba arpeggios) and <b>Sunset Pattern</b> (warm harp over a slow pad). Each plays for about forty seconds, then crossfades into the next while you fly the drone or cruise the Cub. Still no audio files, still quiet under the props, still off during challenges — and ⚙️ Settings now shows what's playing with a ⏭ Next track button if you want to skip ahead. The 🔊 Sound button still mutes everything. And the orange <b>☰ Menu button now sits right under the 👁️ eye icon</b> at the top right, clear of the readouts and the start card, folded or sideways.</p></div><div class="wn-item"><span class="wn-ver">v64</span><p><b>truck wheels on the road</b> — the farm truck was driving with its wheels sunk into the road surface; all four tyres now sit exactly on it, rolling, body pitching and rolling with the ground. The truck also watches ahead now: it eases over and brakes for animals, the shepherd, trees, fences and buildings instead of driving through them, and the road itself is kept clear — a hay bale that sat right on the barn spur has been moved, and no grass tufts grow through the road.</p></div><div class="wn-item"><span class="wn-ver">v63</span><p><b>HUD legend fits</b> — on the folded cover screen the NEXT / LIVE ring legend and the battery bar in the top readout were clipped at the edge of the plate; both now fit inside their columns.</p></div><div class="wn-item"><span class="wn-ver">v62</span><p><b>water troughs</b> — galvanised troughs now sit by the fences in the horse, cow and sheep pastures (a low one inside the sheep paddock too). Every so often an animal ambles over, lowers its head and has a proper drink, then wanders back to grazing. No crowding — they take their turns.</p></div><div class="wn-item"><span class="wn-ver">v61</span><p><b>steady numbers, steady ground</b> — HUD digits no longer ghost over each other, the speed readout shows tenths at low speed so slow drift reads true (yawing in place still reads ~0), the ground layers that shimmered from a few hundred feet are steadied, the distant hills are proper lumpy ridges instead of flat green domes, and no trees grow in the truck’s farm road anymore.</p></div><div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1284,11 +1308,11 @@
 
   <div id="start">
     <div class="start-card">
-      <div class="ver-banner"><span class="ver-big">v64</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
+      <div class="ver-banner"><span class="ver-big">v65</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v64</span>
+        <span class="wn-pill">v65</span>
       </div>
       <details class="howto"><summary>📖 How to fly — controls &amp; tips</summary><div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -1297,7 +1321,7 @@
         <div class="cg"><b>Take off &amp; RTH</b><span>Auto take-off climbs to 4 ft and hovers, just like the real thing. RTH climbs to 60 ft, flies home and lands — move a stick to cancel it.</span></div>
         <div class="cg"><b>Full screen &amp; landscape</b><span>Tap ⛶ Full screen, then 🔄 to switch portrait ↔ landscape. On a Galaxy Z Fold 5 it adapts folded, unfolded and sideways — the unfolded inner screen gets bigger sticks and full telemetry.</span></div>
         <div class="cg"><b>Real Mini 4 Pro physics</b><span>Motors spool up with lag, the body carries momentum, drag grows with airspeed, and a gusting wind pushes you around — harder upwind, faster downwind. Descend fast straight down and prop wash makes her sink and shake; the last foot of a landing floats on ground effect. Hard flying drains the battery faster, and a tired pack flies softer. Prop pitch and wind rush follow the real motor load.</span></div>
-        <div class="cg"><b>☰ Menu — buttons tucked away</b><span>The moment you tap Start flying, every button across the top — Challenges, Settings, Take off, RTH, camera, gimbal, sound, full screen, Reset and the C·N·S switch — tucks into one orange ☰ Menu button at the top, so nothing covers the view while you fly. Telemetry, radar and battery stay put. Tap ☰ Menu any time you need a button, then ✕ Close to tuck them away again. Keyboard: <kbd>M</kbd>.</span></div>
+        <div class="cg"><b>☰ Menu — buttons tucked away</b><span>The moment you tap Start flying, every button across the top — Challenges, Settings, Take off, RTH, camera, gimbal, sound, full screen, Reset and the C·N·S switch — tucks into one orange ☰ Menu button under the 👁️ eye icon at the top right, so nothing covers the view while you fly. Telemetry, radar and battery stay put. Tap ☰ Menu any time you need a button, then ✕ Close to tuck them away again. Keyboard: <kbd>M</kbd>.</span></div>
         <div class="cg"><b>👁️ Clear-screen button</b><span>The small button on the right edge cycles the screen: everything visible → sticks only (menus &amp; HUD hidden) → clean screen. Clean mode hides the menus, buttons and the sticks themselves — but the telemetry, battery and radar stay up, and the sticks stay LIVE: their touch zones hold their usual spots, invisible, so you can keep flying by feel while still seeing speed, altitude and where home is. Tap it again to bring everything back exactly as it was. Keyboard: <kbd>H</kbd>.</span></div>
         <div class="cg"><b>⚙️ Stick settings</b><span>Want slide on the left stick and turn on the right? Tap ⚙️ Settings (top right) and pick Mode 3 — or Modes 1 &amp; 4, which move climb to the right stick. The labels under the sticks change to match.</span></div>
         <div class="cg"><b>🧭 Radar &amp; wind</b><span>The plate on the left edge is a north-up radar: you in the center (white wedge = your heading), H is home, the red square is the barn, and the teal rim pointer always aims home. Under it, the wind dial shows the real gusting wind — the label gives the direction it's blowing FROM (aviation style), the arrow points where the air is going, speed in mph. Wind matters in the Cub: crab into it or drift, headwinds shorten the roll, tailwinds stretch it, and she weathervanes on the ground — aileron into the wind while you taxi.</span></div>
@@ -1314,7 +1338,7 @@
         <div class="cg"><b>🧭 Vintage panel, Garmin &amp; fuel</b><span>The Cub flies on her factory panel — tach, airspeed, wet compass, altimeter, oil pressure/temperature, ball, and the cork-and-wire fuel gauge. No attitude indicator; she never had one. The Garmin 295 on the dash works like the real handheld: tap to enlarge, PAGE cycles Satellite/Position/Map/HSI/Route, NRST lists nearest places, D-&gt; goes direct-to with the magenta line and CDI, IN/OUT zoom, MENU for orientation/declutter/backlight, ENTER declutters the map. And there's a yaw string — red yarn taped to the windshield centreline: centred when she's coordinated, blown toward the high wing in a slip (always opposite the ball), fluttering in the buffet, drooping when she's slow or parked. Step on the rudder toward the yarn to centre it. The home strip sits at <b>600 ft MSL</b> (Tennessee farm country) — tap 🎚️ KOLLSMAN on the ground to set the altimeter to field elevation, or it'll read off by the day's pressure. Carb heat drops ~50 rpm when you pull it (that's the run-up check), oil pressure reads high cold and settles as the temp slowly climbs, the cork gauge bobs in turbulence and turns, and the tach hour meter accumulates. There's a compass deviation card on the panel, chocks and tie-down rings at the strip, dust off the roll, birds that scatter, horses that look up at low passes, and grass stains on the gear after a soft-field arrival. The Garmin shows OAT and density altitude — hot days mean a longer roll and lazier climb. Thermals rise over sunlit farmland and towns in Tennessee (over the desert in Fantasy); expect sink over water and forest. 12 gallons aboard, ~4.5 gph at cruise — refuel at the drum by the strip, and if she goes quiet the tank is dry: glide at 50.</span></div>
         <div class="cg"><b>👀 Cockpit head-look</b><span>In the Cub cockpit, drag a finger on the open view to turn your head — left and right to about 120°, up and down too — check traffic, see the wingtip and struts, look down at the strip on base. It stays where you leave it; double-tap the view or tap the 👀 LOOK FWD pill to centre. Drags that start on a stick still fly the airplane. 🎥 Reset view centres your head and locks it; tap again to unlock.</span></div>
         <div class="cg"><b>🎥 Reset + lock view</b><span>Tap 🎥 Reset view once: the camera snaps behind you AND locks, so stray pans can't move it mid-flight (button shows 🔒 View locked). Tap it again to unlock and pan freely. Keyboard: <kbd>V</kbd>.</span></div>
-        <div class="cg"><b>🎵 Ambient music</b><span>A slow, calm synthesized pad drifts along while you free-fly (it fades out during challenges). Turn it on or off any time in ⚙️ Settings — the 🔊 Sound button mutes everything, music included.</span></div>
+        <div class="cg"><b>🎵 Ambient music</b><span>Four whimsical synthesized tracks — Pasture Morning, Creekside Waltz, Cloud Hopping and Sunset Pattern — rotate and crossfade while you cruise in the drone or the Cub (they fade out during challenges). ⚙️ Settings shows what's playing, can skip to the next track, or turn music off — the 🔊 Sound button mutes everything, music included.</span></div>
       </div></details>
       <div class="world-row" role="group" aria-label="World">
         <span class="world-lbl">World:</span>
@@ -1425,62 +1449,147 @@ function bark(vol){
     });
   }catch(e){}
 }
-/* ---------- ambient music — a slow generative pad for Free Fly ----------
-   No audio files: a soft Cmaj7–Am7–Fmaj7–G pad is synthesized live, one chord
-   every ~4.6 s, with a sparse pentatonic pluck melody drifting over the top.
-   It plays only in Free Fly (never under a challenge), only after Start, and
-   only while sound is on; the on/off switch lives in ⚙️ Settings. A 400 ms
-   scheduler tick fades the bus toward its target and schedules chords a
-   little ahead of the audio clock, so toggles and challenge changes crossfade
-   instead of cutting. */
-var musicOn=true, musicGain=null, musicTimer=null, musicChordIx=0, musicNextT=0;
-var MUSIC_CHORDS=[
-  [130.81,196.00,261.63,329.63],  /* Cmaj7 */
-  [110.00,164.81,220.00,261.63],  /* Am7   */
-  [ 87.31,174.61,220.00,349.23],  /* Fmaj7 */
-  [ 98.00,196.00,246.94,293.66]   /* G     */
+/* ---------- ambient music — whimsical rotating tracks for cruising (v65) ----------
+   No audio files, nothing borrowed: four little synthesized tunes rotate while
+   you cruise (drone or Cub, Free Fly only — never under a challenge), each for
+   roughly forty seconds, then crossfading into the next on its own gain bus so
+   the tail of one melts into the head of the next. Quiet by design — peaks sit
+   well under the prop/engine hum. The on/off switch and a ⏭ Next track button
+   live in ⚙️ Settings; the 🔊 Sound button mutes everything, music included.
+   A 400 ms scheduler tick fades the master bus toward its target and schedules
+   bars a little ahead of the audio clock, so toggles, skips and challenge
+   changes crossfade instead of cutting. */
+var musicOn=true, musicGain=null, musicTimer=null, musicNextT=0;
+var musicTrackIx=0, musicBarIx=0, musicBarsLeft=0, musicBus=null, musicSkip=false;
+var MUSIC_TRACKS=[
+ {name:'Pasture Morning', style:'pad', bar:4.6, bars:8,   /* the original calm pad */
+  chords:[[130.81,196.00,261.63,329.63],[110.00,164.81,220.00,261.63],
+          [ 87.31,174.61,220.00,349.23],[ 98.00,196.00,246.94,293.66]],
+  mel:[523.25,587.33,659.25,783.99,880.00,1046.50]},
+ {name:'Creekside Waltz', style:'waltz', bar:3.6, bars:12, /* music-box 3/4 in G */
+  chords:[[98.00,196.00,246.94,293.66],[82.41,164.81,196.00,246.94],
+          [130.81,196.00,261.63,329.63],[73.42,146.83,220.00,293.66]],
+  mel:[587.33,659.25,783.99,880.00,987.77,1174.66],
+  tune:[2,3,2, 1,2,0, 3,4,3, 2,1,-1, 2,3,4, 3,2,1, 2,1,0, 1,-1,-1]},
+ {name:'Cloud Hopping', style:'bounce', bar:3.2, bars:12,  /* marimba arpeggios in F */
+  chords:[[87.31,174.61,220.00,261.63],[73.42,146.83,174.61,220.00],
+          [58.27,116.54,146.83,174.61],[65.41,130.81,164.81,196.00]],
+  mel:[698.46,783.99,880.00,1046.50,1174.66]},
+ {name:'Sunset Pattern', style:'harp', bar:5.2, bars:8,    /* warm harp over a pad */
+  chords:[[110.00,164.81,261.63,329.63],[87.31,174.61,261.63,349.23],
+          [98.00,196.00,261.63,329.63],[82.41,164.81,246.94,329.63]],
+  mel:[523.25,659.25,783.99,987.77,1046.50]}
 ];
-var MUSIC_MEL=[523.25,587.33,659.25,783.99,880.00,1046.50]; /* C major pentatonic, high & soft */
 function musicWanted(){ return musicOn&&soundOn&&started&&!activeChallenge&&!!audioCtx&&audioCtx.state==='running'; }
-function musicChord(t0,dur){
-  var chord=MUSIC_CHORDS[musicChordIx%MUSIC_CHORDS.length]; musicChordIx++;
+function musicNote(freq,t,dur,type,peak,bus,attack){
+  try{
+    var o=audioCtx.createOscillator(); o.type=type; o.frequency.value=freq;
+    var g=audioCtx.createGain(); g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(peak,t+(attack||0.02));
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function musicPad(chord,t0,dur,bus,level){
   chord.forEach(function(f,ix){
     try{
       var o=audioCtx.createOscillator(); o.type=ix===0?'sine':'triangle'; o.frequency.value=f; o.detune.value=(ix-1.5)*3;
-      var g=audioCtx.createGain(); g.gain.setValueAtTime(0,t0);
-      g.gain.linearRampToValueAtTime(ix===0?0.05:0.032,t0+1.9);
-      g.gain.setValueAtTime(ix===0?0.05:0.032,t0+dur-1.6);
+      var g=audioCtx.createGain(); var pk=(ix===0?0.05:0.032)*level;
+      g.gain.setValueAtTime(0,t0);
+      g.gain.linearRampToValueAtTime(pk,t0+Math.min(1.9,dur*0.45));
+      g.gain.setValueAtTime(pk,t0+Math.max(0,dur-1.6));
       g.gain.linearRampToValueAtTime(0,t0+dur+0.4);
-      o.connect(g); g.connect(musicGain); o.start(t0); o.stop(t0+dur+0.5);
+      o.connect(g); g.connect(bus); o.start(t0); o.stop(t0+dur+0.5);
     }catch(e){}
   });
-  /* sparse pluck melody — most chords get one or two soft notes, some none */
-  var plucks=Math.random()<0.72?(Math.random()<0.4?2:1):0;
-  for(var pk=0;pk<plucks;pk++){
-    try{
-      var mt=t0+0.7+Math.random()*(dur-1.6), mf=MUSIC_MEL[(Math.random()*MUSIC_MEL.length)|0];
-      var mo=audioCtx.createOscillator(); mo.type='sine'; mo.frequency.value=mf;
-      var mg=audioCtx.createGain(); mg.gain.setValueAtTime(0,mt); mg.gain.linearRampToValueAtTime(0.045,mt+0.03); mg.gain.exponentialRampToValueAtTime(0.001,mt+1.5);
-      mo.connect(mg); mg.connect(musicGain); mo.start(mt); mo.stop(mt+1.6);
-    }catch(e){}
+}
+function musicBar(t0){
+  var tr=MUSIC_TRACKS[musicTrackIx%MUSIC_TRACKS.length];
+  var chord=tr.chords[musicBarIx%tr.chords.length], dur=tr.bar, bus=musicBus, i, f;
+  if(tr.style==='pad'){
+    musicPad(chord,t0,dur,bus,1);
+    var plucks=Math.random()<0.72?(Math.random()<0.4?2:1):0;
+    for(i=0;i<plucks;i++)
+      musicNote(tr.mel[(Math.random()*tr.mel.length)|0],t0+0.7+Math.random()*(dur-1.6),1.5,'sine',0.045,bus,0.03);
+  }else if(tr.style==='waltz'){
+    var beat=dur/3;
+    musicNote(chord[0],t0,beat*1.6,'sine',0.055,bus,0.015);                    /* bass on 1 */
+    [1,2].forEach(function(b){                                                 /* soft chords on 2 & 3 */
+      for(i=1;i<chord.length;i++) musicNote(chord[i],t0+b*beat,beat*0.95,'triangle',0.02,bus,0.02);
+    });
+    for(i=0;i<3;i++){                                                          /* music-box tune */
+      var deg=tr.tune[(musicBarIx*3+i)%tr.tune.length];
+      if(deg>=0){ f=tr.mel[deg%tr.mel.length];
+        musicNote(f,t0+i*beat,1.15,'sine',0.04,bus,0.008);
+        musicNote(f*2,t0+i*beat,0.5,'sine',0.012,bus,0.008); }                 /* box-y harmonic */
+    }
+  }else if(tr.style==='bounce'){
+    var eighth=dur/8, arp=[1,2,3,2,1,2,3,2];
+    musicNote(chord[0],t0,eighth*2.4,'sine',0.05,bus,0.012);
+    musicNote(chord[0]*1.5,t0+4*eighth,eighth*2.2,'sine',0.04,bus,0.012);
+    for(i=0;i<8;i++)                                                           /* marimba-ish bounce */
+      musicNote(chord[arp[i]]*2,t0+i*eighth,0.42,'triangle',i%2?0.024:0.03,bus,0.006);
+    if(musicBarIx%2===1)                                                       /* occasional sparkle */
+      musicNote(tr.mel[(Math.random()*tr.mel.length)|0],t0+dur-0.8,0.9,'sine',0.03,bus,0.01);
+  }else{ /* harp */
+    musicPad(chord,t0,dur,bus,0.8);
+    var seq=[3,2,1,2,3,2], step=dur/6;
+    for(i=0;i<6;i++){ f=chord[seq[i]]*2;
+      musicNote(f,t0+0.3+i*step,1.7,'sine',0.032,bus,0.01);
+      musicNote(f*2,t0+0.3+i*step,0.7,'sine',0.008,bus,0.01); }
+    if(musicBarIx%4===3) musicNote(tr.mel[tr.mel.length-1],t0+dur-1.2,1.8,'sine',0.028,bus,0.02);
   }
+  musicBarIx++; musicBarsLeft--;
+}
+function musicSwitchTrack(t0){
+  /* crossfade: old bus melts out over ~2.5 s, new bus in — notes already
+     scheduled keep their own bus, so nothing cuts or clicks. */
+  var old=musicBus;
+  musicTrackIx=(musicTrackIx+1)%MUSIC_TRACKS.length;
+  musicBarIx=0; musicBarsLeft=MUSIC_TRACKS[musicTrackIx].bars; musicSkip=false;
+  try{
+    musicBus=audioCtx.createGain();
+    musicBus.gain.setValueAtTime(0,t0);
+    musicBus.gain.linearRampToValueAtTime(1,t0+2.5);
+    musicBus.connect(musicGain);
+    if(old){ old.gain.cancelScheduledValues(t0);
+      old.gain.setValueAtTime(old.gain.value,t0);
+      old.gain.linearRampToValueAtTime(0,t0+2.5);
+      setTimeout(function(){ try{old.disconnect();}catch(e){} },4000); }
+  }catch(e){ musicBus=musicGain; }
+  musicPaintState();
+}
+function musicPaintState(){
+  var t=document.getElementById('musicStateTxt'); if(!t) return;
+  t.innerHTML=musicOn?('<b>On</b> — now playing ♪ <b>'+MUSIC_TRACKS[musicTrackIx%MUSIC_TRACKS.length].name+'</b>; tracks rotate while you cruise. Tap to turn it off.')
+                     :'<b>Off</b> — cruising stays quiet apart from the props. Tap to turn it on.';
 }
 function musicTick(){
   if(!audioCtx||!musicGain) return;
   var want=musicWanted();
-  musicGain.gain.setTargetAtTime(want?0.9:0,audioCtx.currentTime,0.9);
+  musicGain.gain.setTargetAtTime(want?0.85:0,audioCtx.currentTime,0.9);
   if(!want){ musicNextT=0; return; }
   if(musicNextT<audioCtx.currentTime) musicNextT=audioCtx.currentTime+0.15;
-  while(musicNextT<audioCtx.currentTime+1.4){ musicChord(musicNextT,4.6); musicNextT+=4.6; }
+  if(!musicBus){ try{ musicBus=audioCtx.createGain(); musicBus.gain.value=1; musicBus.connect(musicGain); }catch(e){ musicBus=musicGain; }
+    if(!musicBarsLeft) musicBarsLeft=MUSIC_TRACKS[musicTrackIx].bars; }
+  while(musicNextT<audioCtx.currentTime+1.4){
+    if(musicBarsLeft<=0||musicSkip) musicSwitchTrack(musicNextT);
+    musicBar(musicNextT);
+    musicNextT+=MUSIC_TRACKS[musicTrackIx%MUSIC_TRACKS.length].bar;
+  }
 }
 musicTimer=setInterval(musicTick,400);
 function setMusic(on){
   musicOn=on; initAudio();
   var b=document.getElementById('musicToggleBtn');
   if(b){ b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false'); }
-  var t=document.getElementById('musicStateTxt');
-  if(t) t.innerHTML=on?'<b>On</b> — gentle background music while you free-fly. Tap to turn it off.':'<b>Off</b> — Free Fly stays quiet apart from the props. Tap to turn it on.';
-  toast(on?'🎵 Ambient music on — it fades in while you free-fly':'🔇 Ambient music off');
+  musicPaintState();
+  toast(on?'🎵 Ambient music on — whimsical tracks rotate while you cruise':'🔇 Ambient music off');
+}
+function musicNextTrack(){
+  if(!musicOn){ setMusic(true); }
+  initAudio(); musicSkip=true;
+  toast('⏭ Next track coming up…');
 }
 
 /* ---------- THREE scene ---------- */
@@ -3394,6 +3503,7 @@ document.getElementById('settingsPanel').addEventListener('click',function(e){ i
 var setOpts=document.querySelectorAll('#stickModeList .set-opt');
 for(var soi=0;soi<setOpts.length;soi++){ (function(btn){ btn.addEventListener('click',function(){ applyStickMode(btn.getAttribute('data-stickmode')); initAudio(); }); })(setOpts[soi]); }
 document.getElementById('musicToggleBtn').addEventListener('click',function(){ setMusic(!musicOn); });
+document.getElementById('musicNextBtn').addEventListener('click',function(){ musicNextTrack(); });
 
 /* sticks */
 function makeStick(id, getSet, horizOnly){
@@ -3450,7 +3560,7 @@ function setMenuOpen(open,silent){
   if(menuOpen&&typeof setCubCtlOpen==='function') setCubCtlOpen(false);
   document.body.classList.toggle('menu-open',menuOpen);
   var b=document.getElementById('menuBtn');
-  if(b){ b.textContent=menuOpen?'✕ Close':'☰ Menu'; b.setAttribute('aria-expanded',menuOpen?'true':'false'); b.setAttribute('aria-label',menuOpen?'Close the flight menu':'Open the flight menu — flight modes and all flight buttons'); }
+  if(b){ b.innerHTML=menuOpen?'<span>✕</span><small>Close</small>':'<span>☰</span><small>Menu</small>'; b.setAttribute('aria-expanded',menuOpen?'true':'false'); b.setAttribute('aria-label',menuOpen?'Close the flight menu':'Open the flight menu — flight modes and all flight buttons'); }
   if(typeof layoutHud==='function') setTimeout(layoutHud,60);
   if(!silent&&menuOpen) toast('☰ Menu open — all flight buttons are back. Tap ✕ Close to tuck them away.');
 }
@@ -4264,6 +4374,14 @@ function layoutHud(){
   var objShown=getComputedStyle(obj).display!=='none';
   var objH=objShown?obj.offsetHeight:0;
   var objTop=slimTop?hudBottom:Math.max(objCssTop,hudBottom);
+  /* v65: Menu sits under the eye at top-right; on short/narrow screens the
+     centred objective could reach into that column — park it below Menu */
+  var menuBtnEl=document.getElementById('menuBtn');
+  if(slimTop&&menuBtnEl&&objShown){
+    var menuBottom=menuBtnEl.offsetTop+menuBtnEl.offsetHeight+8;
+    var objRight=(window.innerWidth+(obj.offsetWidth||0))/2;
+    if(objRight>window.innerWidth-64) objTop=Math.max(objTop,menuBottom);
+  }
   if(Math.abs(objTop-objCssTop)>0.5) obj.style.top=objTop+'px';
   ch.style.top='';
   var chCssTop=parseFloat(getComputedStyle(ch).top)||0;
