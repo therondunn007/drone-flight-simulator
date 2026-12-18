@@ -1,6 +1,6 @@
 {
-  "versionCode": 67,
-  "versionName": "67",
+  "versionCode": 68,
+  "versionName": "68",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Realistic scale everywhere: animals, trees, buildings, farm objects."
+  "notes": "Living farm: people, train, highway, barge, balloon, crop duster, deer, weather and windsocks; sheep use the 18-foot cattle gate."
 }
