@@ -1,6 +1,6 @@
 {
-  "versionCode": 66,
-  "versionName": "66",
+  "versionCode": 67,
+  "versionName": "67",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Full-size truck with proper bed; cargo and shepherd visible inside; starts Mode 3, Sport, view locked."
+  "notes": "Realistic scale everywhere: animals, trees, buildings, farm objects."
 }
