@@ -1,6 +1,6 @@
 {
-  "versionCode": 78,
-  "versionName": "78",
+  "versionCode": 79,
+  "versionName": "79",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Balloon rebuilt with gondola and riders, no blinking."
+  "notes": "Balloon riders now stand properly in a hollow basket instead of looking melded into it."
 }
