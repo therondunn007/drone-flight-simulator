@@ -919,6 +919,23 @@
   @media (max-width:420px) and (orientation:portrait){
     #cubThrLever{width:58px;}
   }
+
+  /* v58: Menu pill must never cover the start-card version banner.
+     Narrow portrait stacks the HUD in a column whose align-items:stretch
+     stretched the pill full-width, and the tall start card slid under it.
+     Compact pill + reserved HUD space above the card in every posture;
+     the card scrolls internally, Start flying stays sticky. */
+  #menuBtn{flex:0 0 auto;align-self:flex-start;width:auto;max-width:max-content;}
+  #start{padding-top:calc(150px + env(safe-area-inset-top));}
+  .start-card{max-height:calc(100dvh - 288px);}
+  @media (orientation:portrait) and (max-width:700px){
+    #start{padding-top:calc(252px + env(safe-area-inset-top));}
+    .start-card{max-height:calc(100dvh - 402px);}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    #start{align-items:flex-end;padding-top:calc(84px + env(safe-area-inset-top));padding-bottom:10px;}
+    .start-card{max-height:calc(100dvh - 94px);}
+  }
 </style>
 </head>
 <body>
@@ -1110,7 +1127,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v57</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v58</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1175,7 +1192,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
-        <div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
+        <div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1215,11 +1232,11 @@
 
   <div id="start">
     <div class="start-card">
-      <div class="ver-banner"><span class="ver-big">v57</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
+      <div class="ver-banner"><span class="ver-big">v58</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v57</span>
+        <span class="wn-pill">v58</span>
       </div>
       <details class="howto"><summary>📖 How to fly — controls &amp; tips</summary><div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
