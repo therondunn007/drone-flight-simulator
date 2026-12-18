@@ -1,6 +1,6 @@
 {
-  "versionCode": 60,
-  "versionName": "60",
+  "versionCode": 61,
+  "versionName": "61",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Game-wide flicker fixes; drone rooftop landings; animals and truck stay clear of fences; German shepherd herds sheep and barks at close drones."
+  "notes": "HUD digits fixed; ground flicker fixed; real hills; truck does farm jobs with the shepherd helping; sheep paddock with gate."
 }
