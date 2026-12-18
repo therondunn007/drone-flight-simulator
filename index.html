@@ -142,7 +142,7 @@
   .wn-row{display:flex;align-items:center;gap:10px;margin:12px 0 2px;flex-wrap:wrap;}
   #whatsNewBtn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,176,32,.65);background:rgba(255,176,32,.14);color:#ffe1c2;font-weight:900;font-size:14.5px;cursor:pointer;touch-action:manipulation;}
   #whatsNewBtn:active{background:#ffb020;color:#17130a;}
-  .wn-pill{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;}
+  .ver-banner{display:flex;align-items:center;gap:10px;margin:0 0 10px;}.ver-big{font-size:26px;font-weight:900;color:#17130a;background:#ffb020;border-radius:12px;padding:4px 14px;letter-spacing:.02em;}.ver-sub{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.3;}details.howto{margin:12px 0;}details.howto>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;font-weight:900;font-size:15px;background:rgba(255,255,255,.06);touch-action:manipulation;}details.howto>summary::-webkit-details-marker{display:none;}.wn-pill{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;}
   #whatsNewPanel{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,8,6,.62);backdrop-filter:blur(4px);}
   #whatsNewPanel.show{display:flex;}
   .wn-card{max-height:94dvh;width:min(94vw,620px);display:flex;flex-direction:column;}
@@ -1110,7 +1110,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v56</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v57</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1175,7 +1175,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
-        <div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
+        <div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1215,13 +1215,13 @@
 
   <div id="start">
     <div class="start-card">
-      <h1>Free-fly a <em>Mini 4 Pro.</em></h1>
+      <div class="ver-banner"><span class="ver-big">v57</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v56</span>
+        <span class="wn-pill">v57</span>
       </div>
-      <div class="controls-grid">
+      <details class="howto"><summary>📖 How to fly — controls &amp; tips</summary><div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
         <div class="cg"><b>Right thumbstick</b><span>Tilt to fly — the further you push, the more the drone leans and the faster it goes. Let go and it brakes itself to a hover, leaning into the breeze to hold position.</span></div>
         <div class="cg"><b>C · N · S flight modes</b><span>Like the switch on the DJI controller: Cine is slow and smooth (13 mph), Normal tops out at 22 mph, Sport leans to 35° and hits 36 mph with snappier turns.</span></div>
@@ -1246,7 +1246,7 @@
         <div class="cg"><b>👀 Cockpit head-look</b><span>In the Cub cockpit, drag a finger on the open view to turn your head — left and right to about 120°, up and down too — check traffic, see the wingtip and struts, look down at the strip on base. It stays where you leave it; double-tap the view or tap the 👀 LOOK FWD pill to centre. Drags that start on a stick still fly the airplane. 🎥 Reset view centres your head and locks it; tap again to unlock.</span></div>
         <div class="cg"><b>🎥 Reset + lock view</b><span>Tap 🎥 Reset view once: the camera snaps behind you AND locks, so stray pans can't move it mid-flight (button shows 🔒 View locked). Tap it again to unlock and pan freely. Keyboard: <kbd>V</kbd>.</span></div>
         <div class="cg"><b>🎵 Ambient music</b><span>A slow, calm synthesized pad drifts along while you free-fly (it fades out during challenges). Turn it on or off any time in ⚙️ Settings — the 🔊 Sound button mutes everything, music included.</span></div>
-      </div>
+      </div></details>
       <div class="world-row" role="group" aria-label="World">
         <span class="world-lbl">World:</span>
         <button type="button" data-world="tn">🌳 Tennessee</button>
