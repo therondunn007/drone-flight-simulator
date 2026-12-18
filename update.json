@@ -1,6 +1,6 @@
 {
-  "versionCode": 80,
-  "versionName": "80",
+  "versionCode": 81,
+  "versionName": "81",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Highway traffic now drives on the right-hand side — eastbound in the south lane, westbound in the north lane, school bus included."
+  "notes": "Physical controllers (beta): gamepads, FPV remotes, and RC-N-series camera-drone remotes, with a live test/calibration screen and exportable diagnostics. Touch still works. Drone and controller wording is now generic."
 }
