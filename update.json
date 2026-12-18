@@ -1,12 +1,6 @@
 {
-  "versionCode": 75,
-  "versionName": "75",
+  "versionCode": 77,
+  "versionName": "77",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Deer leap fences, natural necks."
+  "notes": "Clouds realistic base, river fixed."
 }
-
-
-
-
-
-
