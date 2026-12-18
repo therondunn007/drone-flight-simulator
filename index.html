@@ -16,7 +16,7 @@
 <script src="assets/three.min.js"></script>
 <style>
   :root{
-    --ink:#eef4f2; --muted:#a9bcb6; --accent:#ff7a1a; --accent2:#2dd4a7; --panel:rgba(10,18,16,.72);
+    --ink:#eef4f2; --muted:#a9bcb6; --accent:#ff7a1a; --accent2:#2dd4a7; --panel:rgba(10,18,16,.90); /* v61 solid: translucent+blur ghosted HUD digits */
     --line:rgba(255,255,255,.16);
     --stick:132px; --knob:56px;
   }
@@ -31,9 +31,9 @@
   #scene canvas{display:block;width:100%;height:100%;}
   /* HUD top */
   .hud-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));pointer-events:none;z-index:5;}
-  .plate{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);}
+  .plate{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;} /* v61: NO backdrop-filter on live HUD — Android WebView kept stale digit ghosts (40/39%) over the moving canvas */
   .telemetry{display:flex;gap:14px;font-variant-numeric:tabular-nums;}
-  .tele b{display:block;font-size:18px;line-height:1;letter-spacing:.02em;}
+  .tele b{display:block;font-size:18px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
   .tele span{display:block;font-size:9px;letter-spacing:.14em;color:var(--muted);margin-top:3px;font-weight:700;}
   /* Compact battery readout inside the top telemetry plate. Hidden wherever the
      score/battery/hull cluster between the sticks is on screen (which now includes
@@ -49,7 +49,7 @@
   .tele .ring-legend .rl-live{background:#ff7a1a;box-shadow:0 0 5px rgba(255,122,26,.8);}
   .tele .ring-legend .rl-done{background:#6b7280;}
   .actions{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end;}
-  .btn{pointer-events:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;backdrop-filter:blur(6px);}
+  .btn{pointer-events:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;}
   .btn.primary{background:var(--accent);border-color:transparent;color:#14100c;}
   .btn:active{transform:scale(.97);}
   .hud-top{flex-wrap:wrap;}
@@ -162,7 +162,7 @@
   kbd{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-bottom-width:2px;border-radius:5px;padding:1px 5px;font-family:inherit;font-size:11px;color:#fff;}
   #err{position:absolute;inset:auto 12px 12px 12px;z-index:99;background:#7f1d1d;color:#fff;padding:12px;border-radius:10px;font-size:13px;display:none;white-space:pre-wrap;}
   /* UI cycle button — always visible, cycles All → Sticks only → Clean → All */
-  #uiCycleBtn{position:absolute;right:calc(10px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:40;pointer-events:auto;background:rgba(8,16,14,.62);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-weight:800;font-size:12px;line-height:1.25;text-align:center;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.3);min-width:52px;}
+  #uiCycleBtn{position:absolute;right:calc(10px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:40;pointer-events:auto;background:rgba(8,16,14,.62);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-weight:800;font-size:12px;line-height:1.25;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.3);min-width:52px;}
   #uiCycleBtn small{display:block;font-size:9px;letter-spacing:.1em;color:var(--muted);font-weight:800;margin-top:1px;}
   #uiCycleBtn:active{transform:translateY(-50%) scale(.96);}
   body.ui-2 #uiCycleBtn{opacity:.5;background:rgba(8,16,14,.42);}
@@ -205,7 +205,7 @@
      battery readout steps aside in Clean mode to avoid showing it twice */
   body.ui-2 .batt-tele{display:none;}
   /* Nav plate — home/barn radar + wind readout, left edge, vertically centered */
-  #navPlate{position:absolute;left:calc(8px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 8px 7px;backdrop-filter:blur(6px);}
+  #navPlate{position:absolute;left:calc(8px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 8px 7px;}
   #navPlate .radar-cap{font-size:8.5px;letter-spacing:.14em;font-weight:800;color:var(--muted);}
   #navPlate .radar-legend{display:flex;gap:9px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#dbe9e4;}
   #navPlate .radar-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2dd4a7;margin-right:3px;vertical-align:-1px;}
@@ -1161,7 +1161,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v60</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v61</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1226,7 +1226,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
-        <div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
+        <div class="wn-item"><span class="wn-ver">v61</span><p><b>steady numbers, steady ground</b> — HUD digits no longer ghost over each other, the speed readout shows tenths at low speed so slow drift reads true (yawing in place still reads ~0), the ground layers that shimmered from a few hundred feet are steadied, the distant hills are proper lumpy ridges instead of flat green domes, and no trees grow in the truck’s farm road anymore.</p></div><div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1266,11 +1266,11 @@
 
   <div id="start">
     <div class="start-card">
-      <div class="ver-banner"><span class="ver-big">v60</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
+      <div class="ver-banner"><span class="ver-big">v61</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v60</span>
+        <span class="wn-pill">v61</span>
       </div>
       <details class="howto"><summary>📖 How to fly — controls &amp; tips</summary><div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -1571,20 +1571,57 @@ function unstickAnimal(a){ /* v60: e.g. a cow spawned exactly ON the z=150 fence
   }
   a.g.position.set(a.x,groundYAt(a.x,a.z),a.z); /* v60 grounded on drawn mesh */ if(a.collider){a.collider.x=a.x;a.collider.z=a.z;} if(a.hp){a.hp.x=a.x;a.hp.z=a.z;}
 }
+/* v61 leg gait: find leg cylinders (direct children, low, tall), re-pivot
+   each at its top so it swings from the hip/shoulder; hooves ride along. */
+function findLegs(g){
+  var legs=[],kids=g.children.slice();
+  kids.forEach(function(m){
+    if(!m.isMesh||!m.geometry||m.geometry.type!=='CylinderGeometry') return;
+    var prm=m.geometry.parameters||{}; if(!(prm.height>=0.4)) return;
+    if(m.position.y>prm.height*0.75) return; /* leg centre sits low */
+    var pivot=new THREE.Group();
+    pivot.position.set(m.position.x,m.position.y+prm.height/2,m.position.z);
+    g.add(pivot); pivot.add(m);
+    m.position.set(0,-prm.height/2,0);
+    kids.forEach(function(hf){ /* hoof at same x/z joins the pivot */
+      if(hf!==m&&hf.isMesh&&hf.parent===g&&Math.abs(hf.position.x-pivot.position.x)<0.01&&Math.abs(hf.position.z-pivot.position.z)<0.01&&hf.position.y<m.position.y+prm.height){
+        pivot.add(hf); hf.position.x=0; hf.position.z=0; hf.position.y-=pivot.position.y; }
+    });
+    legs.push({pivot:pivot,front:pivot.position.z<0,left:pivot.position.x<0});
+  });
+  return legs;
+}
+function animateLegs(legs,phase,amp){
+  if(!legs) return;
+  legs.forEach(function(l){
+    /* diagonal pairs together (trot/walk): FL+RR vs FR+RL */
+    var off=((l.front===l.left)?0:Math.PI);
+    l.pivot.rotation.x=Math.sin(phase+off)*amp;
+  });
+}
 var sheepFlock=[]; function registerAnimal(g,x,z,r,h,speed,homeR,hp,kind){
   var co={x:x,z:z,r:r,h:h,animal:true}; solidColliders.push(co);
   var a={g:g,x:x,z:z,r:r,homeX:x,homeZ:z,heading:Math.random()*Math.PI*2,speed:speed,homeR:homeR||26,collider:co,hp:hp||null,t:Math.random()*6,moving:false,phase:Math.random()*6.28};
-  a.kind=kind||''; if(kind==='sheep')sheepFlock.push(a); animals.push(a); unstickAnimal(a); a.homeX=a.x; a.homeZ=a.z; return a; }
+  a.kind=kind||''; a.legs=findLegs(g); a.gait=0; a.gaitAmp=0; if(kind==='sheep')sheepFlock.push(a); animals.push(a); unstickAnimal(a); a.homeX=a.x; a.homeZ=a.z; return a; }
 var flockMode='graze', flockT=70; /* v60: graze -> herded (dog) -> settle in paddock -> drift out */
 function flockCentroid(){ var x=0,z=0; sheepFlock.forEach(function(a){x+=a.x;z+=a.z;}); return sheepFlock.length?{x:x/sheepFlock.length,z:z/sheepFlock.length}:{x:-22,z:210}; }
 function updateAnimals(dt){
   for(var ai=0;ai<animals.length;ai++){ var a=animals[ai]; a.t-=dt;
     if(a.kind==='sheep'&&(flockMode==='herded'||flockMode==='drift')){ /* v60 shepherd herding */
-      var tgt=(flockMode==='drift')?{x:-22,z:212}:(a.z>152?{x:0,z:146}:{x:-35,z:104});
+      /* v61: through the actual paddock gate (-35,134), both ways */
+      var tgt;
+      if(flockMode==='drift') tgt=(a.z<148)?{x:-35,z:156}:(a.z<175?{x:-30,z:190}:{x:-22,z:212}); /* straight through gate centre first */
+      else tgt=(a.z>146)?{x:-35,z:140}:(a.z>122?{x:-35,z:116}:{x:-35,z:104});
       var dvx=tgt.x-a.x,dvz=tgt.z-a.z,dl=Math.hypot(dvx,dvz)||1; dvx/=dl; dvz/=dl;
       if(flockMode==='herded'&&typeof shepherd!=='undefined'&&shepherd){ var ax2=a.x-shepherd.x,az2=a.z-shepherd.z,ad=Math.hypot(ax2,az2)||1; if(ad<26){ dvx+=ax2/ad*1.5; dvz+=az2/ad*1.5; } }
       var dvl=Math.hypot(dvx,dvz)||1; dvx/=dvl; dvz/=dvl;
       var snx=a.x+dvx*1.7*dt,snz=a.z+dvz*1.7*dt;
+      a.gait+=dt*7.5; a.gaitAmp=Math.min(0.55,a.gaitAmp+dt*2); animateLegs(a.legs,a.gait+a.phase,a.gaitAmp); /* v61 trot */
+      if(!animalClear(snx,snz,1.5)){ /* v61 slide along fence toward the gate, never stuck on a post */
+        var slx=a.x-dvz*1.7*dt,slz=a.z+dvx*1.7*dt;
+        if(animalClear(slx,slz,1.5)){ snx=slx;snz=slz; }
+        else { slx=a.x+dvz*1.7*dt;slz=a.z-dvx*1.7*dt; if(animalClear(slx,slz,1.5)){ snx=slx;snz=slz; } }
+      }
       if(animalClear(snx,snz,1.5)){ a.x=snx;a.z=snz;
         a.g.position.set(a.x,groundYAt(a.x,a.z)+Math.abs(Math.sin(simTime*5+a.phase))*0.03,a.z);
         var srot=Math.atan2(-dvx,-dvz),sdr=((srot-a.g.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI; a.g.rotation.y+=sdr*Math.min(1,dt*3);
@@ -1593,7 +1630,7 @@ function updateAnimals(dt){
       continue;
     }
     if(a.t<=0){ a.moving=!a.moving&&Math.random()<0.75; a.t=a.moving?(4+Math.random()*9):(3+Math.random()*8); if(a.moving)a.heading+=(Math.random()-0.5)*1.6; }
-    if(!a.moving){ a.g.position.y=groundYAt(a.x,a.z); continue; }
+    if(!a.moving){ a.gaitAmp=Math.max(0,a.gaitAmp-dt*2.5); animateLegs(a.legs,a.gait+a.phase,a.gaitAmp); a.g.position.y=groundYAt(a.x,a.z); continue; }
     var vx=Math.sin(a.heading),vz=Math.cos(a.heading);
     /* steering: home paddock, fences, ponds, buildings/obstacles, truck, strip */
     var dh=Math.hypot(a.x-a.homeX,a.z-a.homeZ);
@@ -1606,6 +1643,7 @@ function updateAnimals(dt){
     var nx=a.x+vx*a.speed*dt, nz=a.z+vz*a.speed*dt;
     if(animalClear(nx,nz,Math.max(1.7,a.r+0.9))&&Math.hypot(nx-a.homeX,nz-a.homeZ)<a.homeR*1.3){
       a.x=nx; a.z=nz; a.heading=Math.atan2(vx,vz);
+      a.gait+=dt*(3.2+a.speed*4.5); a.gaitAmp=Math.min(0.42,a.gaitAmp+dt*1.8); animateLegs(a.legs,a.gait+a.phase,a.gaitAmp); /* v61 walk */
       a.g.position.set(a.x,groundYAt(a.x,a.z)+Math.abs(Math.sin(simTime*2.4+a.phase))*0.035,a.z); /* v60 hooves on mesh */
       var targetRot=Math.atan2(-vx,-vz), dr=((targetRot-a.g.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
       a.g.rotation.y+=dr*Math.min(1,dt*2.5);
@@ -2098,7 +2136,7 @@ function fantasyDressing(group){
 buildWorld(); /* initial world (persisted choice) */
 
 /* ground — daytime pasture */
-var grassTex=makeGrassTexture(); var groundMat=new THREE.MeshStandardMaterial({color:0xf2f5ec,map:grassTex,bumpMap:grassTex,bumpScale:0.22,roughness:1,metalness:0});
+var grassTex=makeGrassTexture(); var groundMat=new THREE.MeshStandardMaterial({color:0xf2f5ec,map:grassTex,bumpMap:grassTex,bumpScale:0.07,roughness:1,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}); /* v61: disc vs terrain sheet (8 cm apart) z-fought at grazing angles from ~250 ft; bump cut for shimmer */
 var ground=new THREE.Mesh(new THREE.CircleGeometry(960,72),groundMat); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 /* varied grass patches, worn pasture tones — muted, uneven, spread over the doubled board */
 var patchCols=[0x74975a,0x648f4b,0x7d9c5f,0x6b914e,0x87a065,0x5f8445,0x93a06b];
@@ -2107,17 +2145,17 @@ var patchCols=[0x74975a,0x648f4b,0x7d9c5f,0x6b914e,0x87a065,0x5f8445,0x93a06b];
   for(var pi=0;pi<150;pi++){
     var r=9+Math.random()*26, cxp=(Math.random()-0.5)*1500, czp=(Math.random()-0.5)*1500;
     var rot=Math.random()*3, sy=0.55+Math.random()*0.5, base=pp.length/3;
-    col.setHex(patchCols[pi%patchCols.length]);
-    pp.push(cxp,0.03,czp); pc.push(col.r,col.g,col.b);
+    col.setHex(patchCols[pi%patchCols.length]); col.lerp(new THREE.Color(0x74a856),0.38); /* v61 pre-blend: opaque now */
+    pp.push(cxp,0.14,czp); /* v61 raised layer */ pc.push(col.r,col.g,col.b);
     for(var k=0;k<=14;k++){ var a=k/14*Math.PI*2, lx=Math.cos(a)*r, lz=Math.sin(a)*r*sy;
-      pp.push(cxp+lx*Math.cos(rot)-lz*Math.sin(rot),0.03,czp+lx*Math.sin(rot)+lz*Math.cos(rot)); pc.push(col.r,col.g,col.b); }
+      pp.push(cxp+lx*Math.cos(rot)-lz*Math.sin(rot),0.14,czp+lx*Math.sin(rot)+lz*Math.cos(rot)); pc.push(col.r,col.g,col.b); }
     for(var k2=0;k2<14;k2++) pi2.push(base,base+1+k2,base+2+k2);
   }
   var pg=new THREE.BufferGeometry();
   pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
   pg.setAttribute('color',new THREE.Float32BufferAttribute(pc,3));
   pg.setIndex(pi2); pg.computeVertexNormals();
-  var pm=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,transparent:true,opacity:0.62,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+  var pm=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}) /* v61: OPAQUE patches — transparent layer sorted/blended over tracks+disc and shimmered at 250 ft */);
   pm.renderOrder=1; pm.receiveShadow=true; scene.add(pm);
 })();
 /* gentle grass tufts — thousands of little crossed blades clusters for ground detail up close */
@@ -2131,12 +2169,12 @@ var patchCols=[0x74975a,0x648f4b,0x7d9c5f,0x6b914e,0x87a065,0x5f8445,0x93a06b];
   tufts.count=placed; scene.add(tufts);
 })();
 /* dirt track from the pad out to the barn */
-var track=new THREE.Mesh(new THREE.PlaneGeometry(5.5,64), new THREE.MeshStandardMaterial({color:0xa8895c,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); track.rotation.x=-Math.PI/2; track.rotation.z=Math.PI/4; track.position.set(21,0.025,-21); track.receiveShadow=true; track.renderOrder=2; scene.add(track);
-var track2=new THREE.Mesh(new THREE.PlaneGeometry(4,44), new THREE.MeshStandardMaterial({color:0xb08f5e,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); track2.rotation.x=-Math.PI/2; track2.rotation.z=Math.PI/2.6; track2.position.set(-24,0.024,14); track2.receiveShadow=true; track2.renderOrder=2; scene.add(track2);
+var track=new THREE.Mesh(new THREE.PlaneGeometry(5.5,64), new THREE.MeshStandardMaterial({color:0xa8895c,roughness:1,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6})); track.rotation.x=-Math.PI/2; track.rotation.z=Math.PI/4; track.position.set(21,0.20,-21); track.receiveShadow=true; track.renderOrder=2; scene.add(track);
+var track2=new THREE.Mesh(new THREE.PlaneGeometry(4,44), new THREE.MeshStandardMaterial({color:0xb08f5e,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); track2.rotation.x=-Math.PI/2; track2.rotation.z=Math.PI/2.6; track2.position.set(-24,0.19,14); track2.receiveShadow=true; track2.renderOrder=2; scene.add(track2);
 /* long farm tracks out into the expanded pasture */
-[[150,-120,0.7,120],[-140,120,-0.7,130],[0,190,0,150],[-190,-60,Math.PI/2,110],[190,60,Math.PI/2,100]].forEach(function(tk){ var tr=new THREE.Mesh(new THREE.PlaneGeometry(4.5,tk[3]), new THREE.MeshStandardMaterial({color:0xa8895c,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); tr.rotation.x=-Math.PI/2; tr.rotation.z=tk[2]; tr.position.set(tk[0],0.022,tk[1]); tr.receiveShadow=true; tr.renderOrder=2; scene.add(tr); });
+[[150,-120,0.7,120],[-140,120,-0.7,130],[0,190,0,150],[-190,-60,Math.PI/2,110],[190,60,Math.PI/2,100]].forEach(function(tk){ var tr=new THREE.Mesh(new THREE.PlaneGeometry(4.5,tk[3]), new THREE.MeshStandardMaterial({color:0xa8895c,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); tr.rotation.x=-Math.PI/2; tr.rotation.z=tk[2]; tr.position.set(tk[0],0.18,tk[1]); tr.receiveShadow=true; tr.renderOrder=2; scene.add(tr); });
 /* tracks on out to the far fields of the doubled-again board */
-[[330,-280,0.7,220],[-330,280,-0.7,230],[60,420,0,240],[-420,-140,Math.PI/2,200],[420,140,Math.PI/2,190],[-120,-460,0.2,220],[240,480,-0.3,200]].forEach(function(tk){ var tr=new THREE.Mesh(new THREE.PlaneGeometry(4.5,tk[3]), new THREE.MeshStandardMaterial({color:0xa0825c,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); tr.rotation.x=-Math.PI/2; tr.rotation.z=tk[2]; tr.position.set(tk[0],0.021,tk[1]); tr.receiveShadow=true; tr.renderOrder=2; scene.add(tr); });
+[[330,-280,0.7,220],[-330,280,-0.7,230],[60,420,0,240],[-420,-140,Math.PI/2,200],[420,140,Math.PI/2,190],[-120,-460,0.2,220],[240,480,-0.3,200]].forEach(function(tk){ var tr=new THREE.Mesh(new THREE.PlaneGeometry(4.5,tk[3]), new THREE.MeshStandardMaterial({color:0xa0825c,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); tr.rotation.x=-Math.PI/2; tr.rotation.z=tk[2]; tr.position.set(tk[0],0.17,tk[1]); tr.receiveShadow=true; tr.renderOrder=2; scene.add(tr); });
 
 /* ---- pond / lake ---- */
 (function buildPond(){
@@ -2274,10 +2312,40 @@ function updateWindsock(){
 })();
 
 
-/* distant hills — pushed out again with the doubled-again pasture, softer and more varied */
-for(var h=0;h<22;h++){ var ang=h/22*Math.PI*2+0.4; var hill=new THREE.Mesh(new THREE.SphereGeometry(90+((h*29)%70),18,12), new THREE.MeshStandardMaterial({color:h%3?0x74926b:0x68855f,roughness:1,flatShading:true})); hill.scale.y=0.22+((h*7)%10)*0.012; hill.position.set(Math.cos(ang)*905,-4,Math.sin(ang)*905);
-  if(Math.abs(hill.position.z-STRIP.z)<150&&Math.abs(hill.position.x)<1050) continue; /* v47: keep climb-out/approach clear */
-  scene.add(hill); }
+/* distant hills — v61: irregular noise-displaced ridges with vertex-colour
+   forest variation. The old flattened spheres read as flat green domes/discs
+   with a hard circular edge (Theron v60 video). */
+(function distantHills(){
+  function hillGeo(seed,R,H){
+    var rings=7,seg=42,pos=[],col=[],idx=[];
+    var cA=new THREE.Color(0x4e7a3e),cB=new THREE.Color(0x74926b),cC=new THREE.Color(0x3c6334),tmp=new THREE.Color();
+    function n1(a,k){ return Math.sin(a*3+seed*1.7+k)*0.5+Math.sin(a*7+seed*3.1+k*2)*0.3+Math.sin(a*13+seed*5.3)*0.2; }
+    for(var rI=0;rI<=rings;rI++){ var fr=rI/rings;
+      for(var sI=0;sI<=seg;sI++){ var a=sI/seg*Math.PI*2;
+        var wob=1+n1(a,0)*0.22*(0.3+fr);                 /* ragged footprint, no disc edge */
+        var rr=R*fr*wob;
+        var prof=Math.pow(Math.max(0,1-fr*fr),1.35);     /* ridge profile, feathered skirt */
+        var y=H*prof*(1+n1(a,2)*0.38)-3.5*(1-fr);         /* lumpy crest, base sunk */
+        pos.push(Math.cos(a)*rr,y,Math.sin(a)*rr*0.78);
+        var mixv=0.5+0.5*n1(a*2.3,fr*4);
+        tmp.copy(cA).lerp(mixv>0.5?cB:cC,Math.abs(mixv-0.5)*1.4);
+        tmp.lerp(cB,fr*0.35);                            /* skirt fades toward pasture */
+        col.push(tmp.r,tmp.g,tmp.b);
+      } }
+    for(var r2=0;r2<rings;r2++) for(var s2=0;s2<seg;s2++){
+      var a2=r2*(seg+1)+s2,b2=a2+seg+1; idx.push(a2,b2,a2+1,b2,b2+1,a2+1); }
+    var g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+    g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+  var hillMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0});
+  for(var h=0;h<24;h++){ var ang=h/24*Math.PI*2+0.4+((h*37)%10)*0.012;
+    var dist=880+((h*53)%170), hx=Math.cos(ang)*dist, hz=Math.sin(ang)*dist;
+    if(Math.abs(hz-STRIP.z)<170&&Math.abs(hx)<1080) continue; /* v47: climb-out/approach clear */
+    var hill=new THREE.Mesh(hillGeo(h+1,150+((h*29)%110),17+((h*17)%14)),hillMat);
+    hill.position.set(hx,0,hz); hill.rotation.y=h*1.37; scene.add(hill); }
+})();
 
 /* trees — a dense forest ringing the pasture, plus lone shade trees inside */
 var treePos=[];
@@ -2297,6 +2365,36 @@ var treePos=[];
    path. Strip + corridor (|x|<780 along the centreline, 48 m half-width)
    is kept completely clear; obstacles elsewhere untouched. */
 treePos=treePos.filter(function(t){ return !(Math.abs(t.x)<780&&Math.abs(t.z-STRIP.z)<48); });
+/* v61: no trees ON the truck's farm road — relocate any inside the corridor
+   to the side they were already on, clear of the 5 m road + canopy.
+   Road = rounded rectangle RX 262, z 238..-332, corner r 52 (see makeFarmTruck). */
+(function clearRoadCorridor(){
+  var pts=[],RX=262,RZ1=238,RZ2=-332,CR=52;
+  function corner(cx,cz,a0){ for(var i=0;i<=10;i++){ var a=a0-i/10*Math.PI/2; pts.push([cx+Math.cos(a)*CR,cz+Math.sin(a)*CR]); } }
+  pts.push([-RX+CR,RZ1],[RX-CR,RZ1]); corner(RX-CR,RZ1-CR,Math.PI/2);
+  pts.push([RX,RZ2+CR]); corner(RX-CR,RZ2+CR,0);
+  pts.push([-RX+CR,RZ2]); corner(-RX+CR,RZ2+CR,-Math.PI/2);
+  pts.push([-RX,RZ1-CR]); corner(-RX+CR,RZ1-CR,Math.PI);
+  /* v61 spur roads to barn/house also tree-free */
+  [[262,-20],[216,-20],[168,-52],[150,-80],[104,-84],[62,-72],[52,-58],[262,168],[244,168]].forEach(function(sp){ pts.push(sp); });
+  window.__roadPts=pts;
+  treePos.forEach(function(t){
+    for(var pass=0;pass<3;pass++){
+      var best=null,bd=1e9;
+      for(var i=0;i<pts.length;i++){ var A=pts[i],B=pts[(i+1)%pts.length];
+        var dx=B[0]-A[0],dz=B[1]-A[1],L2=dx*dx+dz*dz||1;
+        var u=Math.max(0,Math.min(1,((t.x-A[0])*dx+(t.z-A[1])*dz)/L2));
+        var px=A[0]+dx*u,pz=A[1]+dz*u,d=Math.hypot(t.x-px,t.z-pz);
+        if(d<bd){ bd=d; best=[px,pz]; } }
+      var clear=7.5+2.3*t.s; /* road half-width 2.5 + truck + canopy */
+      if(bd>=clear) break;
+      var vx=t.x-best[0],vz=t.z-best[1],vl=Math.hypot(vx,vz);
+      if(vl<0.01){ vx=1; vz=0; vl=1; }
+      t.x=best[0]+vx/vl*clear; t.z=best[1]+vz/vl*clear; /* pushed to its own side */
+    }
+  });
+  treePos=treePos.filter(function(t){ return !(Math.abs(t.x)<780&&Math.abs(t.z-STRIP.z)<48); });
+})();
 var treeCount=treePos.length;
 var trunkGeo=new THREE.CylinderGeometry(0.22,0.34,1.7,6); var trunkMat=new THREE.MeshStandardMaterial({color:0x6b4a2b,roughness:1});
 var pineGeo=new THREE.ConeGeometry(1.8,4.4,7); var pineMat=new THREE.MeshStandardMaterial({color:0x2c6e31,roughness:1,flatShading:true});
@@ -2360,6 +2458,19 @@ var fenceSegs=[]; /* {x1,z1,x2,z2} — fences are solid: flying into one hurts (
   run(-560,-560,-260,-560); run(-60,-560,560,-560);
   run(-560,470,-560,-120); run(-560,-260,-560,-560);
   run(560,470,560,90); run(560,-180,560,-560);
+  /* v61: the sheep paddock — a real fenced rectangle the shepherd herds
+     them into, gate gap on the south side at x -43..-27, z 134 */
+  run(-78,76,8,76);            /* north */
+  run(-78,76,-78,134);         /* west */
+  run(8,76,8,134);             /* east */
+  run(-78,134,-43,134);        /* south, west of gate */
+  run(-27,134,8,134);          /* south, east of gate */
+  /* gate posts + gate swung open against the fence */
+  [-43,-27].forEach(function(gx){ var gp=new THREE.Mesh(new THREE.BoxGeometry(0.34,1.55,0.34),postMat); gp.position.set(gx,0.77,134); gp.castShadow=true; scene.add(gp); });
+  [0.55,1.05].forEach(function(h){ var gr=new THREE.Mesh(new THREE.BoxGeometry(11.6,0.14,0.1),railMat);
+    gr.position.set(-27-5.4*Math.cos(0.5),h,134+5.4*Math.sin(0.5)); gr.rotation.y=0.5; gr.castShadow=true; scene.add(gr); });
+  [-3.8,0,3.8].forEach(function(o){ var gs=new THREE.Mesh(new THREE.BoxGeometry(0.12,1.1,0.1),railMat);
+    gs.position.set(-27-(5.4+o)*Math.cos(0.5),0.8,134+(5.4+o)*Math.sin(0.5)); gs.rotation.y=0.5; scene.add(gs); });
 })();
 
 /* round hay bales dotted round the pasture */
@@ -6161,12 +6272,34 @@ var farmTruck=null;
   route.push([RX,RZ2+CR]); corner(RX-CR,RZ2+CR,0);
   route.push([-RX+CR,RZ2]); corner(-RX+CR,RZ2+CR,-Math.PI/2);
   route.push([-RX,RZ1-CR]); corner(-RX+CR,RZ1-CR,Math.PI);
-  var roadMat=new THREE.MeshStandardMaterial({color:0xa8895c,roughness:1,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
+  var roadMat=new THREE.MeshStandardMaterial({color:0xa8895c,roughness:1,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
   for(var ri2=0;ri2<route.length;ri2++){ var A=route[ri2],B=route[(ri2+1)%route.length]; var len=Math.hypot(B[0]-A[0],B[1]-A[1]); if(len<0.5)continue;
     var seg=new THREE.Mesh(new THREE.PlaneGeometry(5,len+5),roadMat); seg.rotation.x=-Math.PI/2; seg.rotation.z=Math.atan2(B[0]-A[0],B[1]-A[1]);
-    seg.position.set((A[0]+B[0])/2,0.02,(A[1]+B[1])/2); seg.renderOrder=2; seg.receiveShadow=true; scene.add(seg); }
+    seg.position.set((A[0]+B[0])/2,0.16,(A[1]+B[1])/2); /* v61 raised */ seg.renderOrder=2; seg.receiveShadow=true; scene.add(seg); }
   var cum=[0]; for(var ci2=1;ci2<=route.length;ci2++){ var A2=route[ci2-1],B2=route[ci2%route.length]; cum.push(cum[ci2-1]+Math.hypot(B2[0]-A2[0],B2[1]-A2[1])); }
-  farmTruck={g:g,t:Math.random(),route:route,cum:cum,total:cum[route.length],dist:Math.random()*cum[route.length],speed:7,x:route[0][0],z:route[0][1]};
+  /* v61 cargo in the bed: hay bale + feed pail, shown when loaded */
+  var bedBale=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.15,12),new THREE.MeshStandardMaterial({color:0xd9b45b,roughness:1}));
+  bedBale.rotation.z=Math.PI/2; bedBale.position.set(0,1.78,1.8); bedBale.castShadow=true; bedBale.visible=false; g.add(bedBale);
+  var bedPail=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.24,0.48,10),new THREE.MeshStandardMaterial({color:0x9aa3a8,roughness:0.4,metalness:0.6}));
+  bedPail.position.set(0.55,1.6,1.15); bedPail.castShadow=true; bedPail.visible=false; g.add(bedPail);
+  /* v61 spur roads: perimeter -> barn (through the east fence gap, south of
+     the x140 fence end) and perimeter -> farmhouse. Drawn like the road. */
+  var BARN_SPUR=[[262,-20],[216,-20],[168,-52],[150,-80],[104,-84],[62,-72],[52,-58]];
+  var HOUSE_SPUR=[[262,168],[244,168]];
+  [BARN_SPUR,HOUSE_SPUR].forEach(function(spur){
+    for(var si=0;si<spur.length-1;si++){ var A=spur[si],B=spur[si+1];
+      var len=Math.hypot(B[0]-A[0],B[1]-A[1]);
+      var seg=new THREE.Mesh(new THREE.PlaneGeometry(5,len+5),roadMat);
+      seg.rotation.x=-Math.PI/2; seg.rotation.z=Math.atan2(B[0]-A[0],B[1]-A[1]);
+      seg.position.set((A[0]+B[0])/2,0.16,(A[1]+B[1])/2); seg.renderOrder=2; seg.receiveShadow=true; scene.add(seg); }
+  });
+  /* hay stack beside the south road where he loads up */
+  [[186,247],[188.2,246.4],[187,245]].forEach(function(hp,i){
+    var bale=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,1.35,14),new THREE.MeshStandardMaterial({color:i%2?0xbd9843:0xd9b45b,roughness:1}));
+    bale.rotation.z=Math.PI/2; bale.rotation.y=i*0.7; bale.position.set(hp[0],1.05,hp[1]); bale.castShadow=true; scene.add(bale); });
+  farmTruck={g:g,route:route,cum:cum,total:cum[route.length],speed:0,x:262,z:150,
+    bedBale:bedBale,bedPail:bedPail,barnSpur:BARN_SPUR,houseSpur:HOUSE_SPUR,
+    queue:[],jobCycle:0,pauseT:0,heading:Math.PI};
 })();
 /* v60: German shepherd — house <-> barn patrol, occasional truck-bed ride */
 var shepherd=null;
@@ -6180,12 +6313,12 @@ var shepherd=null;
   bx(0.34,0.36,0.42,tan,0,0.88,-0.62); /* head */
   bx(0.2,0.18,0.34,black,0,0.78,-0.92); /* snout */
   [-0.13,0.13].forEach(function(ex){ var ear=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.3,6),black); ear.position.set(ex,1.18,-0.58); ear.castShadow=true; g.add(ear); });
-  [[-0.18,-0.38],[0.18,-0.38],[-0.18,0.4],[0.18,0.4]].forEach(function(lp){ var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.05,0.55,6),tan); leg.position.set(lp[0],0.28,lp[1]); g.add(leg); });
+  var dogLegs=[]; [[-0.18,-0.38],[0.18,-0.38],[-0.18,0.4],[0.18,0.4]].forEach(function(lp){ var piv=new THREE.Group(); piv.position.set(lp[0],0.56,lp[1]); g.add(piv); var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.05,0.55,6),tan); leg.position.y=-0.28; leg.castShadow=true; piv.add(leg); dogLegs.push({pivot:piv,front:lp[1]<0,left:lp[0]<0}); }); /* v61 gait pivots */
   var tailPivot=new THREE.Group(); tailPivot.position.set(0,0.78,0.58); g.add(tailPivot);
   var tail=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.07,0.55,6),black); tail.position.y=-0.24; tailPivot.add(tail); tailPivot.rotation.x=0.55;
   var co={x:214,z:156,r:0.7,h:1.2,animal:true}; solidColliders.push(co);
-  shepherd={g:g,tail:tailPivot,x:214,z:156,heading:0,state:'roam',wp:0,t:8,rideT:0,cool:20,herdT:45,barkT:3,collider:co,
-    path:[[214,156],[168,168],[112,166],[44,160],[0,138],[0,72],[0,38],[26,-8],[40,-26],[26,-8],[0,38],[0,72],[0,138],[44,160],[112,166],[168,168]]};
+  shepherd={g:g,tail:tailPivot,legs:dogLegs,gait:0,gaitAmp:0,x:214,z:156,heading:0,state:'roam',wp:0,t:8,rideT:0,cool:20,herdT:45,barkT:3,collider:co,
+    path:[[214,156],[168,168],[112,166],[44,160],[24,138],[24,72],[18,38],[26,-8],[40,-26],[26,-8],[18,38],[24,72],[24,138],[44,160],[112,166],[168,168]] /* v61 east of sheep paddock */};
   g.position.set(214,groundYAt(214,156),156);
 })();
 function updateShepherd(dt){
@@ -6212,14 +6345,27 @@ function updateShepherd(dt){
   if(flockMode==='settle'&&flockT<=0){ flockMode='drift'; sheepFlock.forEach(function(a){ a.homeX=-22+(Math.random()-0.5)*26; a.homeZ=212+(Math.random()-0.5)*20; }); }
   if(flockMode==='drift'&&fc.z>195){ flockMode='graze'; d.herdT=80+Math.random()*60; }
   if(d.state==='roam'&&d.cool<=0&&truckNear&&Math.hypot(d.x-214,d.z-156)<70){ d.state='chase'; }
+  if(d.state==='roam'&&d.cool<=0&&farmTruck&&farmTruck.pauseT>2&&Math.hypot(d.x-farmTruck.x,d.z-farmTruck.z)<65){ d.state='chase'; } /* v61 join chores at a stop */
+  if(d.state==='supervise'){ /* v61: waits by the truck while it loads/unloads */
+    d.gaitAmp=Math.max(0,d.gaitAmp-dt*3); animateLegs(d.legs,d.gait,d.gaitAmp);
+    d.g.position.set(d.x,groundYAt(d.x,d.z),d.z);
+    if(farmTruck){ var sdx=farmTruck.x-d.x,sdz=farmTruck.z-d.z;
+      var sRot=Math.atan2(-sdx,-sdz),sDr=((sRot-d.g.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
+      d.g.rotation.y+=sDr*Math.min(1,dt*3); /* watches the loading */
+      if(farmTruck.pauseT<=0.7){ d.state='ride'; d.rideT=Math.max(d.rideT,28);
+        toast('🐕 The shepherd hops back in',2200); }
+    } else d.state='roam';
+    d.collider.x=d.x; d.collider.z=d.z;
+    return;
+  }
   if(d.state==='ride'){
     d.rideT-=dt;
     var fx=Math.sin(farmTruck.g.rotation.y),fz=Math.cos(farmTruck.g.rotation.y);
     /* bed is local +Z 1.55 behind cab; forward is -Z rotated */
-    var bx2=farmTruck.x+Math.sin(farmTruck.g.rotation.y)*1.55, bz2=farmTruck.z+Math.cos(farmTruck.g.rotation.y)*1.55;
+    var bx2=farmTruck.x+Math.sin(farmTruck.g.rotation.y)*1.35-Math.cos(farmTruck.g.rotation.y)*0.45, bz2=farmTruck.z+Math.cos(farmTruck.g.rotation.y)*1.35+Math.sin(farmTruck.g.rotation.y)*0.45; /* v61 beside any cargo */
     d.x=bx2; d.z=bz2;
     d.g.position.set(d.x,groundYAt(farmTruck.x,farmTruck.z)+1.72,d.z);
-    d.g.rotation.y=farmTruck.g.rotation.y;
+    d.g.rotation.y=farmTruck.g.rotation.y; d.gaitAmp=Math.max(0,d.gaitAmp-dt*3); animateLegs(d.legs,d.gait,d.gaitAmp); /* v61 legs still in the bed */
     d.collider.x=d.x; d.collider.z=d.z; d.collider.h=groundYAt(farmTruck.x,farmTruck.z)+3;
     if(d.rideT<=0){ d.state='roam'; d.cool=55+Math.random()*40; d.wp=0; d.x=farmTruck.x+4; d.z=farmTruck.z; toast('🐕 The shepherd hops out of the truck bed',2400); }
     return;
@@ -6227,7 +6373,7 @@ function updateShepherd(dt){
   var tx,tz,speed=2.6;
   if(d.state==='toSheep'||d.state==='herd'){
     speed=4.6;
-    var gate={x:0,z:146}, tgt2=(fc.z>152)?gate:{x:-35,z:104};
+    var gate={x:-35,z:140}, tgt2=(fc.z>146)?gate:{x:-35,z:104}; /* v61 paddock gate */
     var gx=tgt2.x-fc.x,gz=tgt2.z-fc.z,gl=Math.hypot(gx,gz)||1; gx/=gl; gz/=gl;
     var flank=Math.sin(simTime*0.55)*13; /* circle/flank side to side behind the flock */
     tx=fc.x-gx*16-gz*flank; tz=fc.z-gz*16+gx*flank;
@@ -6235,13 +6381,13 @@ function updateShepherd(dt){
     else if(d.state==='toSheep'&&Math.hypot(d.x-tx,d.z-tz)<9) d.state='herd';
     if(flockMode!=='herded'){ d.state='roam'; d.wp=5; }
   } else if(d.state==='chase'){
-    if(!farmTruck||farmTruck.speed<1){ d.state='roam'; d.cool=20; }
+    if(!farmTruck||(farmTruck.speed<1&&farmTruck.pauseT<=0)){ d.state='roam'; d.cool=20; }
     tx=farmTruck.x; tz=farmTruck.z; speed=6.4;
     if(Math.hypot(d.x-tx,d.z-tz)<3.2){ d.state='ride'; d.rideT=16+Math.random()*10; toast('🐕 The shepherd hops in the truck bed for a ride',2600); return; }
   } else {
     var wp=d.path[d.wp%d.path.length]; tx=wp[0]; tz=wp[1];
     if(Math.hypot(d.x-tx,d.z-tz)<4){ d.wp=(d.wp+1)%d.path.length; d.t=2+Math.random()*5; }
-    if(d.t>0){ d.t-=dt; d.g.position.y=groundYAt(d.x,d.z); return; } /* sniff around a bit */
+    if(d.t>0){ d.t-=dt; d.gaitAmp=Math.max(0,d.gaitAmp-dt*3); animateLegs(d.legs,d.gait,d.gaitAmp); d.g.position.y=groundYAt(d.x,d.z); return; } /* sniff around a bit */
   }
   var vx=tx-d.x,vz=tz-d.z,vl=Math.hypot(vx,vz)||1; vx/=vl; vz/=vl;
   for(var i=0;i<fenceSegs.length;i++){ var r=segDist(d.x,d.z,fenceSegs[i]); if(r.d<4&&r.d>0.01){ vx+=(d.x-r.fx)/r.d*1.1; vz+=(d.z-r.fz)/r.d*1.1; } }
@@ -6250,7 +6396,9 @@ function updateShepherd(dt){
   var nx=d.x+vx*speed*dt,nz=d.z+vz*speed*dt;
   if(d.state==='chase'||animalClear(nx,nz,1.1)){ d.x=nx; d.z=nz; } /* herd dog uses same fence-clear movement + slide */
   else { /* slide along the fence toward the gap */ var px2=d.x-vz*speed*dt,pz2=d.z+vx*speed*dt; if(animalClear(px2,pz2,1.1)){d.x=px2;d.z=pz2;} }
-  d.g.position.set(d.x,groundYAt(d.x,d.z)+Math.abs(Math.sin(simTime*6))*0.04,d.z);
+  d.gait+=dt*(4.5+speed*1.9); d.gaitAmp=Math.min(speed>5?0.85:(speed>3.5?0.65:0.45),d.gaitAmp+dt*3);
+  animateLegs(d.legs,d.gait,d.gaitAmp); /* v61 walk/trot/run gait */
+  d.g.position.set(d.x,groundYAt(d.x,d.z)+Math.abs(Math.sin(d.gait))*0.035,d.z);
   var targetRot=Math.atan2(-vx,-vz),dr=((targetRot-d.g.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
   d.g.rotation.y+=dr*Math.min(1,dt*4);
   d.collider.x=d.x; d.collider.z=d.z; d.collider.h=groundYAt(d.x,d.z)+1.2;
@@ -6294,22 +6442,85 @@ function updateLife(dt){
     });
   });
   if(farmTruck){
-    /* v60: follow the farm road at steady speed; brake for animals on the track */
+    /* v61 farm jobs: varied itinerary — load a hay bale at the south stack,
+       haul it to the barn, pick up a feed pail at the house, drop it by the
+       sheep paddock; next cycle pail house->barn, hay stack->house. Travel
+       is perimeter road + drawn spurs only (through fence gaps), pausing to
+       load/unload, braking for animals. Shepherd can still hop in. */
+    var FT=farmTruck;
+    function perimLeg(toX,toZ){
+      /* shortest arc along perimeter route pts to the junction nearest toX,toZ */
+      function nearestIdx(x,z){ var bi=0,bd=1e18; FT.route.forEach(function(pt,pi){ var d=(pt[0]-x)*(pt[0]-x)+(pt[1]-z)*(pt[1]-z); if(d<bd){bd=d;bi=pi;} }); return bi; }
+      var a=nearestIdx(FT.x,FT.z), b=nearestIdx(toX,toZ), n=FT.route.length, fwd=[],back=[];
+      for(var i=a;i!==b;i=(i+1)%n) fwd.push(FT.route[(i+1)%n]);
+      for(var i2=a;i2!==b;i2=(i2-1+n)%n) back.push(FT.route[(i2-1+n)%n]);
+      function arcLen(list){ var L=0,px=FT.x,pz=FT.z; list.forEach(function(pt){ L+=Math.hypot(pt[0]-px,pt[1]-pz); px=pt[0];pz=pt[1]; }); return L; }
+      var pts=(arcLen(fwd)<=arcLen(back)?fwd:back).slice();
+      pts.push([toX,toZ]);
+      return pts.map(function(pt){ return {x:pt[0],z:pt[1]}; });
+    }
+    function spurLeg(spur,reverse,stopAction){
+      var pts=(reverse?spur.slice().reverse():spur.slice());
+      return pts.map(function(pt,pi){ return {x:pt[0],z:pt[1],stop:(pi===pts.length-1&&stopAction)?stopAction:null}; });
+    }
+    function planJobs(){
+      var q=[];
+      if(FT.jobCycle%2===0){
+        q=q.concat(perimLeg(190,238)); q[q.length-1].stop={dur:5,act:'loadBale',msg:'🛻 Loading a hay bale'};
+        q=q.concat(perimLeg(262,-20)); q=q.concat(spurLeg(FT.barnSpur,false,{dur:5,act:'unloadBale',msg:'🛻 Hay delivered to the barn'}));
+        q=q.concat(spurLeg(FT.barnSpur,true,null));
+        q=q.concat(perimLeg(262,168)); q=q.concat(spurLeg(FT.houseSpur,false,{dur:4,act:'loadPail',msg:'🛻 Picking up a feed pail at the house'}));
+        q=q.concat(spurLeg(FT.houseSpur,true,null));
+        q=q.concat(perimLeg(-35,238)); q[q.length-1].stop={dur:4,act:'unloadPail',msg:'🛻 Feed dropped by the sheep paddock'};
+      } else {
+        q=q.concat(perimLeg(262,168)); q=q.concat(spurLeg(FT.houseSpur,false,{dur:4,act:'loadPail',msg:'🛻 Picking up a feed pail at the house'}));
+        q=q.concat(spurLeg(FT.houseSpur,true,null));
+        q=q.concat(perimLeg(262,-20)); q=q.concat(spurLeg(FT.barnSpur,false,{dur:4,act:'unloadPail',msg:'🛻 Pail delivered to the barn'}));
+        q=q.concat(spurLeg(FT.barnSpur,true,null));
+        q=q.concat(perimLeg(190,238)); q[q.length-1].stop={dur:5,act:'loadBale',msg:'🛻 Loading a hay bale'};
+        q=q.concat(perimLeg(262,168)); q=q.concat(spurLeg(FT.houseSpur,false,{dur:5,act:'unloadBale',msg:'🛻 Hay delivered to the house'}));
+        q=q.concat(spurLeg(FT.houseSpur,true,null));
+      }
+      FT.jobCycle++; FT.queue=q;
+    }
+    if(!FT.queue.length&&FT.pauseT<=0) planJobs();
     var aheadClear=true;
-    for(var ai2=0;ai2<animals.length;ai2++){ var an=animals[ai2]; if(Math.hypot(an.x-farmTruck.x,an.z-farmTruck.z)<11){ aheadClear=false; break; } }
-    farmTruck.speed+=(((aheadClear)?7:0)-farmTruck.speed)*Math.min(1,dt*1.8);
-    farmTruck.dist=(farmTruck.dist+farmTruck.speed*dt)%farmTruck.total;
-    var segI=0; while(segI<farmTruck.route.length-1&&farmTruck.cum[segI+1]<farmTruck.dist) segI++;
-    var A3=farmTruck.route[segI],B3=farmTruck.route[(segI+1)%farmTruck.route.length];
-    var segLen=Math.max(0.001,farmTruck.cum[segI+1]-farmTruck.cum[segI]), ft=(farmTruck.dist-farmTruck.cum[segI])/segLen;
-    var tx=A3[0]+(B3[0]-A3[0])*ft, tz=A3[1]+(B3[1]-A3[1])*ft;
-    var nx=B3[0], nz=B3[1];
-    farmTruck.x=tx; farmTruck.z=tz;
-    var gyT=groundYAt(tx,tz), gyA=groundYAt(tx+(nx-tx)*0.08,tz+(nz-tz)*0.08);
-    farmTruck.g.position.set(tx,gyT,tz);
-    farmTruck.g.rotation.y=Math.atan2(-(nx-tx),-(nz-tz));
-    farmTruck.g.rotation.x=clamp(Math.atan2(gyT-gyA,Math.max(1,Math.hypot(nx-tx,nz-tz)*0.08)),-0.12,0.12); /* pitch with the ground, no clipping */
-    if(Math.random()<dt*9) spawnP(tx,groundYAt(tx,tz)+0.35,tz,
+    for(var ai2=0;ai2<animals.length;ai2++){ var an=animals[ai2]; if(Math.hypot(an.x-FT.x,an.z-FT.z)<10){ aheadClear=false; break; } }
+    if(FT.pauseT>0){
+      FT.pauseT-=dt; FT.speed=Math.max(0,FT.speed-dt*6);
+    } else if(FT.queue.length){
+      var wp=FT.queue[0], dx=wp.x-FT.x, dz=wp.z-FT.z, dist=Math.hypot(dx,dz);
+      if(dist<1.4){
+        FT.queue.shift();
+        if(wp.stop){ FT.pauseT=wp.stop.dur;
+          if(wp.stop.act==='loadBale')FT.bedBale.visible=true;
+          if(wp.stop.act==='unloadBale')FT.bedBale.visible=false;
+          if(wp.stop.act==='loadPail')FT.bedPail.visible=true;
+          if(wp.stop.act==='unloadPail')FT.bedPail.visible=false;
+          toast(wp.stop.msg,2600);
+          if(typeof shepherd!=='undefined'&&shepherd&&shepherd.state==='ride'){
+            shepherd.state='supervise';
+            shepherd.x=FT.x-Math.cos(FT.heading)*3.2; shepherd.z=FT.z+Math.sin(FT.heading)*3.2;
+            toast('🐕 The shepherd hops out to supervise',2400);
+          }
+        }
+      } else {
+        var want=7;
+        if(wp.stop) want=Math.min(7,Math.max(1.1,dist*0.45)); /* ease into the stop */
+        if(!aheadClear) want=0;
+        FT.speed+=(want-FT.speed)*Math.min(1,dt*1.8);
+        var step=Math.min(dist,FT.speed*dt);
+        FT.x+=dx/dist*step; FT.z+=dz/dist*step;
+        var targetH=Math.atan2(-dx,-dz), dh=((targetH-FT.heading+Math.PI*3)%(Math.PI*2))-Math.PI;
+        FT.heading+=dh*Math.min(1,dt*2.2);
+      }
+    }
+    var gyT=groundYAt(FT.x,FT.z);
+    var gyA=groundYAt(FT.x-Math.sin(FT.heading)*3,FT.z-Math.cos(FT.heading)*3);
+    FT.g.position.set(FT.x,gyT,FT.z);
+    FT.g.rotation.y=FT.heading;
+    FT.g.rotation.x=clamp(Math.atan2(gyT-gyA,3),-0.12,0.12);
+    if(FT.speed>1&&Math.random()<dt*9) spawnP(FT.x,gyT+0.35,FT.z,
       (Math.random()-0.5)*0.8,0.5+Math.random()*0.6,(Math.random()-0.5)*0.8,
       0.9+Math.random()*0.7,0.72,0.64,0.48);
   }
@@ -6840,7 +7051,17 @@ function animate(){
       var HC=window.__hudCache=window.__hudCache||{}; /* v60: DOM writes only on change — no HUD thrash/flicker */
       function setHud(id,val){ if(HC[id]!==val){ HC[id]=val; document.getElementById(id).textContent=val; } }
       setHud('alt',(altFtHud<10000?altFtHud.toFixed(0):Math.round(altFtHud))+' ft');
-      setHud('spd',Math.round(aircraft==='cub'?cub.ias:Math.hypot(vel.x,vel.z)*2.23694)+' mph');
+      /* v61: drone speed = measured position-delta groundspeed (what you
+         see moving), tenths under 10 mph so slow drift never reads a flat
+         0 while visibly translating; yaw-in-place honestly reads ~0.0 */
+      var gsMph;
+      if(aircraft==='cub'){ gsMph=cub.ias; window.__hudPos=null; }
+      else { var hp=window.__hudPos;
+        if(hp&&elapsed>hp.t){ var inst=Math.hypot(pos.x-hp.x,pos.z-hp.z)/Math.max(0.02,elapsed-hp.t)*2.23694;
+          window.__gsSm=(window.__gsSm===undefined)?inst:window.__gsSm+(inst-window.__gsSm)*0.45; }
+        window.__hudPos={x:pos.x,z:pos.z,t:elapsed};
+        gsMph=window.__gsSm||0; }
+      setHud('spd',(gsMph<9.95?gsMph.toFixed(1):Math.round(gsMph))+' mph');
       setHud('hdg',fmtHdg(-yaw));
       var distHomeM=Math.hypot(pos.x,pos.z);
       setHud('dist',distHomeM<3050?Math.round(distHomeM*3.28084)+' ft':(distHomeM/1609.34).toFixed(1)+' mi');
@@ -6927,7 +7148,7 @@ function animate(){
        active view so the aircraft can never be near-clipped, while
        still stretching with altitude for depth precision. */
     var camDistNow=(aircraft==='cub'&&cub.outside)?8.6:(camMode===1?0.6:(aircraft==='cub'?(camMode===2?42:24):(camMode===2?15.5:9.2)));
-    var nearFloor=(aircraft==='cub'&&!cub.outside&&camMode===1)?0.08:0.55; /* v52: chase/outside never need a 8cm near plane — it starved depth precision and coplanar ground layers z-fought (pond/landscape flicker) */
+    var nearFloor=(aircraft==='cub'&&!cub.outside&&camMode===1)?0.08:1.1; /* v61: higher near floor = far better depth precision for ground layers */ /* v52: chase/outside never need a 8cm near plane — it starved depth precision and coplanar ground layers z-fought (pond/landscape flicker) */
     var wantNear=clamp(Math.min(Math.max(altForFog*0.02,nearFloor),camDistNow*0.22),0.08,9.5), wantFar=fogFar*1.18+1200;
     /* v60: ease near/far in small steps — 35% jumps visibly re-sorted depth (z-fight flicker) */
     var nNear=camera.near+(wantNear-camera.near)*Math.min(1,dt*1.6);
