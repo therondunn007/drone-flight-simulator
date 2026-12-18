@@ -1,6 +1,6 @@
 {
-  "versionCode": 81,
-  "versionName": "81",
+  "versionCode": 82,
+  "versionName": "82",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Physical controllers (beta): gamepads, FPV remotes, and RC-N-series camera-drone remotes, with a live test/calibration screen and exportable diagnostics. Touch still works. Drone and controller wording is now generic."
+  "notes": "Panel GPS back to normal dash size — tap to enlarge, tap again to shrink. Physical-controller beta and generic wording remain."
 }
