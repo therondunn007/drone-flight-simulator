@@ -1,6 +1,6 @@
 {
-  "versionCode": 58,
-  "versionName": "58",
+  "versionCode": 59,
+  "versionName": "59",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Start screen fixed: Menu no longer covers the version banner."
+  "notes": "HUD fixed in landscape; Menu stays put; water flicker fixed."
 }
