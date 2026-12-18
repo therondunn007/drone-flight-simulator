@@ -1,6 +1,6 @@
 {
-  "versionCode": 79,
-  "versionName": "79",
+  "versionCode": 80,
+  "versionName": "80",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Balloon riders now stand properly in a hollow basket instead of looking melded into it."
+  "notes": "Highway traffic now drives on the right-hand side — eastbound in the south lane, westbound in the north lane, school bus included."
 }
