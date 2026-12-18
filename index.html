@@ -1037,8 +1037,8 @@
     <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Open the flight menu — flight modes and all flight buttons" title="Show / hide all the flight buttons (keyboard: M)"><span>☰</span><small>Menu</small></button>
     <div class="plate modes" role="group" aria-label="Flight mode: Cine, Normal or Sport">
       <button class="mode-btn" id="modeC" type="button">C<small>CINE</small></button>
-      <button class="mode-btn active" id="modeN" type="button">N<small>NORMAL</small></button>
-      <button class="mode-btn" id="modeS" type="button">S<small>SPORT</small></button>
+      <button class="mode-btn" id="modeN" type="button">N<small>NORMAL</small></button>
+      <button class="mode-btn active sport" id="modeS" type="button">S<small>SPORT</small></button>
     </div>
     <div class="actions">
       <button class="btn challenge-btn" id="challengeBtn" type="button">🎯 Challenges</button>
@@ -1051,7 +1051,7 @@
       <button class="btn primary" id="takeoffBtn" type="button">⬆ Take off</button>
       <button class="btn" id="rthBtn" type="button">⌂ RTH</button>
       <button class="btn" id="cameraBtn" type="button">📷 Chase cam</button>
-      <button class="btn" id="camResetBtn" type="button" title="Tap: reset the view behind you AND lock it so pans can't move it. Tap again to unlock (keyboard: V)">🎥 Reset view</button>
+      <button class="btn view-locked" id="camResetBtn" type="button" title="View starts locked behind you. Tap to unlock and pan freely (keyboard: V)">🔒 View locked</button>
       <button class="btn" id="gimbalBtn" type="button" title="FPV gimbal lock (keyboard: G)">🎥 Gimbal: FREE</button>
       <button class="btn" id="soundBtn" type="button">🔊 Sound on</button>
       <button class="btn" id="orientBtn" type="button">🔄 Landscape</button>
@@ -1199,7 +1199,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v65</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v66</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1213,12 +1213,12 @@
       </div>
       <p>Choose which stick does what. These are the four standard RC stick layouts — pick the one that feels right and the labels under the sticks (and the keyboard controls) update to match, right away, even mid-flight.</p>
       <div class="set-list" id="stickModeList">
-        <button class="set-opt" type="button" data-stickmode="3">
-          <span class="so-head">Mode 3 <span class="so-tag">LEFT SLIDES · RIGHT TURNS</span><span class="so-check">✓</span></span>
+        <button class="set-opt active" type="button" data-stickmode="3">
+          <span class="so-head">Mode 3 <span class="so-tag">LEFT SLIDES · RIGHT TURNS · DEFAULT</span><span class="so-check">✓</span></span>
           <span class="so-body"><b>Left stick:</b> climb / descend + slide left / right &nbsp;·&nbsp; <b>Right stick:</b> forward / back + turn (yaw)</span>
         </button>
-        <button class="set-opt active" type="button" data-stickmode="2">
-          <span class="so-head">Mode 2 <span class="so-tag">DJI STANDARD · DEFAULT</span><span class="so-check">✓</span></span>
+        <button class="set-opt" type="button" data-stickmode="2">
+          <span class="so-head">Mode 2 <span class="so-tag">DJI STANDARD</span><span class="so-check">✓</span></span>
           <span class="so-body"><b>Left stick:</b> climb / descend + turn (yaw) &nbsp;·&nbsp; <b>Right stick:</b> forward / back + slide left / right</span>
         </button>
         <button class="set-opt" type="button" data-stickmode="1">
@@ -1268,7 +1268,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
-        <div class="wn-item"><span class="wn-ver">v65</span><p><b>whimsical cruising music</b> — the background music is now a little rotating playlist of four synthesized tracks made for ambling around the sky: <b>Pasture Morning</b> (the calm pad you know), <b>Creekside Waltz</b> (a music-box three-time), <b>Cloud Hopping</b> (bouncy marimba arpeggios) and <b>Sunset Pattern</b> (warm harp over a slow pad). Each plays for about forty seconds, then crossfades into the next while you fly the drone or cruise the Cub. Still no audio files, still quiet under the props, still off during challenges — and ⚙️ Settings now shows what's playing with a ⏭ Next track button if you want to skip ahead. The 🔊 Sound button still mutes everything. And the orange <b>☰ Menu button now sits right under the 👁️ eye icon</b> at the top right, clear of the readouts and the start card, folded or sideways.</p></div><div class="wn-item"><span class="wn-ver">v64</span><p><b>truck wheels on the road</b> — the farm truck was driving with its wheels sunk into the road surface; all four tyres now sit exactly on it, rolling, body pitching and rolling with the ground. The truck also watches ahead now: it eases over and brakes for animals, the shepherd, trees, fences and buildings instead of driving through them, and the road itself is kept clear — a hay bale that sat right on the barn spur has been moved, and no grass tufts grow through the road.</p></div><div class="wn-item"><span class="wn-ver">v63</span><p><b>HUD legend fits</b> — on the folded cover screen the NEXT / LIVE ring legend and the battery bar in the top readout were clipped at the edge of the plate; both now fit inside their columns.</p></div><div class="wn-item"><span class="wn-ver">v62</span><p><b>water troughs</b> — galvanised troughs now sit by the fences in the horse, cow and sheep pastures (a low one inside the sheep paddock too). Every so often an animal ambles over, lowers its head and has a proper drink, then wanders back to grazing. No crowding — they take their turns.</p></div><div class="wn-item"><span class="wn-ver">v61</span><p><b>steady numbers, steady ground</b> — HUD digits no longer ghost over each other, the speed readout shows tenths at low speed so slow drift reads true (yawing in place still reads ~0), the ground layers that shimmered from a few hundred feet are steadied, the distant hills are proper lumpy ridges instead of flat green domes, and no trees grow in the truck’s farm road anymore.</p></div><div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
+        <div class="wn-item"><span class="wn-ver">v66</span><p><b>truck &amp; drone to scale, proper bed</b> — the Mini 4 Pro is a tiny drone and the farm truck is a full-size pickup, so they no longer look near the same size: the drone model is about half its old visual size and the truck is a proper 5.8 m pickup. The bed is a real open bed now — walls, ribbed floor, wheel wells and a tailgate — and the hay bale and feed pail sit visibly inside it, with the shepherd riding in the bed beside the cargo where you can see him. The parked pickup and tractor got the same scale treatment. And the drone now <b>starts in Mode 3 sticks, Sport mode, with the view locked</b> behind you — change any of them and your choice is remembered next time.</p></div><div class="wn-item"><span class="wn-ver">v65</span><p><b>whimsical cruising music</b> — the background music is now a little rotating playlist of four synthesized tracks made for ambling around the sky: <b>Pasture Morning</b> (the calm pad you know), <b>Creekside Waltz</b> (a music-box three-time), <b>Cloud Hopping</b> (bouncy marimba arpeggios) and <b>Sunset Pattern</b> (warm harp over a slow pad). Each plays for about forty seconds, then crossfades into the next while you fly the drone or cruise the Cub. Still no audio files, still quiet under the props, still off during challenges — and ⚙️ Settings now shows what's playing with a ⏭ Next track button if you want to skip ahead. The 🔊 Sound button still mutes everything. And the orange <b>☰ Menu button now sits right under the 👁️ eye icon</b> at the top right, clear of the readouts and the start card, folded or sideways.</p></div><div class="wn-item"><span class="wn-ver">v64</span><p><b>truck wheels on the road</b> — the farm truck was driving with its wheels sunk into the road surface; all four tyres now sit exactly on it, rolling, body pitching and rolling with the ground. The truck also watches ahead now: it eases over and brakes for animals, the shepherd, trees, fences and buildings instead of driving through them, and the road itself is kept clear — a hay bale that sat right on the barn spur has been moved, and no grass tufts grow through the road.</p></div><div class="wn-item"><span class="wn-ver">v63</span><p><b>HUD legend fits</b> — on the folded cover screen the NEXT / LIVE ring legend and the battery bar in the top readout were clipped at the edge of the plate; both now fit inside their columns.</p></div><div class="wn-item"><span class="wn-ver">v62</span><p><b>water troughs</b> — galvanised troughs now sit by the fences in the horse, cow and sheep pastures (a low one inside the sheep paddock too). Every so often an animal ambles over, lowers its head and has a proper drink, then wanders back to grazing. No crowding — they take their turns.</p></div><div class="wn-item"><span class="wn-ver">v61</span><p><b>steady numbers, steady ground</b> — HUD digits no longer ghost over each other, the speed readout shows tenths at low speed so slow drift reads true (yawing in place still reads ~0), the ground layers that shimmered from a few hundred feet are steadied, the distant hills are proper lumpy ridges instead of flat green domes, and no trees grow in the truck’s farm road anymore.</p></div><div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1308,11 +1308,11 @@
 
   <div id="start">
     <div class="start-card">
-      <div class="ver-banner"><span class="ver-big">v65</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
+      <div class="ver-banner"><span class="ver-big">v66</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v65</span>
+        <span class="wn-pill">v66</span>
       </div>
       <details class="howto"><summary>📖 How to fly — controls &amp; tips</summary><div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -2824,6 +2824,54 @@ function makeCow(color,patched){
     troughs.push({x:x,z:z,kind:kind,slots:slots});
   });
 })();
+
+/* v66: full-size pickup builder — 5.8m long, 2.05m wide, proper open bed.
+   Forward -Z (hood), bed at rear +Z: floor y0.92, walls to y1.42. */
+function makePickup(color){
+  var g=new THREE.Group();
+  var paint=new THREE.MeshStandardMaterial({color:color,roughness:.42,metalness:.3});
+  var dark=new THREE.MeshStandardMaterial({color:0x22262a,roughness:.9});
+  var glass=new THREE.MeshStandardMaterial({color:0x2f3a42,roughness:.22,metalness:.35});
+  var chrome=new THREE.MeshStandardMaterial({color:0xb8bcc0,roughness:.35,metalness:.65});
+  function bx(w,h,d,mat,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; g.add(m); return m; }
+  bx(2.0,0.55,5.8,paint,0,0.72,0);                 /* lower body / chassis line */
+  bx(1.96,0.42,1.55,paint,0,1.08,-2.05);           /* hood */
+  bx(1.9,0.18,0.35,dark,0,0.62,-2.95);             /* front bumper */
+  bx(1.7,0.34,0.08,dark,0,0.92,-2.86);             /* grille */
+  bx(1.92,0.78,1.75,paint,0,1.32,-0.55);           /* cab lower / doors */
+  bx(1.78,0.72,1.55,glass,0,1.86,-0.55);           /* glasshouse */
+  bx(1.88,0.1,1.68,paint,0,2.26,-0.55);            /* roof */
+  [-0.98,0.98].forEach(function(mx){ bx(0.08,0.22,0.3,dark,mx,1.78,-1.28); }); /* mirrors */
+  /* ---- open bed: floor, walls, wheel wells, tailgate ---- */
+  bx(1.86,0.1,2.35,dark,0,0.92,1.68);              /* bed floor */
+  for(var rib=-3;rib<=3;rib++) bx(0.09,0.035,2.28,new THREE.MeshStandardMaterial({color:0x343a40,roughness:.95}),rib*0.26,0.985,1.68); /* floor ribs */
+  [-0.96,0.96].forEach(function(sx){
+    bx(0.1,0.52,2.42,paint,sx,1.2,1.68);           /* bed side walls */
+    bx(0.16,0.07,2.46,dark,sx,1.49,1.68);          /* rail caps */
+    bx(0.34,0.34,1.05,dark,sx*0.78,1.1,1.8);       /* wheel wells inside bed */
+  });
+  bx(1.92,0.52,0.1,paint,0,1.2,0.5);               /* bed front wall (behind cab) */
+  bx(1.92,0.54,0.09,paint,0,1.2,2.88);             /* tailgate */
+  bx(0.5,0.07,0.05,dark,0,1.38,2.94);              /* tailgate handle */
+  bx(1.9,0.16,0.3,dark,0,0.6,2.98);                /* rear bumper */
+  [-0.72,0.72].forEach(function(lx){
+    var hl=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,7),new THREE.MeshBasicMaterial({color:0xfff2b0}));
+    hl.position.set(lx,0.98,-2.9); g.add(hl);
+    bx(0.24,0.3,0.05,new THREE.MeshStandardMaterial({color:0xb02020,roughness:.4}),lx,1.05,2.94); /* tail lights */
+  });
+  var wheels=[];
+  [[-0.92,-1.85],[0.92,-1.85],[-0.92,1.8],[0.92,1.8]].forEach(function(wp){
+    var piv=new THREE.Group(); piv.position.set(wp[0],0.42,wp[1]); g.add(piv);
+    var w=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.32,16),dark);
+    w.rotation.z=Math.PI/2; w.castShadow=true; piv.add(w);
+    var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.35,10),chrome);
+    hub.rotation.z=Math.PI/2; piv.add(hub);
+    var spoke=new THREE.Mesh(new THREE.BoxGeometry(0.37,0.68,0.1),
+      new THREE.MeshStandardMaterial({color:0x8a8f94,roughness:.5,metalness:.5}));
+    piv.add(spoke); wheels.push(piv);
+  });
+  return {g:g,wheels:wheels,bedFloorY:0.97,bedWallTop:1.52};
+}
 /* farmhouse, windmill, tractor & truck */
 (function farmBuildings(){
   var hg=new THREE.Group(); hg.position.set(228,0,168); hg.rotation.y=-0.6; scene.add(hg);
@@ -2844,18 +2892,15 @@ function makeCow(color,patched){
   var hub=new THREE.Mesh(new THREE.SphereGeometry(0.4,10,8),steel); windmillRotor.add(hub);
   solidColliders.push({x:-228,z:-188,r:2.6,h:15,roofTop:13}); registerBuilding({x:-228,z:-188,hw:3,hd:3,rot:0,base:0,top:13},true); /* v60 silo top (approx square) */
   /* tractor */
-  var tg=new THREE.Group(); tg.position.set(-78,0,-118); tg.rotation.y=0.8; scene.add(tg);
+  var tg=new THREE.Group(); tg.position.set(-78,0,-118); tg.rotation.y=0.8; tg.scale.setScalar(1.22); /* v66 tractor vs tiny drone */ scene.add(tg);
   var green=new THREE.MeshStandardMaterial({color:0x2e7d32,roughness:.5,metalness:.2}); var tyre=new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:1});
   boxAt(tg,1.7,1.1,2.6,green,0,1.05,0.3); boxAt(tg,1.6,1.5,1.4,new THREE.MeshStandardMaterial({color:0x222e26,roughness:.3,metalness:.3}),0,2.0,0.95); boxAt(tg,1.7,0.9,1.0,green,0,0.95,-1.35);
   [[-0.95,-1.15],[0.95,-1.15]].forEach(function(wp){ var w=new THREE.Mesh(new THREE.CylinderGeometry(0.78,0.78,0.4,14),tyre); w.rotation.z=Math.PI/2; w.position.set(wp[0],0.78,wp[1]); tg.add(w); });
   [[-0.9,1.05],[0.9,1.05]].forEach(function(wp){ var w=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.32,12),tyre); w.rotation.z=Math.PI/2; w.position.set(wp[0],0.5,wp[1]); tg.add(w); });
-  solidColliders.push({x:-78,z:-118,r:2.6,h:3});
+  solidColliders.push({x:-78,z:-118,r:3.1,h:3.6});
   /* old pickup truck */
-  var pg=new THREE.Group(); pg.position.set(128,0,-96); pg.rotation.y=-0.4; scene.add(pg);
-  var blue=new THREE.MeshStandardMaterial({color:0x3f6ea5,roughness:.45,metalness:.3});
-  boxAt(pg,1.9,0.85,4.6,blue,0,0.95,0); boxAt(pg,1.8,0.85,2.0,new THREE.MeshStandardMaterial({color:0x2f557f,roughness:.3,metalness:.3}),0,1.78,-0.4); boxAt(pg,1.86,0.7,1.7,blue,0,1.35,1.55);
-  [[-1,-1.5],[1,-1.5],[-1,1.5],[1,1.5]].forEach(function(wp){ var w=new THREE.Mesh(new THREE.CylinderGeometry(0.48,0.48,0.3,12),tyre); w.rotation.z=Math.PI/2; w.position.set(wp[0],0.48,wp[1]); pg.add(w); });
-  solidColliders.push({x:128,z:-96,r:3.0,h:2.6});
+  var parked=makePickup(0x3f6ea5); var pg=parked.g; pg.position.set(128,0,-96); pg.rotation.y=-0.4; scene.add(pg); /* v66 proper bed */
+  solidColliders.push({x:128,z:-96,r:3.2,h:2.4});
 })();
 
 var WEST_HOOPS=[[-190,60,6],[-205,10,10],[-185,-35,4],[-215,-85,12]];
@@ -3122,7 +3167,7 @@ var POWER_SPOTS=(function(){ var arr=[]; for(var i=0;i<6;i++) arr.push({x:-200+i
    rear battery pack, folding-style arms and two-blade low-noise props with
    orange tips — the Mini 4 Pro silhouette. Forward is -Z. */
 var drone=new THREE.Group(); scene.add(drone);
-var tilt=new THREE.Group(); drone.add(tilt);
+var tilt=new THREE.Group(); drone.add(tilt); tilt.scale.setScalar(0.5); /* v66: Mini 4 Pro is tiny (~0.35m real); half visual size vs full-size truck, feet datum kept in update */
 var shellMat=new THREE.MeshStandardMaterial({color:0xd4d6d8,roughness:.38,metalness:.18});       /* DJI light gray */
 var shellDark=new THREE.MeshStandardMaterial({color:0xa9adb0,roughness:.45,metalness:.2});      /* underside / seams */
 var darkMat=new THREE.MeshStandardMaterial({color:0x1c1e20,roughness:.3,metalness:.35});        /* sensors & gimbal */
@@ -3223,7 +3268,7 @@ var MODES={
   N:{name:'Normal',maxSpeed:10, maxClimb:5, maxDescent:5, maxTilt:0.44, maxYaw:2.4, expo:0.40, attRate:5.5, yawRate:5.0, brakeGain:0.028, maxVertAccel:5.0, spool:0.17, stickTau:0.09},
   S:{name:'Sport', maxSpeed:16, maxClimb:5, maxDescent:5, maxTilt:0.61, maxYaw:4.4, expo:0.25, attRate:8.5, yawRate:7.0, brakeGain:0.034, maxVertAccel:6.5, spool:0.11, stickTau:0.055}
 };
-var flightMode='N';
+var flightMode='S'; try{ var _fm=localStorage.getItem('simFlightMode'); if(_fm==='C'||_fm==='N'||_fm==='S')flightMode=_fm; }catch(e){} /* v66 default Sport, persisted */
 var tiltPitch=0, tiltRoll=0;   /* actual body attitude, rad: +pitch = nose-down (accelerating forward), +roll = banked right */
 var tiltPitchVel=0, tiltRollVel=0; /* angular velocity — attitude is a damped spring, so the body has rotational inertia and a hint of overshoot */
 var yawRate=0;                 /* smoothed yaw rate, rad/s */
@@ -3433,7 +3478,7 @@ var input={lx:0,ly:0,rx:0,ry:0};
      pitch:    -1..1 (up = forward) · roll: -1..1 (right = slide right)
    Mode 2 is the DJI standard the sim shipped with. Mode 3 is "left stick slides,
    right stick turns". Modes 1 & 4 move the throttle to the right stick. */
-var stickMode='2';
+var stickMode='3'; try{ var _sm=localStorage.getItem('simStickMode'); if(_sm>='1'&&_sm<='4')stickMode=_sm; }catch(e){} /* v66 default Mode 3, persisted */
 var STICK_LAYOUTS={
   '1':{thr:'ry',yaw:'lx',pit:'ly',rol:'rx',thrSide:'right',
        L:{axes:'↑↓ Forward / back  ·  ←→ Turn (yaw)',hint:'Release it and the drone brakes to a hover',aria:'Left stick: pitch and yaw'},
@@ -3474,7 +3519,7 @@ function setStickLabel(axesId,hintId,lay){
 }
 function applyStickMode(mode,quiet){
   if(!STICK_LAYOUTS[mode]) return;
-  stickMode=mode; /* the flight remap itself: mapSticks() reads this, so set it first */
+  stickMode=mode; try{ localStorage.setItem('simStickMode',mode); }catch(e){} /* v66 persist choice */
   var lay=STICK_LAYOUTS[mode];
   if(aircraft!=='cub'){
     setStickLabel('leftStickAxes','leftStickHint',lay.L);
@@ -3578,7 +3623,7 @@ function cycleCamera(){ camMode=(camMode+1)%camModes.length; document.getElement
   toast('📷 '+camLabel()+(aircraft==='cub'?(camMode===1?' — drag the view to look left/right, double-tap to centre':' — whole Cub, wood/brass prop, surfaces moving'):(camMode===1?(gimbalLock?' — gimbal LOCKED':' — gimbal free'):'')));
   paintCubControls(); }
 document.getElementById('cameraBtn').addEventListener('click',function(){ initAudio(); cycleCamera(); });
-var viewLocked=false; /* reset+lock: tap once = snap behind + lock pans out; tap again = unlock */
+var viewLocked=true; try{ var _vl=localStorage.getItem('simViewLocked'); if(_vl!==null)viewLocked=(_vl==='1'); }catch(e){} /* v66 default view locked behind, persisted */ /* reset+lock: tap once = snap behind + lock pans out; tap again = unlock */
 function paintViewBtn(){
   var b=document.getElementById('camResetBtn'); if(!b) return;
   b.textContent=viewLocked?'🔒 View locked':'🎥 Reset view';
@@ -3587,11 +3632,11 @@ function paintViewBtn(){
 }
 function resetFollowCam(){
   if(viewLocked){
-    viewLocked=false; paintViewBtn();
+    viewLocked=false; try{ localStorage.setItem('simViewLocked','0'); }catch(e){} paintViewBtn();
     toast('🎥 View unlocked — drag on the open screen to pan around freely');
     return;
   }
-  freeAz=0; freeElOff=0; recenterHead(true); snapCam=true; viewLocked=true; paintViewBtn();
+  freeAz=0; freeElOff=0; recenterHead(true); snapCam=true; viewLocked=true; try{ localStorage.setItem('simViewLocked','1'); }catch(e){} paintViewBtn();
   toast('🔒 View reset and LOCKED behind you — pans can\'t move it now. Tap 🔒 to unlock',2800);
 }
 document.getElementById('camResetBtn').addEventListener('click',function(){ initAudio(); if(!started) startFlying(); resetFollowCam(); });
@@ -3897,11 +3942,13 @@ document.getElementById('chQuitBtn').addEventListener('click',function(){ quitCh
 document.getElementById('resFreeBtn').addEventListener('click',function(){ document.getElementById('challengeResult').classList.remove('show'); toast('🕊️ Free Fly — explore anywhere, no timer'); });
 document.getElementById('challengePanel').addEventListener('click',function(e){ if(e.target===this) closeChallenges(); });
 function setMode(m,silent){
-  if(!MODES[m]||aircraft==='cub') return; flightMode=m;
+  if(!MODES[m]||aircraft==='cub') return; flightMode=m; try{ localStorage.setItem('simFlightMode',m); }catch(e){} /* v66 persist */
   ['C','N','S'].forEach(function(k){ var b=document.getElementById('mode'+k); b.classList.toggle('active',k===m); b.classList.toggle('sport',k===m&&m==='S'); });
   if(!silent) toast((m==='C'?'🎬':m==='S'?'🏁':'✈️')+' '+MODES[m].name+' mode — top speed '+Math.round(MODES[m].maxSpeed*2.23694)+' mph');
 }
 ['C','N','S'].forEach(function(k){ document.getElementById('mode'+k).addEventListener('click',function(){ initAudio(); if(!started) startFlying(); setMode(k); beep(k==='S'?980:760,0.1,0.09); }); });
+/* v66 startup defaults: Mode 3 sticks, Sport, view locked (or saved choices) */
+applyStickMode(stickMode,true); setMode(flightMode,true); paintViewBtn();
 function startRTH(){
   initAudio(); if(!started) startFlying();
   if(aircraft==='cub'){ toast('⌂ No RTH in a Cub — fly her home on the Garmin, or 🗺️ Places → Home',3200); return; }
@@ -6519,28 +6566,8 @@ var flags=[];
 })();
 var farmTruck=null;
 (function makeFarmTruck(){ /* pickup driving the farm track loop, dust behind */
-  var g=new THREE.Group(); scene.add(g);
-  var red=new THREE.MeshStandardMaterial({color:0xa83a2e,roughness:0.45,metalness:0.3});
-  var tyreM=new THREE.MeshStandardMaterial({color:0x1c1c1c,roughness:1});
-  function bx(w,h,d,mat,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.castShadow=true; g.add(m); return m; }
-  bx(1.9,0.85,4.6,red,0,0.95,0); bx(1.8,0.85,2.0,new THREE.MeshStandardMaterial({color:0x2f3a42,roughness:0.25,metalness:0.3}),0,1.78,-0.4);
-  bx(1.86,0.7,1.7,red,0,1.35,1.55);
-  var wheels=[]; /* v64: pivoted wheels that actually roll */
-  [[-1,-1.5],[1,-1.5],[-1,1.5],[1,1.5]].forEach(function(wp){
-    var piv=new THREE.Group(); piv.position.set(wp[0],0.48,wp[1]); g.add(piv);
-    var w=new THREE.Mesh(new THREE.CylinderGeometry(0.48,0.48,0.3,14),tyreM);
-    w.rotation.z=Math.PI/2; w.castShadow=true; piv.add(w);
-    var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.34,10),
-      new THREE.MeshStandardMaterial({color:0xb8bcc0,roughness:0.4,metalness:0.6}));
-    hub.rotation.z=Math.PI/2; piv.add(hub);
-    var spoke=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.78,0.1),
-      new THREE.MeshStandardMaterial({color:0x8a8f94,roughness:0.5,metalness:0.5}));
-    piv.add(spoke);
-    wheels.push(piv); });
-  [-0.6,0.6].forEach(function(hx){
-    var hl=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,7),
-      new THREE.MeshBasicMaterial({color:0xfff2b0}));
-    hl.position.set(hx,1.0,-2.32); g.add(hl); });
+  var built=makePickup(0xa83a2e); var g=built.g; scene.add(g); /* v66 full-size, proper bed */
+  var wheels=built.wheels;
   /* v60: perimeter farm road — rounded rectangle threaded AROUND fence ends,
      clear of ponds, strip, poles and hurdles (the old ellipse drove through fences) */
   var route=[],RX=262,RZ1=238,RZ2=-332,CR=52;
@@ -6558,11 +6585,20 @@ var farmTruck=null;
     var seg=new THREE.Mesh(new THREE.PlaneGeometry(5,len+5),roadMat); seg.rotation.x=-Math.PI/2; seg.rotation.z=Math.atan2(B[0]-A[0],B[1]-A[1]);
     seg.position.set((A[0]+B[0])/2,0.16,(A[1]+B[1])/2); /* v61 raised */ seg.renderOrder=2; seg.receiveShadow=true; scene.add(seg); }
   var cum=[0]; for(var ci2=1;ci2<=route.length;ci2++){ var A2=route[ci2-1],B2=route[ci2%route.length]; cum.push(cum[ci2-1]+Math.hypot(B2[0]-A2[0],B2[1]-A2[1])); }
-  /* v61 cargo in the bed: hay bale + feed pail, shown when loaded */
-  var bedBale=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.15,12),new THREE.MeshStandardMaterial({color:0xd9b45b,roughness:1}));
-  bedBale.rotation.z=Math.PI/2; bedBale.position.set(0,1.78,1.8); bedBale.castShadow=true; bedBale.visible=false; g.add(bedBale);
-  var bedPail=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.24,0.48,10),new THREE.MeshStandardMaterial({color:0x9aa3a8,roughness:0.4,metalness:0.6}));
-  bedPail.position.set(0.55,1.6,1.15); bedPail.castShadow=true; bedPail.visible=false; g.add(bedPail);
+  /* v66 cargo sitting IN the bed: bale on the floor left, pail right-front */
+  var bedBale=new THREE.Group();
+  var baleMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.48,0.48,1.05,14),new THREE.MeshStandardMaterial({color:0xd9b45b,roughness:1}));
+  baleMesh.rotation.z=Math.PI/2; baleMesh.castShadow=true; bedBale.add(baleMesh);
+  [-0.32,0.32].forEach(function(bx2){ var band=new THREE.Mesh(new THREE.TorusGeometry(0.485,0.025,6,18),new THREE.MeshStandardMaterial({color:0x8a6a2f,roughness:1})); band.rotation.y=Math.PI/2; band.position.x=bx2; bedBale.add(band); });
+  bedBale.position.set(-0.32,0.97+0.48,2.28); bedBale.visible=false; g.add(bedBale);
+  var bedPail=new THREE.Group();
+  var pailMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.21,0.44,12),new THREE.MeshStandardMaterial({color:0x9aa3a8,roughness:.4,metalness:.6}));
+  pailMesh.castShadow=true; bedPail.add(pailMesh);
+  var feed=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.24,0.05,12),new THREE.MeshStandardMaterial({color:0xc9a44e,roughness:1}));
+  feed.position.y=0.2; bedPail.add(feed);
+  var handle=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.022,6,16,Math.PI),new THREE.MeshStandardMaterial({color:0x6a7278,roughness:.4,metalness:.6}));
+  handle.position.y=0.22; bedPail.add(handle);
+  bedPail.position.set(0.58,0.97+0.22,1.02); bedPail.visible=false; g.add(bedPail);
   /* v61 spur roads: perimeter -> barn (through the east fence gap, south of
      the x140 fence end) and perimeter -> farmhouse. Drawn like the road. */
   var BARN_SPUR=[[262,-20],[216,-20],[168,-52],[150,-80],[104,-84],[62,-72],[52,-58]];
@@ -6600,7 +6636,7 @@ var shepherd=null;
   var tailPivot=new THREE.Group(); tailPivot.position.set(0,0.78,0.58); g.add(tailPivot);
   var tail=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.07,0.55,6),black); tail.position.y=-0.24; tailPivot.add(tail); tailPivot.rotation.x=0.55;
   var co={x:214,z:156,r:0.7,h:1.2,animal:true}; solidColliders.push(co);
-  shepherd={g:g,tail:tailPivot,legs:dogLegs,gait:0,gaitAmp:0,x:214,z:156,heading:0,state:'roam',wp:0,t:8,rideT:0,cool:20,herdT:45,barkT:3,collider:co,
+  g.scale.setScalar(0.88); /* v66 shepherd vs truck */ shepherd={g:g,tail:tailPivot,legs:dogLegs,gait:0,gaitAmp:0,x:214,z:156,heading:0,state:'roam',wp:0,t:8,rideT:0,cool:20,herdT:45,barkT:3,collider:co,
     path:[[214,156],[168,168],[112,166],[44,160],[24,138],[24,72],[18,38],[26,-8],[40,-26],[26,-8],[18,38],[24,72],[24,138],[44,160],[112,166],[168,168]] /* v61 east of sheep paddock */};
   g.position.set(214,groundYAt(214,156),156);
 })();
@@ -6645,11 +6681,11 @@ function updateShepherd(dt){
     d.rideT-=dt;
     var fx=Math.sin(farmTruck.g.rotation.y),fz=Math.cos(farmTruck.g.rotation.y);
     /* bed is local +Z 1.55 behind cab; forward is -Z rotated */
-    var bx2=farmTruck.rx+Math.sin(farmTruck.g.rotation.y)*1.35-Math.cos(farmTruck.g.rotation.y)*0.45, bz2=farmTruck.rz+Math.cos(farmTruck.g.rotation.y)*1.35+Math.sin(farmTruck.g.rotation.y)*0.45; /* v61 beside any cargo, v64 render pos */
+    var bx2=farmTruck.rx+Math.sin(farmTruck.g.rotation.y)*2.15-Math.cos(farmTruck.g.rotation.y)*0.52, bz2=farmTruck.rz+Math.cos(farmTruck.g.rotation.y)*2.15+Math.sin(farmTruck.g.rotation.y)*0.52; /* v66 in bed right-rear, beside bale */ /* v61 beside any cargo, v64 render pos */
     d.x=bx2; d.z=bz2;
-    d.g.position.set(d.x,farmTruck.gy+1.72,d.z); /* v64 bed height follows the fitted body */
+    d.g.position.set(d.x,farmTruck.gy+0.97,d.z); /* v66 feet on bed floor, head above walls */ /* v64 bed height follows the fitted body */
     d.g.rotation.y=farmTruck.g.rotation.y; d.gaitAmp=Math.max(0,d.gaitAmp-dt*3); animateLegs(d.legs,d.gait,d.gaitAmp); /* v61 legs still in the bed */
-    d.collider.x=d.x; d.collider.z=d.z; d.collider.h=groundYAt(farmTruck.x,farmTruck.z)+3;
+    d.collider.x=d.x; d.collider.z=d.z; d.collider.h=groundYAt(farmTruck.x,farmTruck.z)+2.6;
     if(d.rideT<=0){ d.state='roam'; d.cool=55+Math.random()*40; d.wp=0; d.x=farmTruck.x+4; d.z=farmTruck.z; toast('🐕 The shepherd hops out of the truck bed',2400); }
     return;
   }
@@ -6666,7 +6702,7 @@ function updateShepherd(dt){
   } else if(d.state==='chase'){
     if(!farmTruck||(farmTruck.speed<1&&farmTruck.pauseT<=0)){ d.state='roam'; d.cool=20; }
     tx=farmTruck.x; tz=farmTruck.z; speed=6.4;
-    if(Math.hypot(d.x-tx,d.z-tz)<3.2){ d.state='ride'; d.rideT=16+Math.random()*10; toast('🐕 The shepherd hops in the truck bed for a ride',2600); return; }
+    if(Math.hypot(d.x-tx,d.z-tz)<3.8){ d.state='ride'; d.rideT=16+Math.random()*10; toast('🐕 The shepherd hops in the truck bed for a ride',2600); return; }
   } else {
     var wp=d.path[d.wp%d.path.length]; tx=wp[0]; tz=wp[1];
     if(Math.hypot(d.x-tx,d.z-tz)<4){ d.wp=(d.wp+1)%d.path.length; d.t=2+Math.random()*5; }
@@ -6780,13 +6816,13 @@ function updateLife(dt){
       var along=relX*tFx+relZ*tFz;
       if(along<-2||along>look) return;
       var lat=relX*tRx+relZ*tRz-FT.lane;
-      if(Math.abs(lat)>=rad+1.35) return;               /* clear of the truck */
-      var dodge=clamp(FT.lane+(lat>=0?-1:1)*(rad+1.55-Math.abs(lat)),-1.15,1.15);
+      if(Math.abs(lat)>=rad+1.25) return; /* v66 half-width 1.03+margin */               /* clear of the truck */
+      var dodge=clamp(FT.lane+(lat>=0?-1:1)*(rad+1.45-Math.abs(lat)),-1.05,1.05); /* stays on 5m road */
       laneWant=dodge;
-      if(Math.abs(dodge-(lat+FT.lane))<rad+1.3){        /* dodge alone won't clear it: brake */
-        var stopDist=Math.max(0,along-(rad+2.7));
+      if(Math.abs(dodge-(lat+FT.lane))<rad+1.2){        /* dodge alone won't clear it: brake */
+        var stopDist=Math.max(0,along-(rad+3.2)); /* v66 half-length 2.9 */
         wantCap=Math.min(wantCap,clamp(stopDist*0.55,0,7));
-        if(along<rad+3.4) wantCap=0;
+        if(along<rad+3.9) wantCap=0;
       }
     }
     for(var ai2=0;ai2<animals.length;ai2++){ var an=animals[ai2];
@@ -6818,7 +6854,7 @@ function updateLife(dt){
           toast(wp.stop.msg,2600);
           if(typeof shepherd!=='undefined'&&shepherd&&shepherd.state==='ride'){
             shepherd.state='supervise';
-            shepherd.x=FT.rx-Math.cos(FT.heading)*3.2; shepherd.z=FT.rz+Math.sin(FT.heading)*3.2;
+            shepherd.x=FT.rx-Math.cos(FT.heading)*3.7; shepherd.z=FT.rz+Math.sin(FT.heading)*3.7;
             toast('🐕 The shepherd hops out to supervise',2400);
           }
         }
@@ -6841,28 +6877,28 @@ function updateLife(dt){
        under it and the body is fitted (height + pitch + roll) so the
        lowest tyre bottom rests exactly on that surface. */
     FT.rx=FT.x+tRx*FT.lane; FT.rz=FT.z+tRz*FT.lane;
-    var wheelLocal=[[-1,-1.5],[1,-1.5],[-1,1.5],[1,1.5]], surf=[];
+    var wheelLocal=[[-0.92,-1.85],[0.92,-1.85],[-0.92,1.8],[0.92,1.8]], surf=[]; /* v66 full-size wheelbase */
     for(var wi=0;wi<4;wi++){
       var lx=wheelLocal[wi][0], lz=wheelLocal[wi][1];
       var wx=FT.rx+tRx*lx-tFx*lz, wz=FT.rz+tRz*lx-tFz*lz;
       surf.push(groundYAt(wx,wz)+0.165);                 /* road surface + 5mm */
     }
-    var pitchT=clamp(Math.atan2((surf[0]+surf[1])/2-(surf[2]+surf[3])/2,3),-0.14,0.14);
-    var rollT=clamp(Math.atan2((surf[1]+surf[3])/2-(surf[0]+surf[2])/2,2),-0.14,0.14);
+    var pitchT=clamp(Math.atan2((surf[0]+surf[1])/2-(surf[2]+surf[3])/2,3.65),-0.14,0.14);
+    var rollT=clamp(Math.atan2((surf[1]+surf[3])/2-(surf[0]+surf[2])/2,1.84),-0.14,0.14);
     FT.pitch+=(pitchT-FT.pitch)*Math.min(1,dt*5);
     FT.roll+=(rollT-FT.roll)*Math.min(1,dt*5);
     var gyNeed=-1e9;
     for(var wj=0;wj<4;wj++){
-      var cy=0.48*Math.cos(FT.pitch)*Math.cos(FT.roll)
+      var cy=0.42*Math.cos(FT.pitch)*Math.cos(FT.roll)
             -Math.sin(FT.pitch)*wheelLocal[wj][1]
             +Math.sin(FT.roll)*wheelLocal[wj][0];
-      gyNeed=Math.max(gyNeed,surf[wj]-(cy-0.48));
+      gyNeed=Math.max(gyNeed,surf[wj]-(cy-0.42)); /* v66 tyre r0.42 */
     }
     FT.gy+=(gyNeed-FT.gy)*Math.min(1,dt*8);
     if(Math.abs(gyNeed-FT.gy)<0.002) FT.gy=gyNeed;
     FT.g.position.set(FT.rx,FT.gy,FT.rz);
     FT.g.rotation.set(FT.pitch,FT.heading,FT.roll);
-    FT.spin-=FT.speed*dt/0.48;                           /* tyres roll */
+    FT.spin-=FT.speed*dt/0.42;                           /* tyres roll */
     FT.wheels.forEach(function(wp2){ wp2.rotation.x=FT.spin; });
     if(FT.speed>1&&Math.random()<dt*9) spawnP(FT.rx,FT.gy+0.35,FT.rz,
       (Math.random()-0.5)*0.8,0.5+Math.random()*0.6,(Math.random()-0.5)*0.8,
@@ -7329,7 +7365,7 @@ function animate(){
       tilt.rotation.z=-tiltRoll+bankVis+wob*0.7;
       tilt.rotation.y=vrsState*Math.sin(elapsed*17.3)*0.012; /* wash also nudges the heading around */
       if(typeof gimbal!=='undefined'&&gimbal) gimbal.rotation.x=gimbalLock?0:tiltPitch*0.82; /* free: gimbal counter-pitches to keep the camera level · locked: ball stays rigid with the body */
-      tilt.position.y=Math.sin(elapsed*2.1)*0.02*(onGround?0:1)+geFactor*0.012*Math.sin(elapsed*7.7); /* ground-effect bob in the last foot */
+      tilt.position.y=-0.225+Math.sin(elapsed*2.1)*0.02*(onGround?0:1)+geFactor*0.012*Math.sin(elapsed*7.7); /* v66 scaled feet (-0.39*0.5-0.225=-0.42) on support */ /* ground-effect bob in the last foot */
       /* visual prop speed follows the same spooled thrust the sound and physics use */
       var spin=onGround?(thrustSmooth>0.4?14:7):(16+thrustSmooth*26+vrsState*3);
       /* v44: each prop turns its DJI direction (userData.dir, + = CCW from
