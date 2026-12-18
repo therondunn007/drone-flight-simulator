@@ -1,6 +1,6 @@
 {
-  "versionCode": 69,
-  "versionName": "69",
+  "versionCode": 70,
+  "versionName": "70",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Collision and scale audit: people, deer, kid, fireflies and everything new obey the same rules."
+  "notes": "Trees, hills, shadows, clouds and ponds fixed; rain clouds look like rain."
 }
