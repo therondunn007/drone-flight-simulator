@@ -936,6 +936,40 @@
     #start{align-items:flex-end;padding-top:calc(84px + env(safe-area-inset-top));padding-bottom:10px;}
     .start-card{max-height:calc(100dvh - 94px);}
   }
+
+  /* v59: HUD top bar must NEVER reflow in flight. Telemetry values change
+     width as digits change (2 mph -> 35 mph, vert 3.4 -> 12.3); the old
+     flex row then exceeded the width and the Menu pill wrapped to a second
+     row on the left, jumping around frame to frame (Theron video Dec 17).
+     Fix: telemetry is a fixed-column grid that shrinks to fit, values are
+     nowrap in their own column, and Menu is a fixed-width item pinned in
+     the top row — modes/actions wrap BELOW, never beside. */
+  .hud-top{flex-wrap:wrap;}
+  .telemetry{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1 1 0;min-width:0;gap:10px;}
+  .telemetry .tele{min-width:0;}
+  .tele b{white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:clamp(12px,1.85vw,18px);}
+  .tele span{white-space:nowrap;overflow:hidden;}
+  #menuBtn{flex:0 0 92px;width:92px;justify-content:center;text-align:center;}
+  .hud-top .modes,.hud-top .actions{flex:0 1 auto;}
+  @media (orientation:landscape) and (max-height:500px){
+    .telemetry{gap:7px;} .tele b{font-size:clamp(11px,1.7vw,14px);}
+    .tele span{font-size:7.5px;letter-spacing:.06em;}
+  }
+  @media (min-width:600px) and (max-width:980px) and (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3){
+    .tele b{font-size:clamp(12px,1.9vw,17px);}
+  }
+  @media (max-width:980px) and (orientation:portrait){
+    .telemetry{gap:6px;} .tele b{font-size:clamp(11px,1.9vw,15px);}
+    .tele span{font-size:7.5px;letter-spacing:.05em;}
+  }
+  @media (max-width:700px) and (orientation:landscape){
+    .telemetry{gap:5px;} .tele span{font-size:7px;letter-spacing:.04em;}
+  }
+  /* narrow portrait keeps its stacked wrapped plate (v31/v58 behaviour) */
+  @media (orientation:portrait) and (max-width:700px){
+    .telemetry{display:flex;flex-wrap:wrap;}
+    #menuBtn{flex:0 0 auto;width:auto;}
+  }
 </style>
 </head>
 <body>
@@ -957,7 +991,7 @@
       <div class="tele"><b id="spd">0 mph</b><span>SPEED</span></div>
       <div class="tele"><b id="hdg">000°</b><span>HEADING</span></div>
       <div class="tele"><b id="dist">0 ft</b><span>DIST · HOME</span></div>
-      <div class="tele opt"><b id="vs">0 ft/s</b><span>VERT SPEED</span></div>
+      <div class="tele opt"><b id="vs">↑0.0</b><span>VERT FT/S</span></div>
       <div class="tele"><b id="ringsHud">0 / 30</b><span>RINGS</span><span class="ring-legend" title="Green ring = nearest, fly it next. Orange rings are all live too — fly any ring in any order. Grey ring with a check = already flown."><i class="rl-next"></i>NEXT<i class="rl-live"></i>LIVE<i class="rl-done"></i>✓</span></div>
       <div class="tele batt-tele"><b id="battHud">100%</b><span>BATTERY</span><span class="mini-bar"><i id="battHudBar"></i></span></div>
       <div class="tele"><b id="hullHud">100%</b><span>HULL</span></div>
@@ -1127,7 +1161,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v58</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v59</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1192,7 +1226,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
-        <div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
+        <div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1232,11 +1266,11 @@
 
   <div id="start">
     <div class="start-card">
-      <div class="ver-banner"><span class="ver-big">v58</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
+      <div class="ver-banner"><span class="ver-big">v59</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v58</span>
+        <span class="wn-pill">v59</span>
       </div>
       <details class="howto"><summary>📖 How to fly — controls &amp; tips</summary><div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -1459,7 +1493,7 @@ container.appendChild(renderer.domElement);
 
 var hemi=new THREE.HemisphereLight(0xd6ecff,0x4a6338,0.76); /* v30: less fill wash so gear/belly shading reads */ scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffe2ae,2.05); /* v27: warmer late-morning sun */ sun.position.set(40,60,25); sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024); /* v55 */ sun.shadow.camera.left=-30; sun.shadow.camera.right=30; sun.shadow.camera.top=30; sun.shadow.camera.bottom=-30; sun.shadow.camera.far=260; sun.shadow.bias=-0.0002; sun.shadow.normalBias=0.015; /* v30: tight shadow camera near ground = crisp wheel/gear shadows (was ±85 m, 8 cm texels, washed out) */
+sun.shadow.mapSize.set(1024,1024); /* v55 */ sun.shadow.camera.left=-30; sun.shadow.camera.right=30; sun.shadow.camera.top=30; sun.shadow.camera.bottom=-30; sun.shadow.camera.far=260; sun.shadow.bias=-0.0006; sun.shadow.normalBias=0.12; /* v59: scaled with radius below — fixed tiny bias = black acne streaks on terrain under lake water at altitude */ /* v30: tight shadow camera near ground = crisp wheel/gear shadows (was ±85 m, 8 cm texels, washed out) */
 scene.add(sun); scene.add(sun.target);
 var fill=new THREE.DirectionalLight(0xbcd8ff,0.28); fill.position.set(-30,20,-40); scene.add(fill);
 /* v30: procedural sky/ground environment so glass and doped fabric pick up
@@ -1770,7 +1804,7 @@ function buildTerrainTN(group){
     var g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.Float32BufferAttribute(pts3,3));
     g.setIndex(idx); g.computeVertexNormals();
-    var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.12,transparent:op<1,opacity:op,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:off||-2,polygonOffsetUnits:off||-2})); /* v55: no depth fight with terrain */
+    var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.12,transparent:op<1,opacity:op,depthWrite:op>=1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:off||-2,polygonOffsetUnits:off||-2})); /* v55: no depth fight with terrain */
     group.add(m); return m;
   }
   /* Cumberland + Cheatham Lake (wide at the lake), Harpeth narrower */
@@ -1904,14 +1938,14 @@ function buildTerrainFantasy(group){
     var g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
     g.setIndex(idx); g.computeVertexNormals();
-    var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.15,transparent:op<1,opacity:op,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:off||-2,polygonOffsetUnits:off||-2})); /* v55 */
+    var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:0.15,transparent:op<1,opacity:op,depthWrite:op>=1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:off||-2,polygonOffsetUnits:off||-2})); /* v55 */
     group.add(m); return m;
   }
   ribbon(430,0.4,0xc2b088,1,1);        /* sandy banks */
   ribbon(210,2.2,0x2e6ea8,0.08,0.96,-4);  /* the water */
   /* quadrant lakes */
   [LAKE_SE,LAKE_NE].forEach(function(L){
-    var lake=new THREE.Mesh(new THREE.CircleGeometry(L.r,40),new THREE.MeshStandardMaterial({color:0x2e6ea8,roughness:0.08,metalness:0.15,transparent:true,opacity:0.96}));
+    var lake=new THREE.Mesh(new THREE.CircleGeometry(L.r,40),new THREE.MeshStandardMaterial({color:0x2e6ea8,roughness:0.08,metalness:0.15,transparent:true,opacity:0.96,depthWrite:false}));
     lake.rotation.x=-Math.PI/2; lake.position.set(L.x,L.y,L.z); group.add(lake);
   });
 }
@@ -6213,8 +6247,13 @@ function animate(){
     if(rawDt>0&&rawDt<0.25){ window.__ftAcc=(window.__ftAcc||0)+rawDt; window.__ftN=(window.__ftN||0)+1;
       if(window.__ftN>=90){ var avgFt=window.__ftAcc/window.__ftN; window.__ftAcc=0; window.__ftN=0;
         var wantScale=prScale;
-        if(avgFt>0.019&&prScale>0.62) wantScale=Math.max(0.62,prScale*0.85);
-        else if(avgFt<0.0125&&prScale<1) wantScale=Math.min(1,prScale*1.12);
+        window.__prCool=(window.__prCool||0)-1; /* v59: resize realloc flickers — change rarely, with hysteresis */
+        if(window.__prCool<=0){
+          if(avgFt>0.021&&prScale>0.62){ wantScale=Math.max(0.62,prScale*0.88); window.__prCool=4; }
+          else if(avgFt<0.0115&&prScale<1){ window.__prUp=(window.__prUp||0)+1;
+            if(window.__prUp>=3){ wantScale=Math.min(1,prScale*1.08); window.__prCool=6; window.__prUp=0; } }
+          else window.__prUp=0;
+        }
         if(wantScale!==prScale){ prScale=wantScale; renderer.setPixelRatio(prBase*prScale);
           renderer.setSize(container.clientWidth||innerWidth,container.clientHeight||innerHeight); }
       } }
@@ -6558,14 +6597,14 @@ function animate(){
       window.__hudT=(window.__hudT||0)+dt;
       if(window.__hudT>0.08){ window.__hudT=0;
       var altFtHud=Math.max(0,pos.y-(aircraft==='cub'?CUB.gear:0.42)-curGroundY)*3.28084; /* v55: feet above the ground under you, not above the home field */
-      document.getElementById('alt').textContent=(altFtHud<10000?altFtHud.toFixed(0):Math.round(altFtHud).toLocaleString('en-US'))+' ft';
+      document.getElementById('alt').textContent=(altFtHud<10000?altFtHud.toFixed(0):Math.round(altFtHud))+' ft';
       document.getElementById('spd').textContent=Math.round(aircraft==='cub'?cub.ias:Math.hypot(vel.x,vel.z)*2.23694)+' mph';
       document.getElementById('hdg').textContent=fmtHdg(-yaw);
       var distHomeM=Math.hypot(pos.x,pos.z);
-      document.getElementById('dist').textContent=distHomeM<3050?Math.round(distHomeM*3.28084).toLocaleString('en-US')+' ft':(distHomeM/1609.34).toFixed(1)+' mi';
+      document.getElementById('dist').textContent=distHomeM<3050?Math.round(distHomeM*3.28084)+' ft':(distHomeM/1609.34).toFixed(1)+' mi';
       document.getElementById('vs').textContent=(aircraft==='cub')
         ? ((cub.vs>=0?'↑ ':'↓ ')+Math.abs(Math.round(cub.vs/10)*10)+' fpm')
-        : ((vel.y>=0?'↑ ':'↓ ')+Math.abs(vel.y*3.28084).toFixed(1)+' ft/s');
+        : ((vel.y>=0?'↑':'↓')+Math.abs(vel.y*3.28084).toFixed(1)) /* v59: unit in label, value width stable */;
       document.getElementById('battBar').style.width=battery+'%';
       document.getElementById('battBar').style.background=battery<25?'#ff5544':(battery<50?'#ffb020':'#2dd4a7');
       document.getElementById('battPct').textContent=Math.round(battery)+'%';
@@ -6613,6 +6652,7 @@ function animate(){
       sun.shadow.camera.left=-shRad; sun.shadow.camera.right=shRad;
       sun.shadow.camera.top=shRad; sun.shadow.camera.bottom=-shRad;
       sun.shadow.camera.updateProjectionMatrix();
+      sun.shadow.normalBias=Math.max(0.08,shRad*0.006); /* v59: ~1 texel, kills acne streaks at altitude */
     }
     if(window.__skyDome) window.__skyDome.position.copy(camera.position);
     /* fog + depth range stretch with altitude: pasture detail down low,
