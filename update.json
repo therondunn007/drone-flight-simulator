@@ -1,6 +1,6 @@
 {
-  "versionCode": 68,
-  "versionName": "68",
+  "versionCode": 69,
+  "versionName": "69",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Living farm: people, train, highway, barge, balloon, crop duster, deer, weather and windsocks; sheep use the 18-foot cattle gate."
+  "notes": "Collision and scale audit: people, deer, kid, fireflies and everything new obey the same rules."
 }
