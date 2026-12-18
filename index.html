@@ -1110,7 +1110,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v55</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v56</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1175,6 +1175,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
+        <div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1218,7 +1219,7 @@
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v55</span>
+        <span class="wn-pill">v56</span>
       </div>
       <div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
@@ -1642,13 +1643,23 @@ function terrainHeightTN(x,z){
   h+=sstep(10000,46000,z)*22;                 /* and south */
   h-=sstep(12000,34000,x)*16;                 /* Nashville basin eases east */
   h*=home;
+  /* v56 (Theron video: Nashville was a flat tan plain in a 150 m pit,
+     buildings floating, camera under terrain): the city centre sits ON
+     the Cumberland point, so the river carve dropped downtown to the
+     riverbed (-69) while the hills around stood at +80. Nashville now
+     sits on a city plateau (~24 m) and the channel through town is
+     raised with it, so streets, skyline and landing ground agree. */
+  var dBNA=Math.hypot(x-25000,z-12500);
+  var cityT=sstep(7800,3800,dBNA);
+  if(cityT>0) h=h+(24-h)*cityT*0.94;
   /* Cumberland valley + Cheatham Lake widening */
   var dC=riverDist(x,z);
   var lakeW=sstep(9000,3000,Math.hypot(x+20500,z-800)); /* 1 at lake centre */
   var halfW=300+lakeW*1500, bluffW=1500+lakeW*2600;
   if(dC<bluffW){
     var t=sstep(halfW,bluffW,dC);
-    h=(RIVER_Y-4)+(h-(RIVER_Y-4))*Math.pow(t,0.72); /* steep limestone bluffs */
+    var floorY=(RIVER_Y-4)+cityT*77; /* v56: channel floor rises to ~8 m through Nashville */
+    h=floorY+(h-floorY)*Math.pow(t,0.72); /* steep limestone bluffs */
   }
   /* Harpeth valley, narrower */
   var dH=harpethDist(x,z);
@@ -1712,7 +1723,7 @@ function buildTerrainTN(group){
     /* limestone bluffs + shore along the rivers */
     var dC=riverDist(x,z), dH=harpethDist(x,z), dR=Math.min(dC,dH);
     if(dR<1500&&h>RIVER_Y+6) tmp.lerp(cBluff,clamp(1-dR/1500,0,1)*0.55);
-    if(dR<430) tmp.lerp(cShore,clamp(1-dR/430,0,1)*0.8);
+    if(dR<430&&h<RIVER_Y+30) tmp.lerp(cShore,clamp(1-dR/430,0,1)*0.8); /* v56: no tan city */
     var home=sstep(1000,3400,Math.hypot(x,z));
     tmp.lerp(cPasture,1-home);
     var vary=0.94+hash2(i%977,(i/977)|0)*0.12;
@@ -1747,9 +1758,9 @@ function buildTerrainTN(group){
   }
   /* Cumberland + Cheatham Lake (wide at the lake), Harpeth narrower */
   ribbon(CUMBERLAND,function(x,z){ return 640+sstep(9000,3000,Math.hypot(x+20500,z-800))*3000; },
-    function(){ return RIVER_Y-1.2; },0xc2b088,1,1);
+    function(x,z){ return RIVER_Y-1.2+sstep(7800,3800,Math.hypot(x-25000,z-12500))*77; },0xc2b088,1,1); /* v56 */
   ribbon(CUMBERLAND,function(x,z){ return 380+sstep(9000,3000,Math.hypot(x+20500,z-800))*2700; },
-    function(){ return RIVER_Y+0.6; },0x2e6ea8,0.08,0.96,-4);
+    function(x,z){ return RIVER_Y+0.6+sstep(7800,3800,Math.hypot(x-25000,z-12500))*77; },0x2e6ea8,0.08,0.96,-4); /* v56 */
   ribbon(HARPETH,function(){ return 210; },function(){ return RIVER_Y+4; },0xc2b088,1,1);
   ribbon(HARPETH,function(){ return 120; },function(){ return RIVER_Y+5.4; },0x35749f,0.1,0.96,-4);
   /* highways on the terrain */
@@ -1812,8 +1823,8 @@ function tnDressing(group){
       var bx=T.x+Math.cos(a)*rr, bz=T.z+Math.sin(a)*rr;
       if(riverDist(bx,bz)<420) continue;
       var tall=T.ident==='BNA'&&rr<T.r*0.3;
-      spots.push({x:bx,z:bz,h:groundYAt(bx,bz),s:14+rnd()*30, /* v55 */
-        sy:tall?40+rnd()*95:9+rnd()*T.h,rot:rnd()*Math.PI});
+      spots.push({x:bx,z:bz,h:groundYAt(bx,bz)-5,s:14+rnd()*30, /* v56: base buried 5 m, never floats on a slope */
+        sy:(tall?40+rnd()*95:9+rnd()*T.h)+5,rot:rnd()*Math.PI});
     }
     var geo=new THREE.BoxGeometry(1,1,1); geo.translate(0,0.5,0);
     instanced(geo,new THREE.MeshStandardMaterial({
@@ -2005,6 +2016,8 @@ var track2=new THREE.Mesh(new THREE.PlaneGeometry(4,44), new THREE.MeshStandardM
   for(var dp=0;dp<4;dp++){ var post=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.8,6),dockMat); post.position.set(POND.x+POND.rx-2.5+(dp%2)*4.4,0.05,POND.z+3.1+Math.floor(dp/2)*1.8); scene.add(post); }
 })();
 /* runway / pad */
+var droneBlob=new THREE.Mesh(new THREE.CircleGeometry(0.85,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4})); /* v56 contact shadow: drone reads as ON the ground away from home */
+droneBlob.rotation.x=-Math.PI/2; droneBlob.renderOrder=3; scene.add(droneBlob);
 var pad=new THREE.Mesh(new THREE.CircleGeometry(4.2,32), new THREE.MeshStandardMaterial({color:0x2e3436,roughness:.85,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})); pad.rotation.x=-Math.PI/2; pad.position.y=0.03; pad.receiveShadow=true; scene.add(pad);
 var padRing=new THREE.Mesh(new THREE.RingGeometry(3.4,3.85,32), new THREE.MeshBasicMaterial({color:0xff7a1a,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})); padRing.rotation.x=-Math.PI/2; padRing.position.y=0.045; scene.add(padRing);
 var hBar1=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.55), new THREE.MeshBasicMaterial({color:0xffffff,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})); hBar1.rotation.x=-Math.PI/2; hBar1.position.y=0.05; scene.add(hBar1);
@@ -6409,7 +6422,8 @@ function animate(){
       if(pos.y<1.5){ for(var fs=0;fs<fenceSegs.length;fs++){ var sg=fenceSegs[fs]; var sx2=sg.x2-sg.x1, sz2=sg.z2-sg.z1; var sl2=sx2*sx2+sz2*sz2; var stt=sl2>0?((pos.x-sg.x1)*sx2+(pos.z-sg.z1)*sz2)/sl2:0; stt=Math.max(0,Math.min(1,stt)); var fx=sg.x1+sx2*stt, fz=sg.z1+sz2*stt; var fdx=pos.x-fx, fdz=pos.z-fz, fd2=fdx*fdx+fdz*fdz; if(fd2<0.49&&fd2>0.0001){ var fd=Math.sqrt(fd2); pos.x=fx+fdx/fd*0.7; pos.z=fz+fdz/fd*0.7; registerImpact(4+Math.hypot(vel.x,vel.z)*1.8,'Fence hit'); if(elapsed-lastWallHit>1.6){ lastWallHit=elapsed; toast('💥 Fence! Watch the rails'); } break; } } }
       /* pond: ditch in the water and it's a splash reset */
       var pondHit=false; for(var ph=0;ph<ALL_PONDS.length;ph++){ var pd2=ALL_PONDS[ph]; if(((pos.x-pd2.x)*(pos.x-pd2.x))/((pd2.rx-1)*(pd2.rx-1))+((pos.z-pd2.z)*(pos.z-pd2.z))/((pd2.rz-1)*(pd2.rz-1))<1){ pondHit=true; break; } }
-      if(pos.y<=curGroundY+0.42){ if(pondHit){ beep(180,0.3,0.14); damage=Math.min(100,damage+30); updateHullHud(); if(damage>=100){ wreckRestart('Ditched in the pond'); } else { resetFlight(); damage=Math.min(99,damage); updateHullHud(); toast('💦 Splash! You ditched in the pond — back to the pad, hull '+hullPct()+'%'); } } else if(vel.y<-3.8&&autoMode!=='down'&&!rth){ var hardAmt=26+(-vel.y-3.8)*7; toast('💥 Hard landing!'); beep(140,0.35,0.16); registerImpact(hardAmt,'Hard landing'); if(damage<100){ pos.y=curGroundY+0.42; } } else if(vel.y<-2.1&&autoMode!=='down'&&!rth){ registerImpact(6+(-vel.y-2.1)*6,'Firm landing'); } if(damage<100||!pondHit){ pos.y=curGroundY+0.42; vel.y=Math.max(0,vel.y); onGround=true; if(!autoMode&&!rth){ var tbSync=document.getElementById('takeoffBtn'); if(tbSync.textContent!=='⬆ Take off') tbSync.textContent='⬆ Take off'; } } } else onGround=false;
+      var wasOnGround=onGround; /* v56 */
+      if(pos.y<=curGroundY+0.42){ if(pondHit){ beep(180,0.3,0.14); damage=Math.min(100,damage+30); updateHullHud(); if(damage>=100){ wreckRestart('Ditched in the pond'); } else { resetFlight(); damage=Math.min(99,damage); updateHullHud(); toast('💦 Splash! You ditched in the pond — back to the pad, hull '+hullPct()+'%'); } } else if(vel.y<-3.8&&!wasOnGround&&autoMode!=='down'&&!rth){ /* v56: slope rising to meet you is not a crash */ var hardAmt=26+(-vel.y-3.8)*7; toast('💥 Hard landing!'); beep(140,0.35,0.16); registerImpact(hardAmt,'Hard landing'); if(damage<100){ pos.y=curGroundY+0.42; } } else if(vel.y<-2.1&&!wasOnGround&&autoMode!=='down'&&!rth){ registerImpact(6+(-vel.y-2.1)*6,'Firm landing'); } if(damage<100||!pondHit){ pos.y=curGroundY+0.42; vel.y=Math.max(0,vel.y); onGround=true; if(!autoMode&&!rth){ var tbSync=document.getElementById('takeoffBtn'); if(tbSync.textContent!=='⬆ Take off') tbSync.textContent='⬆ Take off'; } } } else onGround=false;
 
       /* battery — a power model, not a timer. Electrical power = hover/induced power
          (rises with total thrust, which rises with tilt, climb and fighting the wind)
@@ -6565,6 +6579,11 @@ function animate(){
     updateDetails(dt);
     if(windmillRotor) windmillRotor.rotation.z+=dt*1.4;
     /* v52 flicker fix: pond surface used to bob ±1.5cm and pulse opacity every frame — visible shimmer/flicker. Water sits still now. */
+    if(typeof droneBlob!=='undefined'){ var dAgl=Math.max(0,pos.y-0.42-curGroundY);
+      droneBlob.visible=(aircraft!=='cub')&&dAgl<26;
+      droneBlob.position.set(pos.x,curGroundY+0.06,pos.z);
+      var bs=1+Math.min(2.4,dAgl*0.09); droneBlob.scale.set(bs,bs,1);
+      droneBlob.material.opacity=0.34*Math.max(0,1-dAgl/26); }
     var sunSnapX=Math.round(pos.x/2)*2, sunSnapZ=Math.round(pos.z/2)*2; /* v55: texel-snapped shadow anchor, no swimming shimmer */
     sun.position.set(sunSnapX+40,pos.y+60,sunSnapZ+25); sun.target.position.set(sunSnapX,pos.y,sunSnapZ);
     /* v30: shadow camera tightens near the ground so the Cub's wheels and
@@ -6724,9 +6743,19 @@ function animate(){
         var fDist=aircraft==='cub'?(isHigh?42:24):(isHigh?15.5:9.2), fEl=clamp((isHigh?0.62:(aircraft==='cub'?0.22:0.34))+freeElOff,-0.35,1.25);
         var th=yaw+freeAz;
         desired.set(pos.x+Math.sin(th)*Math.cos(fEl)*fDist, pos.y+Math.sin(fEl)*fDist, pos.z+Math.cos(th)*Math.cos(fEl)*fDist);
-        var camFloor=groundYAt(desired.x,desired.z)+0.7; if(desired.y<camFloor) desired.y=camFloor;
+        var camFloor=groundYAt(desired.x,desired.z)+1.4; if(desired.y<camFloor) desired.y=camFloor;
         if(snapCam){ camPos.copy(desired); camLookS=null; camInit=false; snapCam=false; }
         else camPos.lerp(desired,dampK(isHigh?3.2:4.2,dt));
+        /* v56 (Theron video: camera under terrain at Nashville): the lerp
+           lagged the floor clamp on slopes, so the eye dipped underground.
+           Clamp the ACTUAL camera, and lift it until the line to the
+           aircraft clears the ground between. */
+        var cf2=groundYAt(camPos.x,camPos.z)+1.4; if(camPos.y<cf2) camPos.y=cf2;
+        for(var los=1;los<8;los++){ var lt=los/8;
+          var lx2=camPos.x+(pos.x-camPos.x)*lt, lz2=camPos.z+(pos.z-camPos.z)*lt;
+          var ly2=camPos.y+(pos.y-camPos.y)*lt, lg2=groundYAt(lx2,lz2)+0.8;
+          if(ly2<lg2) camPos.y+=(lg2-ly2)/Math.max(0.15,1-lt);
+        }
         camera.position.copy(camPos);
         look.copy(pos); look.y+=(aircraft==='cub'?0.9:0.6);
         if(!camLookS||snapCam) camLookS=look.clone(); else camLookS.lerp(look,dampK(9,dt));
