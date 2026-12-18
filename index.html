@@ -40,10 +40,10 @@
      narrow portrait phones); it switches on only where that cluster stays hidden —
      short or narrow landscape — so the battery % is never missing from the screen. */
   .batt-tele{display:none;}
-  .tele .mini-bar{display:block;width:46px;height:5px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin-top:4px;}
+  .tele .mini-bar{display:block;width:min(46px,100%);height:5px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin-top:4px;}
   .tele .mini-bar i{display:block;height:100%;width:100%;background:var(--accent2);}
   /* v45 ring legend: green = nearest/next, orange = live (any order), grey check = done */
-  .tele .ring-legend{display:flex;gap:5px;align-items:center;margin-top:4px;font-size:8px;letter-spacing:.05em;}
+  .tele .ring-legend{display:flex;gap:5px;align-items:center;margin-top:4px;font-size:8px;letter-spacing:.05em;max-width:100%;}
   .tele .ring-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);flex:none;}
   .tele .ring-legend .rl-next{background:#39ff6a;box-shadow:0 0 6px #39ff6a;}
   .tele .ring-legend .rl-live{background:#ff7a1a;box-shadow:0 0 5px rgba(255,122,26,.8);}
@@ -970,6 +970,24 @@
     .telemetry{display:flex;flex-wrap:wrap;}
     #menuBtn{flex:0 0 auto;width:auto;}
   }
+  /* v63: folded-portrait HUD legend fit (Theron v61 screenshot). The top
+     plate reserves 66px on the right for the eye button, so at the ~344px
+     cover width each of the 3 telemetry columns is only ~79px — the
+     NEXT/LIVE/check legend (~105px at 8px type) overflowed its RINGS
+     column into BATTERY and the check + battery bar read as clipped at
+     the plate edge. Shrink the legend to fit its own column and cap the
+     battery mini-bar at the column width; nothing else moves. */
+  @media (orientation:portrait) and (max-width:700px){
+    .plate.telemetry{padding:7px 8px;}
+    .telemetry{gap:5px;row-gap:7px;}
+    .telemetry .tele{min-width:0;}
+    .tele .ring-legend{gap:2.5px;font-size:7px;letter-spacing:0;}
+    .tele .ring-legend i{width:6px;height:6px;border-width:1px;}
+    .tele .mini-bar{width:min(46px,100%);}
+  }
+  @media (orientation:portrait) and (max-width:360px){
+    .tele .ring-legend{gap:2px;font-size:6.5px;}
+  }
 </style>
 </head>
 <body>
@@ -1161,7 +1179,7 @@
     <div class="set-card">
       <button class="panel-x" type="button" data-close-panel aria-label="Close Settings">✕</button>
       <h2>Stick <em>settings</em></h2>
-      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v62</div>
+      <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:3px 8px;">v63</div>
       <p>Which world surrounds the home pasture? The strip, markers, windsock, fuel drum and rings stay exactly the same — only the country beyond the fence changes. Switching sends you back home.</p>
       <div class="set-list" id="worldList">
         <button class="set-opt" type="button" data-world="tn">
@@ -1226,7 +1244,7 @@
       <h2>🆕 <em>What's New</em></h2>
       <p>Every update, newest first. Tap ✕ or outside to close.</p>
       <div class="wn-list">
-        <div class="wn-item"><span class="wn-ver">v62</span><p><b>water troughs</b> — galvanised troughs now sit by the fences in the horse, cow and sheep pastures (a low one inside the sheep paddock too). Every so often an animal ambles over, lowers its head and has a proper drink, then wanders back to grazing. No crowding — they take their turns.</p></div><div class="wn-item"><span class="wn-ver">v61</span><p><b>steady numbers, steady ground</b> — HUD digits no longer ghost over each other, the speed readout shows tenths at low speed so slow drift reads true (yawing in place still reads ~0), the ground layers that shimmered from a few hundred feet are steadied, the distant hills are proper lumpy ridges instead of flat green domes, and no trees grow in the truck’s farm road anymore.</p></div><div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
+        <div class="wn-item"><span class="wn-ver">v63</span><p><b>HUD legend fits</b> — on the folded cover screen the NEXT / LIVE ring legend and the battery bar in the top readout were clipped at the edge of the plate; both now fit inside their columns.</p></div><div class="wn-item"><span class="wn-ver">v62</span><p><b>water troughs</b> — galvanised troughs now sit by the fences in the horse, cow and sheep pastures (a low one inside the sheep paddock too). Every so often an animal ambles over, lowers its head and has a proper drink, then wanders back to grazing. No crowding — they take their turns.</p></div><div class="wn-item"><span class="wn-ver">v61</span><p><b>steady numbers, steady ground</b> — HUD digits no longer ghost over each other, the speed readout shows tenths at low speed so slow drift reads true (yawing in place still reads ~0), the ground layers that shimmered from a few hundred feet are steadied, the distant hills are proper lumpy ridges instead of flat green domes, and no trees grow in the truck’s farm road anymore.</p></div><div class="wn-item"><span class="wn-ver">v60</span><p><b>no more flicker, rooftops &amp; living farm</b> — a game-wide flicker sweep: ground layers, water, clouds, rings, shadows, sky, fog and HUD all steadied. The drone can now land gently on building roofs (walls still bite; the Cub still crashes into buildings — no rooftop landings in a J-3). Horses, cows, sheep and chickens wander their paddocks and stay out of fences, ponds and buildings — including one cow that was stuck in a fence — the farm truck drives a proper farm road, braking for animals, and a German shepherd patrols house-to-barn, herds the sheep into the paddock, rides in the truck bed, and barks at you if you buzz him low.</p></div><div class="wn-item"><span class="wn-ver">v59</span><p><b>steady HUD, no more flicker bands</b> — the top telemetry bar no longer reflows as the numbers change, so the orange ☰ Menu button stays put at top-right instead of jumping to the left, and the black flicker streaks across the lake water are fixed (shadow acne at altitude + calmer resolution scaling).</p></div><div class="wn-item"><span class="wn-ver">v58</span><p><b>start screen overlap fixed</b> — the orange ☰ Menu pill no longer covers the big version banner on the folded cover screen; the pill is compact and the start card sits clear below the top readouts in portrait and landscape. If you got here through the gold update banner, auto-update works.</p></div><div class="wn-item"><span class="wn-ver">v57</span><p><b>clean start screen</b> — big version number up top so you can tell at a glance you're current, and all the how-to boxes tucked behind one 📖 How to fly button. Start flying, World and What's New are right there, nothing buried. And the installed app now checks for updates on open — a gold banner offers the new version, one tap to install, just like Trip Tracker.</p></div><div class="wn-item"><span class="wn-ver">v56</span><p><b>Nashville fixed</b> — the city was sitting in a deep pit on a flat tan plain, buildings floating and the camera dipping under the ground. Nashville now sits on its own plateau with the river running through it, buildings are grounded, the camera never goes under terrain, and a slope rising to meet the drone no longer costs hull.</p></div>
         <div class="wn-item"><span class="wn-ver">v55</span><p><b>smoother scenery, no more ground flicker</b> — the far country (trees, towns) now only draws near enough to see, the resolution eases itself down if the frame rate dips, and ground layers (tracks, ponds, roads, strip) no longer fight for depth. And <b>the ground you see is the ground you land on, everywhere</b>: away from home — Nashville included — the drone could sink through the visual ground while the altitude still showed hundreds of feet, because the readout counted height above the home field and the landing height came from a different ground calculation than the one drawn. Altitude now reads <b>feet above the ground under you</b>, and touchdown happens exactly on the visible surface in both worlds.</p></div>
         <div class="wn-item"><span class="wn-ver">v54</span><p><b>crash recovery that actually recovers</b> — crash the Cub (inverted, spun in, ditched, or wrecked) and a clear panel offers <b>↺ Restart on runway 09, engine running</b> or the full <b>🌀 hand-prop start</b>, in chase and cockpit alike, whatever screen layout you fly in. Reset now keeps your view — chase stays chase, cockpit stays cockpit — and puts her back upright on the strip, whole, full tank, engine idling. And the lift struts finally attach where they should: they were floating detached from the wing (that mangled look after a reset), now they run from the lower longerons to the spar like the real airplane.</p></div>
         <div class="wn-item"><span class="wn-ver">v53</span><p><b>control feel, true to the J-3</b> — ailerons, elevator and rudder retuned after real Cub flight reports: lazy rubber-band roll, softer centre with longer travel, cable-friction lag, and honest adverse yaw to coordinate against. Small thumb movements now make small answers; full stick still gives full authority for loops, rolls and spin recovery. Auto rudder still centres the ball.</p></div>
@@ -1266,11 +1284,11 @@
 
   <div id="start">
     <div class="start-card">
-      <div class="ver-banner"><span class="ver-big">v62</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
+      <div class="ver-banner"><span class="ver-big">v63</span><span class="ver-sub">Drone &amp; Piper Cub Simulator<br>newest version</span></div><h1>Free-fly a <em>Mini 4 Pro.</em></h1>
       <p>Free-fly the pasture, thread the rings, or swap into the Piper J-3 Cub on the grass strip — Tennessee or Fantasy country, 100 nautical miles either way.</p>
       <div class="wn-row">
         <button id="whatsNewBtn" type="button">🆕 What's New</button>
-        <span class="wn-pill">v62</span>
+        <span class="wn-pill">v63</span>
       </div>
       <details class="howto"><summary>📖 How to fly — controls &amp; tips</summary><div class="controls-grid">
         <div class="cg"><b>Left thumbstick</b><span>Push up to climb, down to descend, sideways to turn (yaw). Let go and it holds its altitude and heading.</span></div>
