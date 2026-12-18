@@ -1,6 +1,6 @@
 {
-  "versionCode": 64,
-  "versionName": "64",
+  "versionCode": 65,
+  "versionName": "65",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Truck wheels on the road, collision avoidance, route cleared."
+  "notes": "Four whimsical music tracks rotate while you cruise; Menu under the view icon."
 }
