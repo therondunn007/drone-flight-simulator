@@ -1,6 +1,6 @@
 {
-  "versionCode": 71,
-  "versionName": "71",
+  "versionCode": 73,
+  "versionName": "73",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Tree canopies back; rings clear; full grounding audit."
+  "notes": "Slim rings, beams fade up close, pond water and raised pond rings; truck stops for dog."
 }
