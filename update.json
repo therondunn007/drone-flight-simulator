@@ -1,6 +1,6 @@
 {
-  "versionCode": 63,
-  "versionName": "63",
+  "versionCode": 64,
+  "versionName": "64",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "HUD legend fits the folded screen."
+  "notes": "Truck wheels on the road, collision avoidance, route cleared."
 }
