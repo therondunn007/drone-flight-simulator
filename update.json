@@ -1,6 +1,6 @@
 {
-  "versionCode": 77,
-  "versionName": "77",
+  "versionCode": 78,
+  "versionName": "78",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Clouds realistic base, river fixed."
+  "notes": "Balloon rebuilt with gondola and riders, no blinking."
 }
