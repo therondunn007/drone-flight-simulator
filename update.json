@@ -1,6 +1,6 @@
 {
-  "versionCode": 62,
-  "versionName": "62",
+  "versionCode": 63,
+  "versionName": "63",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Water troughs by the fences; horses, cows and sheep stop for a drink."
+  "notes": "HUD legend fits the folded screen."
 }
