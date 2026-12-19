@@ -1,6 +1,6 @@
 {
-  "versionCode": 90,
-  "versionName": "90",
+  "versionCode": 91,
+  "versionName": "91",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "GPS right corner chase, radar under OPTIONS, close chase start."
+  "notes": "Walkaround free orbit look her over."
 }
