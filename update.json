@@ -1,6 +1,6 @@
 {
-  "versionCode": 91,
-  "versionName": "91",
+  "versionCode": 92,
+  "versionName": "92",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Walkaround free orbit look her over."
+  "notes": "Unfolded cockpit declutter."
 }
