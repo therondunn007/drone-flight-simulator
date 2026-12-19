@@ -1,6 +1,6 @@
 {
-  "versionCode": 87,
-  "versionName": "87",
+  "versionCode": 88,
+  "versionName": "88",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "No dust when props stopped, transparent radar/wind card."
+  "notes": "Minimized GPS big-number page."
 }
