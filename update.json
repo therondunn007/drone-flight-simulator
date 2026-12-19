@@ -1,6 +1,6 @@
 {
-  "versionCode": 97,
-  "versionName": "97",
+  "versionCode": 98,
+  "versionName": "98",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Controller calibration reset."
+  "notes": "Helipad and asset audit fix."
 }
