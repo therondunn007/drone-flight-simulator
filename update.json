@@ -1,6 +1,6 @@
 {
-  "versionCode": 88,
-  "versionName": "88",
+  "versionCode": 89,
+  "versionName": "89",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Minimized GPS big-number page."
+  "notes": "GPS mini moving map, long-press info, tap enlarge."
 }
