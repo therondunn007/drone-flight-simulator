@@ -1,6 +1,6 @@
 {
-  "versionCode": 95,
-  "versionName": "95",
+  "versionCode": 96,
+  "versionName": "96",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Panel up off sticks."
+  "notes": "Graphics acceleration."
 }
