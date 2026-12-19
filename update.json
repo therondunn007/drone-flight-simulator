@@ -1,6 +1,6 @@
 {
-  "versionCode": 85,
-  "versionName": "85",
+  "versionCode": 86,
+  "versionName": "86",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
   "notes": "Startup error fixed. Animals drink clear of troughs, and dust kicked up low is soft and round instead of hard squares."
 }
