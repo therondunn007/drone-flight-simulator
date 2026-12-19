@@ -1,6 +1,6 @@
 {
-  "versionCode": 89,
-  "versionName": "89",
+  "versionCode": 90,
+  "versionName": "90",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "GPS mini moving map, long-press info, tap enlarge."
+  "notes": "GPS right corner chase, radar under OPTIONS, close chase start."
 }
