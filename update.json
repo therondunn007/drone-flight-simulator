@@ -1,6 +1,6 @@
 {
-  "versionCode": 92,
-  "versionName": "92",
+  "versionCode": 94,
+  "versionName": "94",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Unfolded cockpit declutter."
+  "notes": "Unfolded declutter all Cub views."
 }
