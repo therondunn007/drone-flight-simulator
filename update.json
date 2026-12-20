@@ -1,6 +1,6 @@
 {
-  "versionCode": 99,
-  "versionName": "99",
+  "versionCode": 100,
+  "versionName": "100",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Better flight physics."
+  "notes": "Generic Bluetooth gamepad fixed: pair with X + HOME (Android HID mode), live controller status on start screen and HUD, no more idle disconnect, sticks start flight and fly the drone and Cub."
 }
