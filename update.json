@@ -1,6 +1,1 @@
-{
-  "versionCode": 100,
-  "versionName": "100",
-  "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Generic Bluetooth gamepad fixed: pair with X + HOME (Android HID mode), live controller status on start screen and HUD, no more idle disconnect, sticks start flight and fly the drone and Cub."
-}
+{"versionCode":101,"versionName":"101","apkUrl":"https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk","notes":"FPV camera now sits at the gimbal lens under the nose, below the propellers, locked and free."}
