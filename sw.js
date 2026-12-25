@@ -1,12 +1,17 @@
 // Drone Flight Simulator service worker (site root scope).
-// v2: navigations are network-first, so the app always opens the newest
-// version when online, and still launches from cache when offline.
-var CACHE = 'drone-sim-v2';
+// v3 (v102 speed pass): precache paths fixed to the real assets/ locations
+// (v2 listed /manifest.json and /icon-*.png, which 404 — cache.addAll
+// rejected and the worker never installed, so repeat launches got no
+// cache at all). Navigations stay network-first so the newest version
+// always opens when online; engine/icons are stale-while-revalidate so
+// repeat launches are instant and still refresh in the background.
+var CACHE = 'drone-sim-v3';
 var CORE = [
   '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png'
+  '/assets/manifest.json',
+  '/assets/three.min.js',
+  '/assets/icon-192.png',
+  '/assets/icon-512.png'
 ];
 
 self.addEventListener('install', function (event) {
@@ -50,19 +55,17 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Icons, manifest and other files: serve from cache, fetch if missing.
+  // Engine, icons, manifest: serve cache instantly, refresh behind it.
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(event.request).then(function (res) {
+      var refresh = fetch(event.request).then(function (res) {
         if (res && res.ok && new URL(event.request.url).origin === self.location.origin) {
           var copy = res.clone();
           caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
         }
         return res;
-      }).catch(function () {
-        return Response.error();
-      });
+      }).catch(function () { return hit || Response.error(); });
+      return hit || refresh;
     })
   );
 });
