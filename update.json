@@ -1,1 +1,6 @@
-{"versionCode":101,"versionName":"101","apkUrl":"https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk","notes":"FPV camera now sits at the gimbal lens under the nose, below the propellers, locked and free."}
+{
+  "versionCode": 102,
+  "versionName": "102",
+  "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
+  "notes": "Speed pass, same picture: faster repeat launches with properly cached engine/icons, engine preload, and a leaner frame loop. Resolution and frame rate untouched."
+}
