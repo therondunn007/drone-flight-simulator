@@ -1,6 +1,6 @@
 {
-  "versionCode": 108,
-  "versionName": "108",
+  "versionCode": 109,
+  "versionName": "109",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Smooth at every zoom: pinch zoom brought texture flicker with it \u2014 ground layers shimmered and fought each other at every zoom level. The camera depth range now rides the zoomed chase distance and hugs the fog, and ground textures use full anisotropic filtering with proper mipmaps, so everything stays smooth and steady from closest to farthest zoom. Resolution and frame rate untouched."
+  "notes": "Info card fits the whole screen: the opening card now uses the full screen, so everything on it \u2014 version, controller status, How to fly, World, Start flying and the keyboard line \u2014 is visible and readable at once, with no scrolling up and down, folded, unfolded or sideways. Opening How to fly gives the tips the freed-up space while Start stays on screen."
 }
