@@ -1,6 +1,6 @@
 {
-  "versionCode": 104,
-  "versionName": "104",
+  "versionCode": 108,
+  "versionName": "108",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Pinch to zoom the chase camera in or out (drone and Cub, Chase and High). Zoom works while the view is locked and persists through lock/unlock and sessions; Reset view recentres the angle and keeps your zoom."
+  "notes": "Smooth at every zoom: pinch zoom brought texture flicker with it \u2014 ground layers shimmered and fought each other at every zoom level. The camera depth range now rides the zoomed chase distance and hugs the fog, and ground textures use full anisotropic filtering with proper mipmaps, so everything stays smooth and steady from closest to farthest zoom. Resolution and frame rate untouched."
 }
