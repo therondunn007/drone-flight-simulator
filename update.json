@@ -1,6 +1,6 @@
 {
-  "versionCode": 103,
-  "versionName": "103",
+  "versionCode": 104,
+  "versionName": "104",
   "apkUrl": "https://github.com/therondunn007/drone-flight-simulator/releases/latest/download/drone-simulator.apk",
-  "notes": "Closer chase camera on drone and Cub, drone thumbsticks moved in toward the centre unfolded, and the drone rests on top of the helipad instead of sinking into it."
+  "notes": "Pinch to zoom the chase camera in or out (drone and Cub, Chase and High). Zoom works while the view is locked and persists through lock/unlock and sessions; Reset view recentres the angle and keeps your zoom."
 }
